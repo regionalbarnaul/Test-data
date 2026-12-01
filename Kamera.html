@@ -1596,7 +1596,7 @@ document.getElementById('btnShareDay').onclick = function() { vibrateLight(); sh
 document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); showToast('Готовлю картинку...', 'warn'); setTimeout(function() { shareImage('month'); }, 300); };
 </script>
   <script>
-// 🎄 НОВОГОДНЕЕ ОБНОВЛЕНИЕ (ВСТАВЛЯТЬ В САМЫЙ КОНЕЦ ФАЙЛА)
+// 🎄 НОВОГОДНЕЕ ОБНОВЛЕНИЕ
 (function() {
   // 1. МЕНЯЕМ ЦВЕТА ТЕМЫ НА НОВОГОДНИЕ
   var root = document.documentElement;
@@ -1609,7 +1609,7 @@ document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); 
   root.style.setProperty('--text-dim', '#8a7a4a');
   root.style.setProperty('--accent', '#c41e3a');
   root.style.setProperty('--accent-dark', '#8b0000');
-  root.style.setProperty('--accent-light', '#ff4d6d');
+  // accent-light НЕ меняем — пусть остаётся зелёным для заголовка и цифр
   root.style.setProperty('--gold', '#ffd700');
   root.style.setProperty('--gold-dark', '#daa520');
   root.style.setProperty('--input-bg', 'rgba(0, 0, 0, .35)');
@@ -1629,10 +1629,10 @@ document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); 
     .bulb.pink { color: #ff6bd6; background: #ff6bd6; animation-delay: 1.6s; }
     @keyframes bulbGlow { 0% { opacity: 0.25; transform: scale(0.7); } 100% { opacity: 1; transform: scale(1.2); } }
     
-    .xmas-counter { background: linear-gradient(135deg, rgba(196,30,58,.15), rgba(255,215,0,.08)); border: 1px solid rgba(255,215,0,.2); border-radius: 18px; padding: 14px 16px; margin: 12px 16px; text-align: center; backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,.35); }
-    .xmas-counter .label { font-size: 11px; color: #7c9b8d; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; margin-bottom: 6px; }
-    .xmas-counter .days { font-size: 36px; font-weight: 800; color: #ffd700; text-shadow: 0 0 14px rgba(255,215,0,.5); line-height: 1; }
-    .xmas-counter .sub { font-size: 13px; color: #7c9b8d; margin-top: 6px; }
+    .xmas-counter { background: linear-gradient(135deg, rgba(196,30,58,.15), rgba(255,215,0,.08)); border: 1px solid rgba(255,215,0,.2); border-radius: 18px; padding: 18px; margin: 12px 16px; text-align: center; backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,.35); }
+    .xmas-counter .label { font-size: 12px; color: #7c9b8d; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; margin-bottom: 8px; }
+    .xmas-counter .days { font-size: 42px; font-weight: 800; color: #ffd700; text-shadow: 0 0 14px rgba(255,215,0,.5); line-height: 1; }
+    .xmas-counter .sub { font-size: 14px; color: #7c9b8d; margin-top: 8px; }
   `;
   document.head.appendChild(style);
 
@@ -1648,7 +1648,7 @@ document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); 
   }
   document.body.prepend(garland);
 
-  // 4. ДОБАВЛЯЕМ СЧЁТЧИК ДО НГ
+  // 4. ДОБАВЛЯЕМ СЧЁТЧИК ДО НГ (как полноценная карточка)
   var now = new Date();
   var newYear = new Date(now.getFullYear() + 1, 0, 1);
   var diff = newYear - now;
@@ -1663,11 +1663,12 @@ document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); 
   counter.className = 'xmas-counter';
   counter.innerHTML = '<div class="label">🎄 До Нового года</div><div class="days">' + days + '</div><div class="sub">' + daysWord + ' · ' + hours + ' ч ' + mins + ' мин</div>';
   
-  var dateEl = document.getElementById('currentDate');
-  if (dateEl && dateEl.parentNode) {
-    // Находим карточку, в которой лежит дата, и вставляем счётчик после неё
-    var parentCard = dateEl.closest('.card') || dateEl.parentNode;
-    parentCard.parentNode.insertBefore(counter, parentCard.nextSibling);
+  // Вставляем после шапки (заголовка)
+  var header = document.querySelector('.header') || document.querySelector('h1');
+  if (header) {
+    var parent = header.closest('.card') ? header.closest('.card').parentNode : header.parentNode;
+    var nextSibling = header.closest('.card') ? header.closest('.card').nextSibling : header.nextSibling;
+    parent.insertBefore(counter, nextSibling);
   }
 
   // 5. ЗАПУСКАЕМ СНЕЖИНКИ
@@ -1719,6 +1720,7 @@ document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); 
     if (typeof showToast === 'function') showToast(enabled ? '❄️ Снежинки включены' : '☀️ Снежинки выключены');
   };
 })();
+  </script>
 </script>
 </body>
 </html>

@@ -1598,25 +1598,23 @@ document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); 
   <script>
 // 🎄 НОВОГОДНЕЕ ОБНОВЛЕНИЕ
 (function() {
-  // 1. МЕНЯЕМ ЦВЕТА ТЕМЫ НА НОВОГОДНИЕ
+  // 1. МЕНЯЕМ ТОЛЬКО ФОНОВЫЕ ЦВЕТА, акцент оставляем зелёным!
   var root = document.documentElement;
-  root.style.setProperty('--bg', '#0d1b0f');
-  root.style.setProperty('--card-bg1', 'rgba(30, 50, 35, .85)');
-  root.style.setProperty('--card-bg2', 'rgba(20, 35, 25, .85)');
-  root.style.setProperty('--card-border', 'rgba(255, 215, 0, .15)');
-  root.style.setProperty('--text', '#fff5e1');
-  root.style.setProperty('--text-muted', '#c9a961');
-  root.style.setProperty('--text-dim', '#8a7a4a');
-  root.style.setProperty('--accent', '#c41e3a');
-  root.style.setProperty('--accent-dark', '#8b0000');
-  // accent-light НЕ меняем — пусть остаётся зелёным для заголовка и цифр
+  root.style.setProperty('--bg', '#0a1a0f');
+  root.style.setProperty('--card-bg1', 'rgba(20, 40, 28, .85)');
+  root.style.setProperty('--card-bg2', 'rgba(15, 30, 20, .85)');
+  root.style.setProperty('--card-border', 'rgba(255, 215, 0, .12)');
+  root.style.setProperty('--text', '#f0f8f0');
+  root.style.setProperty('--text-muted', '#8fb88f');
+  root.style.setProperty('--text-dim', '#6a8a6a');
+  // accent НЕ меняем — пусть остаётся зелёным (#10b981)
   root.style.setProperty('--gold', '#ffd700');
   root.style.setProperty('--gold-dark', '#daa520');
-  root.style.setProperty('--input-bg', 'rgba(0, 0, 0, .35)');
-  root.style.setProperty('--input-border', 'rgba(255, 215, 0, .2)');
-  document.body.style.backgroundImage = 'radial-gradient(circle at 50% 0%, rgba(196,30,58,.1) 0%, transparent 60%)';
+  root.style.setProperty('--input-bg', 'rgba(0, 0, 0, .3)');
+  root.style.setProperty('--input-border', 'rgba(255, 215, 0, .15)');
+  document.body.style.backgroundImage = 'radial-gradient(circle at 50% 0%, rgba(16,185,129,.08) 0%, transparent 60%)';
 
-  // 2. ДОБАВЛЯЕМ СТИЛИ ДЛЯ ГИРЛЯНДЫ И СЧЁТЧИКА
+  // 2. СТИЛИ
   var style = document.createElement('style');
   style.innerHTML = `
     body { padding-top: 10px !important; }
@@ -1629,14 +1627,14 @@ document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); 
     .bulb.pink { color: #ff6bd6; background: #ff6bd6; animation-delay: 1.6s; }
     @keyframes bulbGlow { 0% { opacity: 0.25; transform: scale(0.7); } 100% { opacity: 1; transform: scale(1.2); } }
     
-    .xmas-counter { background: linear-gradient(135deg, rgba(196,30,58,.15), rgba(255,215,0,.08)); border: 1px solid rgba(255,215,0,.2); border-radius: 18px; padding: 18px; margin: 12px 16px; text-align: center; backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,.35); }
-    .xmas-counter .label { font-size: 12px; color: #7c9b8d; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; margin-bottom: 8px; }
+    .xmas-counter { background: linear-gradient(135deg, rgba(16,185,129,.12), rgba(255,215,0,.06)); border: 1px solid rgba(255,215,0,.15); border-radius: 18px; padding: 18px; margin: 12px 16px; text-align: center; backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,.35); }
+    .xmas-counter .label { font-size: 12px; color: #8fb88f; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; margin-bottom: 8px; }
     .xmas-counter .days { font-size: 42px; font-weight: 800; color: #ffd700; text-shadow: 0 0 14px rgba(255,215,0,.5); line-height: 1; }
-    .xmas-counter .sub { font-size: 14px; color: #7c9b8d; margin-top: 8px; }
+    .xmas-counter .sub { font-size: 14px; color: #8fb88f; margin-top: 8px; }
   `;
   document.head.appendChild(style);
 
-  // 3. РИСУЕМ ГИРЛЯНДУ
+  // 3. ГИРЛЯНДА
   var garland = document.createElement('div');
   garland.className = 'garland';
   var colors = ['red', 'green', 'yellow', 'blue', 'pink'];
@@ -1648,7 +1646,7 @@ document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); 
   }
   document.body.prepend(garland);
 
-  // 4. ДОБАВЛЯЕМ СЧЁТЧИК ДО НГ (как полноценная карточка)
+  // 4. СЧЁТЧИК
   var now = new Date();
   var newYear = new Date(now.getFullYear() + 1, 0, 1);
   var diff = newYear - now;
@@ -1663,7 +1661,6 @@ document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); 
   counter.className = 'xmas-counter';
   counter.innerHTML = '<div class="label">🎄 До Нового года</div><div class="days">' + days + '</div><div class="sub">' + daysWord + ' · ' + hours + ' ч ' + mins + ' мин</div>';
   
-  // Вставляем после шапки (заголовка)
   var header = document.querySelector('.header') || document.querySelector('h1');
   if (header) {
     var parent = header.closest('.card') ? header.closest('.card').parentNode : header.parentNode;
@@ -1671,7 +1668,7 @@ document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); 
     parent.insertBefore(counter, nextSibling);
   }
 
-  // 5. ЗАПУСКАЕМ СНЕЖИНКИ
+  // 5. СНЕЖИНКИ
   var SNOWFLAKES = ['❄', '❅', '❆', '✦'];
   var MAX_FLAKES = 30;
   var canvas = document.createElement('canvas');
@@ -1713,7 +1710,6 @@ document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); 
   }
   animate();
 
-  // Функция для отключения снежинок (можно вызвать из консоли: toggleXmasSnow())
   window.toggleXmasSnow = function() {
     enabled = !enabled;
     localStorage.setItem('xmasSnow', enabled ? 'on' : 'off');

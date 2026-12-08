@@ -1684,7 +1684,7 @@ document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); 
 </script>
 
 <script>
-// 🎄 НОВОГОДНЕЕ ОБНОВЛЕНИЕ (УМЕНЬШЕННОЕ)
+// 🎄 НОВОГОДНЕЕ ОБНОВЛЕНИЕ (ГИРЛЯНДА ПО КРУГУ + СЕКУНДЫ)
 if (localStorage.getItem('xmasMode') !== 'off') {
   (function() {
     var root = document.documentElement;
@@ -1699,71 +1699,132 @@ if (localStorage.getItem('xmasMode') !== 'off') {
 
     var style = document.createElement('style');
     style.innerHTML = `
-      body { padding-top: 6px !important; overflow-x: hidden; }
+      body { padding: 6px !important; overflow-x: hidden; }
       
-      /* Гирлянда стала тоньше и бледнее */
-      .garland { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 9998; pointer-events: none; display: flex; justify-content: space-around; background: rgba(0,0,0,0.3); opacity: 0.6; }
-      .bulb { width: 4px; height: 5px; border-radius: 50%; box-shadow: 0 0 4px currentColor; animation: waveGlow 2s infinite alternate; }
-      .bulb.red { color: #ff2d2d; background: #ff2d2d; }
-      .bulb.green { color: #10b981; background: #10b981; }
-      .bulb.yellow { color: #ffd700; background: #ffd700; }
-      .bulb.blue { color: #38bdf8; background: #38bdf8; }
-      .bulb.pink { color: #ff6bd6; background: #ff6bd6; }
-      @keyframes waveGlow { 0% { opacity: 0.3; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.1); } }
+      /* Гирлянда по всему периметру */
+      .garland-wrap { 
+        position: fixed; inset: 0; pointer-events: none; z-index: 9998; overflow: hidden; 
+      }
+      .garland-top, .garland-bottom { 
+        position: absolute; left: 0; right: 0; height: 8px; 
+        display: flex; justify-content: space-evenly; align-items: center; 
+      }
+      .garland-top { top: 0; }
+      .garland-bottom { bottom: 0; }
       
-      /* Сани летают раз в минуту и полупрозрачные */
-      .santa-sleigh { position: fixed; top: 10%; left: -250px; font-size: 30px; z-index: 9996; pointer-events: none; filter: drop-shadow(0 0 5px rgba(255,255,255,0.3)); animation: flySanta 60s linear infinite; opacity: 0.4; }
-      @keyframes flySanta { 0% { transform: translateX(0) translateY(0) rotate(0deg); } 20% { transform: translateX(25vw) translateY(-10px) rotate(-2deg); } 40% { transform: translateX(50vw) translateY(5px) rotate(2deg); } 60% { transform: translateX(75vw) translateY(-10px) rotate(-2deg); } 80% { transform: translateX(100vw) translateY(5px) rotate(2deg); } 100% { transform: translateX(130vw) translateY(0) rotate(0deg); opacity: 0; } }
+      .garland-left, .garland-right { 
+        position: absolute; top: 0; bottom: 0; width: 8px; 
+        display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; 
+      }
+      .garland-left { left: 0; }
+      .garland-right { right: 0; }
+
+      .bulb { 
+        width: 5px; height: 5px; border-radius: 50%; 
+        background-color: currentColor;
+        box-shadow: 0 0 4px currentColor; 
+        animation: pulseBulb 1.5s infinite alternate; 
+        will-change: transform, opacity;
+      }
+      .bulb.red { color: #ff2d2d; }
+      .bulb.green { color: #10b981; }
+      .bulb.yellow { color: #ffd700; }
+      .bulb.blue { color: #38bdf8; }
+      .bulb.pink { color: #ff6bd6; }
       
-      /* Колпак остался, но чуть меньше */
+      @keyframes pulseBulb { 
+        0% { opacity: 0.3; transform: scale(0.8); } 
+        100% { opacity: 1; transform: scale(1.1); } 
+      }
+      
+      /* Колпак */
       .lvl-icon, .xp-badge { position: relative; overflow: visible; }
       .lvl-icon::after, .xp-badge::after { content: '🎅'; position: absolute; top: -14px; right: -8px; font-size: 18px; transform: rotate(20deg); z-index: 10; animation: santaHat 1s ease-out; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
       @keyframes santaHat { 0% { transform: rotate(20deg) scale(0); } 80% { transform: rotate(20deg) scale(1.2); } 100% { transform: rotate(20deg) scale(1); } }
       
-      /* Счётчик стал маленькой аккуратной строчкой */
-      .xmas-counter { background: transparent; border: none; border-bottom: 1px solid rgba(255,215,0,0.2); padding: 4px 16px; margin: 0 16px 12px; text-align: left; display: flex; align-items: center; gap: 8px; opacity: 0.7; border-radius: 0; box-shadow: none; backdrop-filter: none; }
-      .xmas-counter .label { font-size: 10px; color: #8fb88f; text-transform: uppercase; font-weight: 600; margin: 0; }
-      .xmas-counter .days { font-size: 14px; font-weight: 800; color: #ffd700; text-shadow: none; line-height: 1; }
-      .xmas-counter .sub { font-size: 10px; color: #8fb88f; margin: 0; }
+      /* Увеличенный счетчик */
+      .xmas-counter { 
+        background: linear-gradient(135deg, rgba(16,185,129,.15), rgba(255,215,0,.1)); 
+        border: 1px solid rgba(255,215,0,0.3); 
+        padding: 14px 16px; 
+        margin: 0 16px 16px; 
+        text-align: center; 
+        border-radius: 14px; 
+        box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        backdrop-filter: blur(8px);
+      }
+      .xmas-counter .label { font-size: 12px; color: #8fb88f; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; letter-spacing: 0.5px; }
+      .xmas-counter .timer-display { font-size: 20px; font-weight: 800; color: #ffd700; text-shadow: 0 0 10px rgba(255,215,0,0.4); font-variant-numeric: tabular-nums; }
     `;
     document.head.appendChild(style);
 
-    var garland = document.createElement('div');
-    garland.className = 'garland';
+    // Генерация гирлянды по кругу
+    var wrap = document.createElement('div');
+    wrap.className = 'garland-wrap';
+
+    var gTop = document.createElement('div'); gTop.className = 'garland-top';
+    var gBottom = document.createElement('div'); gBottom.className = 'garland-bottom';
+    var gLeft = document.createElement('div'); gLeft.className = 'garland-left';
+    var gRight = document.createElement('div'); gRight.className = 'garland-right';
+
     var colors = ['red', 'green', 'yellow', 'blue', 'pink'];
-    var count = Math.floor(window.innerWidth / 24); // Лампочек стало меньше
-    for (var i = 0; i < count; i++) {
-      var bulb = document.createElement('div');
-      bulb.className = 'bulb ' + colors[i % colors.length];
-      bulb.style.animationDelay = (i * 0.1) + 's';
-      garland.appendChild(bulb);
+    var bulbIndex = 0;
+
+    function createBulb() {
+      var b = document.createElement('div');
+      b.className = 'bulb ' + colors[bulbIndex % colors.length];
+      b.style.animationDelay = (bulbIndex * 0.1) + 's';
+      bulbIndex++;
+      return b;
     }
-    document.body.prepend(garland);
 
-    var santa = document.createElement('div');
-    santa.className = 'santa-sleigh';
-    santa.textContent = '🦌🛷';
-    santa.style.textShadow = 'none';
-    document.body.appendChild(santa);
+    // Оптимальное количество лампочек, чтобы не тормозило
+    var countH = Math.floor(window.innerWidth / 35);
+    var countV = Math.floor(window.innerHeight / 35);
 
-    var now = new Date();
-    var newYear = new Date(now.getFullYear() + 1, 0, 1);
-    var diff = newYear - now;
-    var days = Math.ceil(diff / (1000 * 60 * 60 * 24));
-    var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    var mins = Math.floor((diff / (1000 * 60)) % 60);
-    var daysWord = 'дней';
-    if (days % 10 === 1 && days % 100 !== 11) daysWord = 'день';
-    else if ([2,3,4].indexOf(days % 10) !== -1 && [12,13,14].indexOf(days % 100) === -1) daysWord = 'дня';
+    for (var i = 0; i < countH; i++) { gTop.appendChild(createBulb()); gBottom.appendChild(createBulb()); }
+    for (var i = 0; i < countV; i++) { gLeft.appendChild(createBulb()); gRight.appendChild(createBulb()); }
 
+    wrap.appendChild(gTop);
+    wrap.appendChild(gBottom);
+    wrap.appendChild(gLeft);
+    wrap.appendChild(gRight);
+    document.body.appendChild(wrap);
+
+    // Счётчик с секундами
     var counter = document.createElement('div');
     counter.className = 'xmas-counter';
-    counter.innerHTML = '<div class="label">🎄 До НГ:</div><div class="days">' + days + '</div><div class="sub">' + daysWord + ' · ' + hours + ' ч ' + mins + ' мин</div>';
+    counter.innerHTML = '<div class="label">🎄 До Нового года</div><div class="timer-display" id="xmasTimerDisplay">Загрузка...</div>';
     
     var header = document.querySelector('.header');
     if (header) { header.parentNode.insertBefore(counter, header.nextSibling); }
 
-    // СНЕГ (меньше, без размытия и без искр при клике)
+    function updateXmasTimer() {
+      var el = document.getElementById('xmasTimerDisplay');
+      if (!el) return;
+      
+      var now = new Date();
+      var newYear = new Date(now.getFullYear() + 1, 0, 1);
+      var diff = newYear - now;
+      if (diff < 0) diff = 0;
+      
+      var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      var mins = Math.floor((diff / (1000 * 60)) % 60);
+      var secs = Math.floor((diff / 1000) % 60);
+
+      var daysWord = 'дней';
+      if (days % 10 === 1 && days % 100 !== 11) daysWord = 'день';
+      else if ([2,3,4].indexOf(days % 10) !== -1 && [12,13,14].indexOf(days % 100) === -1) daysWord = 'дня';
+
+      var pad = function(n) { return n < 10 ? '0' + n : n; };
+      el.textContent = days + ' ' + daysWord + ' · ' + pad(hours) + ' ч ' + pad(mins) + ' мин ' + pad(secs) + ' сек';
+    }
+
+    updateXmasTimer();
+    setInterval(updateXmasTimer, 1000);
+
+    // Легкий снег
     var canvas = document.createElement('canvas');
     canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9997;';
     document.body.appendChild(canvas);
@@ -1778,32 +1839,34 @@ if (localStorage.getItem('xmasMode') !== 'off') {
       var depth = Math.random();
       return {
         x: Math.random() * canvas.width, y: -20 - Math.random() * canvas.height,
-        size: 2 + depth * 4, // Снежинки мелкие
+        size: 2 + depth * 3,
         speed: 0.4 + depth * 1, 
-        drift: (Math.random() - 0.5) * 0.5,
-        opacity: 0.2 + depth * 0.4, // Полупрозрачные
-        rotation: Math.random() * 360, 
-        rotSpeed: (Math.random() - 0.5) * 1
+        drift: (Math.random() - 0.5) * 0.3,
+        opacity: 0.2 + depth * 0.4
       };
     }
 
-    // Убрали window.addEventListener('pointerdown') с искрами!
-
     function animate() {
+      requestAnimationFrame(animate);
+      if (document.hidden) return; 
+      
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      while (flakes.length < 15) flakes.push(createFlake()); // Всего 15 снежинок
+      while (flakes.length < 10) flakes.push(createFlake()); 
+      
       for (var i = flakes.length - 1; i >= 0; i--) {
         var f = flakes[i];
-        f.y += f.speed; f.x += f.drift + Math.sin(f.y * 0.02) * 0.2; f.rotation += f.rotSpeed;
-        ctx.save(); ctx.globalAlpha = f.opacity; ctx.translate(f.x, f.y); ctx.rotate(f.rotation * Math.PI / 180);
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, f.size/2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        f.y += f.speed; 
+        f.x += f.drift + Math.sin(f.y * 0.02) * 0.2; 
+        ctx.fillStyle = 'rgba(255,255,255,' + f.opacity + ')'; 
+        ctx.beginPath(); 
+        ctx.arc(f.x, f.y, f.size/2, 0, Math.PI * 2); 
+        ctx.fill(); 
         if (f.y > canvas.height + 20) flakes.splice(i, 1);
       }
-      requestAnimationFrame(animate);
     }
     animate();
   })();
 }
 </script>
 </body>
-</html> 
+</html>

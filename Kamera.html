@@ -405,10 +405,7 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
     </div>
     <div class="card"><div class="card-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Осталось до плана</div><div class="big-number gold" style="font-size:22px" id="remaining">0 ₽</div><div class="sub-text"><span id="remainingPercent">100.0%</span> от плана</div><div class="sub-text" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);">Нужно продавать в день: <span class="accent" id="dailyNeeded">0 ₽</span></div></div>
     <div class="card"><div class="card-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Прогноз плана</div><div class="big-number" style="font-size:22px;color:#fbbf24" id="forecastPercent">0%</div><div class="sub-text" id="forecastText">при текущем темпе</div></div>
-    
-    <!-- НОВАЯ КАРТОЧКА: ПРОГНОЗ ОБОРОТА -->
     <div class="card"><div class="card-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Прогноз оборота</div><div class="big-number" style="font-size:26px" id="forecastTurnover">0 ₽</div><div class="sub-text">ожидаемая сумма к концу месяца</div></div>
-
     <div class="card"><div class="card-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/></svg>Заработано</div>
       <div class="grid-2 inside"><div><div class="sub-text" style="margin-top:0">Сегодня</div><div class="big-number gold" style="font-size:22px" id="todayEarned">0 ₽</div><div class="sub-text" id="todayEarnedBreak">—</div></div><div><div class="sub-text" style="margin-top:0">За месяц</div><div class="big-number gold" style="font-size:22px" id="monthEarned">0 ₽</div><div class="sub-text" id="monthEarnedBreak">—</div></div></div>
     </div>
@@ -499,22 +496,16 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
       <div class="form-group"><label>Сумма возврата за штуку (₽)</label><input type="number" id="adSum" placeholder="0" min="0"></div>
       <button class="btn danger" id="btnAddAD">Сохранить возврат</button>
     </div>
-    
-    <!-- КАРТОЧКА С ВОЗВРАТАМИ И СПИСКОМ -->
     <div class="card">
       <div class="card-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>Возвраты за текущий месяц</div>
       <div class="big-number red" style="font-size:22px" id="adMonthSum">0 ₽</div>
       <div class="sub-text" id="adMonthCount">0 записей</div>
-      
-      <!-- СПИСОК АД ПРЯМО ЗДЕСЬ -->
       <div id="adMonthList" style="margin-top: 14px; border-top: 1px solid var(--card-border); padding-top: 10px;"></div>
     </div>
   </div>
 </div>
 <div id="dots"><span data-screen="home" class="active"></span><span data-screen="add"></span><span data-screen="history"></span><span data-screen="totals"></span><span data-screen="daily"></span><span data-screen="checklist"></span><span data-screen="ad"></span></div>
 <button id="aboutBtn">⚙️</button>
-
-<!-- МОДАЛЬНЫЕ ОКНА -->
 <div id="screen-edit" class="modal-screen">
   <div class="header"><h1>Редактировать</h1></div>
   <div class="card">
@@ -527,7 +518,6 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
     <button class="btn secondary" id="btnEditCancel">Отмена</button>
   </div>
 </div>
-
 <div id="screen-settings" class="modal-screen">
   <div class="header"><h1>⚙️ Настройки</h1></div>
   <div class="settings-section">
@@ -551,6 +541,14 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
     </div>
   </div>
   <div class="settings-section">
+    <div class="settings-title">🎄 Праздничное оформление</div>
+    <label style="display:flex; align-items:center; justify-content:space-between; cursor:pointer; padding:10px 0;">
+      <span style="font-size:14px; font-weight:600;">Новогоднее настроение</span>
+      <input type="checkbox" id="xmasToggle" style="width:24px; height:24px; accent-color:var(--accent); cursor:pointer;">
+    </label>
+    <div class="sub-text" style="margin-top:0;">Снег, сани и гирлянда. Выключи, если надоело.</div>
+  </div>
+  <div class="settings-section">
     <div class="settings-title">💾 Данные</div>
     <button class="btn" id="btnBackup">Данные (бэкап)</button>
     <button class="btn" id="btnSaveFile" style="margin-top:12px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Скачать бэкап в файл</button>
@@ -564,13 +562,12 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
   </div>
   <div class="settings-section">
     <div class="settings-title">ℹ️ О приложении</div>
-    <div class="about-row"><span class="label">Версия</span><span class="value" id="appVersionText">2.18 · фиксы и прогноз</span></div>
+    <div class="about-row"><span class="label">Версия</span><span class="value" id="appVersionText">2.19 · переключатель праздника</span></div>
     <div class="about-row"><span class="label">Разработчик</span><span class="value">Максим</span></div>
     <div class="about-row"><span class="label">Почта</span><span class="value">regionalbarnaul@yandex.ru</span></div>
   </div>
   <button class="btn secondary" id="btnSettingsClose" style="margin-top:8px;">Закрыть</button>
 </div>
-
 <div id="screen-base" class="modal-screen">
   <div class="header"><h1>🗄 База товаров</h1></div>
   <div class="settings-section">
@@ -603,7 +600,6 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
   </div>
   <button class="btn secondary" id="btnBaseClose" style="margin-top:8px;">Закрыть</button>
 </div>
-
 <div class="edit-product-modal" id="editProductModal">
   <div class="edit-product-box">
     <h3>✏️ Редактировать товар</h3>
@@ -614,7 +610,6 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
     <div class="modal-btns"><button class="btn-cancel" id="editProdCancel">Отмена</button><button class="btn-save" id="editProdSave">Сохранить</button></div>
   </div>
 </div>
-
 <div id="screen-backup" class="modal-screen">
   <div class="header"><h1>Данные</h1></div>
   <div class="card"><div class="card-title">Экспорт (сохрани себе)</div><textarea id="exportText" readonly style="width:100%;height:180px;padding:10px;background:var(--input-bg);border:1px solid var(--input-border);border-radius:12px;color:var(--text);font-size:11px;font-family:monospace;outline:none;resize:none;"></textarea></div>
@@ -622,7 +617,6 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
   <div class="card"><div class="card-title">Или вставь текст вручную</div><textarea id="importText2" style="width:100%;height:140px;padding:10px;background:var(--input-bg);border:1px solid var(--input-border);border-radius:12px;color:var(--text);font-size:11px;font-family:monospace;outline:none;resize:none;"></textarea><button class="btn" id="btnRestore">Восстановить из текста</button></div>
   <button class="btn secondary" id="btnBackupClose">Закрыть</button>
 </div>
-
 <div id="screen-import" class="modal-screen">
   <div class="header"><h1>Импорт товаров</h1></div>
   <div class="card">
@@ -631,7 +625,6 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
     <button class="btn secondary" id="btnImportClose">Закрыть</button>
   </div>
 </div>
-
 <div id="liveQRModal">
   <div class="qr-cam-wrap">
     <video id="liveVideo" playsinline autoplay muted></video>
@@ -639,19 +632,14 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
     <div class="qr-controls"><button id="liveTorchBtn" class="qr-ctl">🔦</button><button id="liveCloseBtn" class="qr-ctl close">✕</button></div>
   </div>
 </div>
-
 <div id="successOverlay"><svg class="success-checkmark" viewBox="0 0 120 120"><circle class="check-circle" cx="60" cy="60" r="50"/><path class="check-mark" d="M35 62 L55 82 L88 42"/></svg></div>
-
 <div id="screen-chat">
   <div class="chat-header"><div class="chat-back" id="chatBack">←</div><div style="flex:1"><div class="chat-title">Чат</div><div class="chat-status"><span class="dot"></span><span id="chatOnline">Подключение...</span></div></div></div>
   <div class="chat-messages" id="chatMessages"><div class="msg-empty">Загрузка...</div></div>
   <div class="chat-input-bar"><textarea class="chat-input" id="chatInput" placeholder="Сообщение..." rows="1"></textarea><button class="chat-send" id="chatSend"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>
 </div>
-
 <div class="chat-name-modal" id="chatNameModal"><div class="chat-name-box"><h3>Как тебя зовут?</h3><p>Это имя будет показываться в чате с коллегами</p><input type="text" id="chatNameInput" placeholder="Например, Максим" maxlength="20"><button id="chatNameSave">Войти в чат</button></div></div>
-
-<div class="whats-new-modal" id="whatsNewModal"><div class="whats-new-box"><h3>🎉 Что нового</h3><div class="whats-new-version" id="whatsNewVersion">Версия 2.18</div><div id="whatsNewContent"></div><button class="whats-new-btn" id="whatsNewClose">Понятно</button></div></div>
-
+<div class="whats-new-modal" id="whatsNewModal"><div class="whats-new-box"><h3>🎉 Что нового</h3><div class="whats-new-version" id="whatsNewVersion">Версия 2.19</div><div id="whatsNewContent"></div><button class="whats-new-btn" id="whatsNewClose">Понятно</button></div></div>
 <div class="stats-modal" id="statsModal">
   <div class="stats-box">
     <h3>📊 Статистика</h3>
@@ -808,7 +796,7 @@ function animateNumber(el, target) { if (!el || !el.id) return; var id = el.id; 
 function showSuccessCheckmark() { var el = document.getElementById('successOverlay'); if (!el) return; el.classList.add('show'); var circle = el.querySelector('.check-circle'); var mark = el.querySelector('.check-mark'); if (circle && mark) { circle.style.animation = 'none'; mark.style.animation = 'none'; void circle.offsetWidth; void mark.offsetWidth; circle.style.animation = ''; mark.style.animation = ''; } setTimeout(function() { el.classList.remove('show'); }, 1000); }
 function migrateRegularProducts() { var changed = false; products.forEach(function(p) { if (!p.art) { var art = extractArticleFromName(p.name); if (art) { p.art = art; changed = true; } } if (p.art && p.name) { var cleaned = cleanNameFromArticle(p.name, p.art); if (cleaned !== p.name && cleaned.length > 0) { p.name = cleaned; changed = true; } } }); if (changed) save(); }
 
-function getBackupJSON() { return JSON.stringify({ sales: sales, plans: plans, products: products, salary: salary, xpData: xpData, theme: localStorage.getItem('theme') || 'default', exportDate: new Date().toISOString(), version: '2.18' }, null, 2); }
+function getBackupJSON() { return JSON.stringify({ sales: sales, plans: plans, products: products, salary: salary, xpData: xpData, theme: localStorage.getItem('theme') || 'default', exportDate: new Date().toISOString(), version: '2.19' }, null, 2); }
 function saveBackupToFile() { try { var data = getBackupJSON(); var blob = new Blob([data], {type: 'application/json'}); var url = URL.createObjectURL(blob); var a = document.createElement('a'); a.href = url; a.download = 'tracker_backup.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function() { URL.revokeObjectURL(url); }, 1000); localStorage.setItem('lastBackupDate', today()); return true; } catch(e) { return false; } }
 function maybeAutoBackup() { var last = localStorage.getItem('lastBackupDate'); if (last === today()) return; saveBackupToFile(); }
 function shareBackup() { var data = getBackupJSON(); if (navigator.share) { navigator.share({ title: 'Бэкап трекера', text: data }).then(function() { localStorage.setItem('lastBackupDate', today()); showToast('Бэкап отправлен', 'success'); }).catch(function(){}); } else { navigator.clipboard.writeText(data).then(function() { localStorage.setItem('lastBackupDate', today()); showToast('Скопировано — вставь в MAX', 'success'); }).catch(function() { showToast('Не удалось скопировать', 'error'); }); } }
@@ -1460,6 +1448,22 @@ document.getElementById('btnRestore').onclick = function() { var val = document.
 document.getElementById('btnBackupClose').onclick = function() { document.getElementById('screen-backup').classList.remove('active'); };
 document.getElementById('btnImportClose').onclick = function() { document.getElementById('screen-import').classList.remove('active'); };
 
+// Логика новогодней галочки
+var xmasToggle = document.getElementById('xmasToggle');
+if (xmasToggle) {
+  xmasToggle.checked = localStorage.getItem('xmasMode') !== 'off';
+  xmasToggle.onchange = function() {
+    if (this.checked) {
+      localStorage.setItem('xmasMode', 'on');
+      showToast('🎄 Новогоднее настроение включено', 'success');
+    } else {
+      localStorage.setItem('xmasMode', 'off');
+      showToast('☀️ Обычное оформление включено', 'success');
+    }
+    setTimeout(function() { location.reload(); }, 800); 
+  };
+}
+
 document.getElementById('aboutBtn').onclick = function() { document.getElementById('inputPlan').value = getPlan(currentMonth()) || ''; document.getElementById('inputOklad').value = salary.oklad || ''; document.getElementById('planPercent').textContent = document.getElementById('monthPercent').textContent; document.getElementById('planProgress').textContent = document.getElementById('monthPlan').textContent; var mp = document.getElementById('planProgressBar'); var srcBar = document.getElementById('monthProgress'); mp.style.width = srcBar.style.width; mp.className = srcBar.className; document.getElementById('screen-settings').classList.add('active'); var curTheme = localStorage.getItem('theme') || 'default'; document.querySelectorAll('.theme-option').forEach(function(opt) { opt.classList.toggle('active', opt.dataset.theme === curTheme); }); };
 document.getElementById('btnSettingsClose').onclick = function() { document.getElementById('screen-settings').classList.remove('active'); };
 document.querySelectorAll('.theme-option').forEach(function(opt) { opt.onclick = function() { var theme = this.dataset.theme; applyTheme(theme); showToast('Тема: ' + this.querySelector('.label').textContent, 'success'); }; });
@@ -1508,7 +1512,7 @@ function renderStats(data) {
 }
 function timeAgo(ts) { if (!ts) return '—'; var diff = Date.now() - ts; var min = Math.floor(diff / 60000); if (min < 1) return 'только что'; if (min < 60) return min + ' мин назад'; var h = Math.floor(min / 60); if (h < 24) return h + ' ч назад'; var d = Math.floor(h / 24); if (d === 1) return 'вчера'; if (d < 7) return d + ' дн назад'; return new Date(ts).toLocaleDateString('ru-RU'); }
 
-var APP_VERSION = '2.18';
+var APP_VERSION = '2.19';
 var CHANGELOG_FULL = [
   { v: '1.0–1.6', title: 'Основа', items: ['Продажи, план, отчисления', 'QR-сканер, история, итоги, АД', 'Достижения, бэкап, фокус-лист'] },
   { v: '2.0', title: 'Флагманский дизайн', items: ['Стекло, SVG, градиенты', 'Заработок, прогноз, мини-график'] },
@@ -1526,14 +1530,16 @@ var CHANGELOG_FULL = [
   { v: '2.15', title: 'Правильный расчёт АД', items: ['Логика ДНС (уточнил Андрей Беляев)', 'АД снимает комиссию только за проданное в этом месяце', 'Карточка «Возвраты» — уменьшает оборот'] },
   { v: '2.16', title: 'Продажи по дням', items: ['Новый экран «Продажи по дням» — 7-я точка в свайпе', 'Горизонтальный график по дням', 'Стрелки ◀ ▶ в Итогах — переключение месяцев'] },
   { v: '2.17', title: 'Синхронизация фокуса', items: ['Шестерёнка скрыта на всех экранах, кроме главного', 'Стрелки ◀ ▶ на экране «Итоги» больше не перекрываются', 'Фокус-лист обновляется без кэша и правильно видит проценты', 'Старые фокусные товары автоматически сбрасываются в Firebase'] },
-  { v: '2.18', title: 'Прогноз и АД', items: ['Добавлен прогноз оборота в рублях на главный экран', 'Добавлен список возвратов (АД) прямо на экране АД', 'Новогоднее оформление'] }
+  { v: '2.18', title: 'Прогноз и АД', items: ['Добавлен прогноз оборота в рублях на главный экран', 'Добавлен список возвратов (АД) прямо на экране АД', 'Новогоднее оформление'] },
+  { v: '2.19', title: 'Переключатель праздника', items: ['В настройки добавлена галочка «Новогоднее настроение»', 'Можно отключить снег, сани и гирлянду'] }
 ];
 var CHANGELOG_LATEST = {
-  version: '2.18',
+  version: '2.19',
   items: [
     '📈 Добавлен прогноз оборота в рублях на главный экран',
     '📋 Добавлен список возвратов (АД) прямо на экране АД',
-    '🎄 Новогоднее оформление и гирлянда'
+    '🎄 В настройки добавлена галочка «Новогоднее настроение»',
+    '⚙️ Снег, сани и гирлянду теперь можно отключить'
   ]
 };
 function showWhatsNew() {
@@ -1679,124 +1685,126 @@ document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); 
 
 <script>
 // 🎄 СУПЕР-НОВОГОДНЕЕ ОБНОВЛЕНИЕ (БЕЗ ЗВУКА)
-(function() {
-  var root = document.documentElement;
-  root.style.setProperty('--bg', '#05140a');
-  root.style.setProperty('--card-bg1', 'rgba(15, 35, 20, .85)');
-  root.style.setProperty('--card-bg2', 'rgba(10, 25, 15, .85)');
-  root.style.setProperty('--card-border', 'rgba(255, 215, 0, .15)');
-  root.style.setProperty('--text', '#f0f8f0');
-  root.style.setProperty('--text-muted', '#8fb88f');
-  root.style.setProperty('--gold', '#ffd700');
-  document.body.style.backgroundImage = 'radial-gradient(circle at 50% 0%, rgba(16,185,129,.1) 0%, transparent 60%)';
+if (localStorage.getItem('xmasMode') !== 'off') {
+  (function() {
+    var root = document.documentElement;
+    root.style.setProperty('--bg', '#05140a');
+    root.style.setProperty('--card-bg1', 'rgba(15, 35, 20, .85)');
+    root.style.setProperty('--card-bg2', 'rgba(10, 25, 15, .85)');
+    root.style.setProperty('--card-border', 'rgba(255, 215, 0, .15)');
+    root.style.setProperty('--text', '#f0f8f0');
+    root.style.setProperty('--text-muted', '#8fb88f');
+    root.style.setProperty('--gold', '#ffd700');
+    document.body.style.backgroundImage = 'radial-gradient(circle at 50% 0%, rgba(16,185,129,.1) 0%, transparent 60%)';
 
-  var style = document.createElement('style');
-  style.innerHTML = `
-    body { padding-top: 10px !important; overflow-x: hidden; }
-    .garland { position: fixed; top: 0; left: 0; right: 0; height: 8px; z-index: 9998; pointer-events: none; display: flex; justify-content: space-around; background: rgba(0,0,0,0.6); }
-    .bulb { width: 6px; height: 8px; border-radius: 50%; box-shadow: 0 0 8px currentColor, 0 0 12px currentColor; animation: waveGlow 2s infinite alternate; }
-    .bulb.red { color: #ff2d2d; background: #ff2d2d; }
-    .bulb.green { color: #10b981; background: #10b981; }
-    .bulb.yellow { color: #ffd700; background: #ffd700; }
-    .bulb.blue { color: #38bdf8; background: #38bdf8; }
-    .bulb.pink { color: #ff6bd6; background: #ff6bd6; }
-    @keyframes waveGlow { 0% { opacity: 0.3; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.3); } }
-    .santa-sleigh { position: fixed; top: 15%; left: -250px; font-size: 50px; z-index: 9996; pointer-events: none; filter: drop-shadow(0 0 10px rgba(255,255,255,0.5)); animation: flySanta 18s linear infinite; opacity: 0.85; }
-    @keyframes flySanta { 0% { transform: translateX(0) translateY(0) rotate(0deg); } 20% { transform: translateX(25vw) translateY(-30px) rotate(-5deg); } 40% { transform: translateX(50vw) translateY(10px) rotate(5deg); } 60% { transform: translateX(75vw) translateY(-20px) rotate(-5deg); } 80% { transform: translateX(100vw) translateY(20px) rotate(5deg); } 100% { transform: translateX(130vw) translateY(0) rotate(0deg); opacity: 0; } }
-    .lvl-icon, .xp-badge { position: relative; overflow: visible; }
-    .lvl-icon::after, .xp-badge::after { content: '🎅'; position: absolute; top: -18px; right: -12px; font-size: 24px; transform: rotate(20deg); z-index: 10; animation: santaHat 1s ease-out; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
-    @keyframes santaHat { 0% { transform: rotate(20deg) scale(0); } 80% { transform: rotate(20deg) scale(1.2); } 100% { transform: rotate(20deg) scale(1); } }
-    .xmas-counter { background: linear-gradient(135deg, rgba(16,185,129,.12), rgba(255,215,0,.06)); border: 1px solid rgba(255,215,0,.2); border-radius: 18px; padding: 18px; margin: 12px 16px; text-align: center; backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,.35); }
-    .xmas-counter .label { font-size: 12px; color: #8fb88f; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; margin-bottom: 8px; }
-    .xmas-counter .days { font-size: 42px; font-weight: 800; color: #ffd700; text-shadow: 0 0 14px rgba(255,215,0,.5); line-height: 1; }
-    .xmas-counter .sub { font-size: 14px; color: #8fb88f; margin-top: 8px; }
-  `;
-  document.head.appendChild(style);
+    var style = document.createElement('style');
+    style.innerHTML = `
+      body { padding-top: 10px !important; overflow-x: hidden; }
+      .garland { position: fixed; top: 0; left: 0; right: 0; height: 8px; z-index: 9998; pointer-events: none; display: flex; justify-content: space-around; background: rgba(0,0,0,0.6); }
+      .bulb { width: 6px; height: 8px; border-radius: 50%; box-shadow: 0 0 8px currentColor, 0 0 12px currentColor; animation: waveGlow 2s infinite alternate; }
+      .bulb.red { color: #ff2d2d; background: #ff2d2d; }
+      .bulb.green { color: #10b981; background: #10b981; }
+      .bulb.yellow { color: #ffd700; background: #ffd700; }
+      .bulb.blue { color: #38bdf8; background: #38bdf8; }
+      .bulb.pink { color: #ff6bd6; background: #ff6bd6; }
+      @keyframes waveGlow { 0% { opacity: 0.3; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.3); } }
+      .santa-sleigh { position: fixed; top: 15%; left: -250px; font-size: 50px; z-index: 9996; pointer-events: none; filter: drop-shadow(0 0 10px rgba(255,255,255,0.5)); animation: flySanta 18s linear infinite; opacity: 0.85; }
+      @keyframes flySanta { 0% { transform: translateX(0) translateY(0) rotate(0deg); } 20% { transform: translateX(25vw) translateY(-30px) rotate(-5deg); } 40% { transform: translateX(50vw) translateY(10px) rotate(5deg); } 60% { transform: translateX(75vw) translateY(-20px) rotate(-5deg); } 80% { transform: translateX(100vw) translateY(20px) rotate(5deg); } 100% { transform: translateX(130vw) translateY(0) rotate(0deg); opacity: 0; } }
+      .lvl-icon, .xp-badge { position: relative; overflow: visible; }
+      .lvl-icon::after, .xp-badge::after { content: '🎅'; position: absolute; top: -18px; right: -12px; font-size: 24px; transform: rotate(20deg); z-index: 10; animation: santaHat 1s ease-out; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+      @keyframes santaHat { 0% { transform: rotate(20deg) scale(0); } 80% { transform: rotate(20deg) scale(1.2); } 100% { transform: rotate(20deg) scale(1); } }
+      .xmas-counter { background: linear-gradient(135deg, rgba(16,185,129,.12), rgba(255,215,0,.06)); border: 1px solid rgba(255,215,0,.2); border-radius: 18px; padding: 18px; margin: 12px 16px; text-align: center; backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,.35); }
+      .xmas-counter .label { font-size: 12px; color: #8fb88f; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; margin-bottom: 8px; }
+      .xmas-counter .days { font-size: 42px; font-weight: 800; color: #ffd700; text-shadow: 0 0 14px rgba(255,215,0,.5); line-height: 1; }
+      .xmas-counter .sub { font-size: 14px; color: #8fb88f; margin-top: 8px; }
+    `;
+    document.head.appendChild(style);
 
-  var garland = document.createElement('div');
-  garland.className = 'garland';
-  var colors = ['red', 'green', 'yellow', 'blue', 'pink'];
-  var count = Math.floor(window.innerWidth / 18);
-  for (var i = 0; i < count; i++) {
-    var bulb = document.createElement('div');
-    bulb.className = 'bulb ' + colors[i % colors.length];
-    bulb.style.animationDelay = (i * 0.1) + 's';
-    garland.appendChild(bulb);
-  }
-  document.body.prepend(garland);
-
-  var santa = document.createElement('div');
-  santa.className = 'santa-sleigh';
-  santa.textContent = '🦌🛷';
-  santa.style.textShadow = '0 0 10px #ffd700';
-  document.body.appendChild(santa);
-
-  var now = new Date();
-  var newYear = new Date(now.getFullYear() + 1, 0, 1);
-  var diff = newYear - now;
-  var days = Math.ceil(diff / (1000 * 60 * 60 * 24));
-  var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  var mins = Math.floor((diff / (1000 * 60)) % 60);
-  var daysWord = 'дней';
-  if (days % 10 === 1 && days % 100 !== 11) daysWord = 'день';
-  else if ([2,3,4].indexOf(days % 10) !== -1 && [12,13,14].indexOf(days % 100) === -1) daysWord = 'дня';
-
-  var counter = document.createElement('div');
-  counter.className = 'xmas-counter';
-  counter.innerHTML = '<div class="label">🎄 До Нового года</div><div class="days">' + days + '</div><div class="sub">' + daysWord + ' · ' + hours + ' ч ' + mins + ' мин</div>';
-  
-  var header = document.querySelector('.header');
-  if (header) { header.parentNode.insertBefore(counter, header.nextSibling); }
-
-  var canvas = document.createElement('canvas');
-  canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9997;';
-  document.body.appendChild(canvas);
-  var ctx = canvas.getContext('2d');
-  var flakes = [];
-  var sparks = [];
-  
-  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-  resize();
-  window.addEventListener('resize', resize);
-
-  function createFlake() {
-    var depth = Math.random();
-    return {
-      x: Math.random() * canvas.width, y: -20 - Math.random() * canvas.height,
-      size: 4 + depth * 12, speed: 0.5 + depth * 2, drift: (Math.random() - 0.5) * 1,
-      opacity: 0.3 + depth * 0.7, blur: depth > 0.6 ? (depth - 0.6) * 5 : 0,
-      rotation: Math.random() * 360, rotSpeed: (Math.random() - 0.5) * 2
-    };
-  }
-
-  window.addEventListener('pointerdown', function(e) {
-    for (var i = 0; i < 8; i++) {
-      sparks.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 0.5) * 10 - 3, life: 1, size: 2 + Math.random() * 4, color: Math.random() > 0.5 ? '#ffd700' : '#ffffff' });
+    var garland = document.createElement('div');
+    garland.className = 'garland';
+    var colors = ['red', 'green', 'yellow', 'blue', 'pink'];
+    var count = Math.floor(window.innerWidth / 18);
+    for (var i = 0; i < count; i++) {
+      var bulb = document.createElement('div');
+      bulb.className = 'bulb ' + colors[i % colors.length];
+      bulb.style.animationDelay = (i * 0.1) + 's';
+      garland.appendChild(bulb);
     }
-  });
+    document.body.prepend(garland);
 
-  function animate() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    while (flakes.length < 50) flakes.push(createFlake());
-    for (var i = flakes.length - 1; i >= 0; i--) {
-      var f = flakes[i];
-      f.y += f.speed; f.x += f.drift + Math.sin(f.y * 0.02) * 0.5; f.rotation += f.rotSpeed;
-      ctx.save(); ctx.globalAlpha = f.opacity; ctx.translate(f.x, f.y); ctx.rotate(f.rotation * Math.PI / 180);
-      if (f.blur > 0) { ctx.filter = 'blur(' + f.blur + 'px)'; } else { ctx.shadowColor = 'rgba(255,255,255,0.8)'; ctx.shadowBlur = 4; }
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, f.size/2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      if (f.y > canvas.height + 20) flakes.splice(i, 1);
+    var santa = document.createElement('div');
+    santa.className = 'santa-sleigh';
+    santa.textContent = '🦌🛷';
+    santa.style.textShadow = '0 0 10px #ffd700';
+    document.body.appendChild(santa);
+
+    var now = new Date();
+    var newYear = new Date(now.getFullYear() + 1, 0, 1);
+    var diff = newYear - now;
+    var days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    var mins = Math.floor((diff / (1000 * 60)) % 60);
+    var daysWord = 'дней';
+    if (days % 10 === 1 && days % 100 !== 11) daysWord = 'день';
+    else if ([2,3,4].indexOf(days % 10) !== -1 && [12,13,14].indexOf(days % 100) === -1) daysWord = 'дня';
+
+    var counter = document.createElement('div');
+    counter.className = 'xmas-counter';
+    counter.innerHTML = '<div class="label">🎄 До Нового года</div><div class="days">' + days + '</div><div class="sub">' + daysWord + ' · ' + hours + ' ч ' + mins + ' мин</div>';
+    
+    var header = document.querySelector('.header');
+    if (header) { header.parentNode.insertBefore(counter, header.nextSibling); }
+
+    var canvas = document.createElement('canvas');
+    canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9997;';
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+    var flakes = [];
+    var sparks = [];
+    
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function createFlake() {
+      var depth = Math.random();
+      return {
+        x: Math.random() * canvas.width, y: -20 - Math.random() * canvas.height,
+        size: 4 + depth * 12, speed: 0.5 + depth * 2, drift: (Math.random() - 0.5) * 1,
+        opacity: 0.3 + depth * 0.7, blur: depth > 0.6 ? (depth - 0.6) * 5 : 0,
+        rotation: Math.random() * 360, rotSpeed: (Math.random() - 0.5) * 2
+      };
     }
-    for (var j = sparks.length - 1; j >= 0; j--) {
-      var s = sparks[j];
-      s.x += s.vx; s.y += s.vy; s.vy += 0.2; s.life -= 0.03;
-      if (s.life <= 0) { sparks.splice(j, 1); continue; }
-      ctx.save(); ctx.globalAlpha = s.life; ctx.fillStyle = s.color; ctx.shadowColor = s.color; ctx.shadowBlur = 10;
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+
+    window.addEventListener('pointerdown', function(e) {
+      for (var i = 0; i < 8; i++) {
+        sparks.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 0.5) * 10 - 3, life: 1, size: 2 + Math.random() * 4, color: Math.random() > 0.5 ? '#ffd700' : '#ffffff' });
+      }
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      while (flakes.length < 50) flakes.push(createFlake());
+      for (var i = flakes.length - 1; i >= 0; i--) {
+        var f = flakes[i];
+        f.y += f.speed; f.x += f.drift + Math.sin(f.y * 0.02) * 0.5; f.rotation += f.rotSpeed;
+        ctx.save(); ctx.globalAlpha = f.opacity; ctx.translate(f.x, f.y); ctx.rotate(f.rotation * Math.PI / 180);
+        if (f.blur > 0) { ctx.filter = 'blur(' + f.blur + 'px)'; } else { ctx.shadowColor = 'rgba(255,255,255,0.8)'; ctx.shadowBlur = 4; }
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, f.size/2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        if (f.y > canvas.height + 20) flakes.splice(i, 1);
+      }
+      for (var j = sparks.length - 1; j >= 0; j--) {
+        var s = sparks[j];
+        s.x += s.vx; s.y += s.vy; s.vy += 0.2; s.life -= 0.03;
+        if (s.life <= 0) { sparks.splice(j, 1); continue; }
+        ctx.save(); ctx.globalAlpha = s.life; ctx.fillStyle = s.color; ctx.shadowColor = s.color; ctx.shadowBlur = 10;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }
+      requestAnimationFrame(animate);
     }
-    requestAnimationFrame(animate);
-  }
-  animate();
-})();
+    animate();
+  })();
+}
 </script>
 </body>
 </html>

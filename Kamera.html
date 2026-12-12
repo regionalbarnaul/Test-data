@@ -1869,7 +1869,7 @@ if (localStorage.getItem('xmasMode') !== 'off') {
 }
 </script>
 <script type="module">
-// 🔔 НЕЗАВИСИМЫЕ УВЕДОМЛЕНИЯ ЧАТА
+// 🔔 УВЕДОМЛЕНИЯ ЧАТА v2 — надёжный сброс при открытии чата
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
 import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
@@ -1884,16 +1884,15 @@ const cfg = {
   appId: "1:576975275559:web:8c5a34d512adb4bfa37002"
 };
 
-const app = initializeApp(cfg, 'notif');
+const app = initializeApp(cfg, 'notif2');
 const db = getDatabase(app);
 const auth = getAuth(app);
 
-// CSS бейджа
 const st = document.createElement('style');
 st.textContent = `#chatBadge{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:none;align-items:center;justify-content:center;padding:0 5px;box-shadow:0 2px 8px rgba(239,68,68,.5);z-index:100;pointer-events:none;}#chatBadge.show{display:flex;animation:badgePop .3s ease;}@keyframes badgePop{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}`;
 document.head.appendChild(st);
 
-let badge = null, prevUnread = -1, ready = false;
+let badge = null, prevUnread = -1;
 let notifLastRead = parseInt(localStorage.getItem('notifLastRead') || '0', 10);
 
 function chatIsOpen() {
@@ -1905,6 +1904,13 @@ function setBadge(n) {
   if (!badge) return;
   if (n > 0) { badge.textContent = n > 99 ? '99+' : String(n); badge.classList.add('show'); }
   else { badge.classList.remove('show'); }
+}
+
+function resetBadge() {
+  notifLastRead = Date.now();
+  try { localStorage.setItem('notifLastRead', String(notifLastRead)); } catch(e) {}
+  prevUnread = 0;
+  setBadge(0);
 }
 
 function ping() {
@@ -1921,7 +1927,7 @@ function ping() {
   } catch (e) {}
 }
 
-// ждём кнопку чата, вешаем бейдж
+// 1. Ждём кнопку и вешаем бейдж
 (function waitBtn() {
   const btn = document.getElementById('chatInlineBtn');
   if (!btn) { setTimeout(waitBtn, 500); return; }
@@ -1929,22 +1935,34 @@ function ping() {
   badge = document.createElement('span');
   badge.id = 'chatBadge';
   btn.appendChild(badge);
-  ready = true;
 })();
 
-// сброс при открытии чата
+// 2. Сброс по клику на кнопку (любой вложенный элемент)
 document.addEventListener('click', function (e) {
-  if (e.target && (e.target.id === 'chatInlineBtn' || e.target.closest('#chatInlineBtn'))) {
-    setTimeout(function () {
-      notifLastRead = Date.now();
-      localStorage.setItem('notifLastRead', String(notifLastRead));
-      prevUnread = 0;
-      setBadge(0);
-    }, 200);
+  const target = e.target;
+  if (target && (target.id === 'chatInlineBtn' || (target.closest && target.closest('#chatInlineBtn')))) {
+    setTimeout(resetBadge, 100);
   }
-});
+}, true); // capture=true — срабатывает ДО основного обработчика
 
-// подписка на чат
+// 3. ГЛАВНОЕ: следим за открытием экрана чата через MutationObserver
+(function watchChatScreen() {
+  const chatScreen = document.getElementById('screen-chat');
+  if (!chatScreen) { setTimeout(watchChatScreen, 500); return; }
+  
+  const observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(m) {
+      if (m.attributeName === 'class') {
+        if (chatScreen.classList.contains('active')) {
+          resetBadge(); // чат открылся — сбрасываем
+        }
+      }
+    });
+  });
+  observer.observe(chatScreen, { attributes: true, attributeFilter: ['class'] });
+})();
+
+// 4. Подписка на сообщения
 function subscribe() {
   onValue(ref(db, 'chat/messages'), function (snap) {
     const data = snap.val() || {};
@@ -1952,23 +1970,20 @@ function subscribe() {
     Object.keys(data).forEach(function (k) {
       if (data[k] && data[k].ts && data[k].ts > notifLastRead) unread++;
     });
+    
+    // Если чат открыт — сразу сбрасываем
     if (chatIsOpen()) {
-      notifLastRead = Date.now();
-      localStorage.setItem('notifLastRead', String(notifLastRead));
-      prevUnread = 0;
-      setBadge(0);
+      resetBadge();
       return;
     }
+    
     setBadge(unread);
-    if (prevUnread >= 0 && unread > prevUnread) ping(); // звук только на НОВОЕ
+    if (prevUnread >= 0 && unread > prevUnread) ping();
     prevUnread = unread;
   });
 }
 
-signInAnonymously(auth).then(subscribe).catch(function () {
-  // даже без auth пробуем читать (если правила открыты)
-  subscribe();
-});
+signInAnonymously(auth).then(subscribe).catch(subscribe);
 </script>
 </body>
 </html>

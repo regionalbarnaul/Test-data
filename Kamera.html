@@ -1868,51 +1868,107 @@ if (localStorage.getItem('xmasMode') !== 'off') {
   })();
 }
 </script>
-<script>
-// 🔔 УВЕДОМЛЕНИЯ ЧАТА — вставить ОДИН РАЗ в конец файла
-(function() {
-  function init() {
-    var btn = document.getElementById('chatInlineBtn');
-    if (!btn) { setTimeout(init, 1000); return; }
-    btn.style.position = 'relative';
-    
-    var badge = document.getElementById('chatBadge');
-    if (!badge) {
-      badge = document.createElement('span');
-      badge.id = 'chatBadge';
-      badge.style.cssText = 'position:absolute;top:-6px;right:-6px;background:#ef4444;color:white;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:none;align-items:center;justify-content:center;padding:0 5px;box-shadow:0 2px 8px rgba(239,68,68,0.5);z-index:100;pointer-events:none;';
-      btn.appendChild(badge);
-    }
-    
-    if (typeof updateBadge === 'function') {
-      var orig = updateBadge;
-      var last = 0;
-      window.updateBadge = function(count) {
-        orig(count);
-        if (badge) {
-          badge.textContent = count > 99 ? '99+' : String(count);
-          badge.style.display = count > 0 ? 'flex' : 'none';
-        }
-        if (count > last && last >= 0) {
-          try { if (navigator.vibrate) navigator.vibrate([100, 50, 100]); } catch(e) {}
-          try {
-            var AC = window.AudioContext || window.webkitAudioContext;
-            if (AC) {
-              var c = new AC(), o = c.createOscillator(), g = c.createGain();
-              o.connect(g); g.connect(c.destination);
-              o.frequency.value = 880; o.type = 'sine';
-              g.gain.setValueAtTime(0.25, c.currentTime);
-              g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.4);
-              o.start(c.currentTime); o.stop(c.currentTime + 0.4);
-            }
-          } catch(e) {}
-        }
-        last = count;
-      };
-    }
-  }
-  init();
+<script type="module">
+// 🔔 НЕЗАВИСИМЫЕ УВЕДОМЛЕНИЯ ЧАТА
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+
+const cfg = {
+  apiKey: "AIzaSyCSO7WOy2y6RCpLb2BSGAHtAd75YI8-Erc",
+  authDomain: "tracker-chat-372b9.firebaseapp.com",
+  databaseURL: "https://tracker-chat-372b9-default-rtdb.firebaseio.com",
+  projectId: "tracker-chat-372b9",
+  storageBucket: "tracker-chat-372b9.firebasestorage.app",
+  messagingSenderId: "576975275559",
+  appId: "1:576975275559:web:8c5a34d512adb4bfa37002"
+};
+
+const app = initializeApp(cfg, 'notif');
+const db = getDatabase(app);
+const auth = getAuth(app);
+
+// CSS бейджа
+const st = document.createElement('style');
+st.textContent = `#chatBadge{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:none;align-items:center;justify-content:center;padding:0 5px;box-shadow:0 2px 8px rgba(239,68,68,.5);z-index:100;pointer-events:none;}#chatBadge.show{display:flex;animation:badgePop .3s ease;}@keyframes badgePop{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}`;
+document.head.appendChild(st);
+
+let badge = null, prevUnread = -1, ready = false;
+let notifLastRead = parseInt(localStorage.getItem('notifLastRead') || '0', 10);
+
+function chatIsOpen() {
+  const s = document.getElementById('screen-chat');
+  return s && s.classList.contains('active');
+}
+
+function setBadge(n) {
+  if (!badge) return;
+  if (n > 0) { badge.textContent = n > 99 ? '99+' : String(n); badge.classList.add('show'); }
+  else { badge.classList.remove('show'); }
+}
+
+function ping() {
+  try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const c = new AC(), o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.type = 'sine'; o.frequency.value = 880;
+    g.gain.setValueAtTime(0.25, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.4);
+    o.start(c.currentTime); o.stop(c.currentTime + 0.4);
+  } catch (e) {}
+}
+
+// ждём кнопку чата, вешаем бейдж
+(function waitBtn() {
+  const btn = document.getElementById('chatInlineBtn');
+  if (!btn) { setTimeout(waitBtn, 500); return; }
+  if (getComputedStyle(btn).position === 'static') btn.style.position = 'relative';
+  badge = document.createElement('span');
+  badge.id = 'chatBadge';
+  btn.appendChild(badge);
+  ready = true;
 })();
+
+// сброс при открытии чата
+document.addEventListener('click', function (e) {
+  if (e.target && (e.target.id === 'chatInlineBtn' || e.target.closest('#chatInlineBtn'))) {
+    setTimeout(function () {
+      notifLastRead = Date.now();
+      localStorage.setItem('notifLastRead', String(notifLastRead));
+      prevUnread = 0;
+      setBadge(0);
+    }, 200);
+  }
+});
+
+// подписка на чат
+function subscribe() {
+  onValue(ref(db, 'chat/messages'), function (snap) {
+    const data = snap.val() || {};
+    let unread = 0;
+    Object.keys(data).forEach(function (k) {
+      if (data[k] && data[k].ts && data[k].ts > notifLastRead) unread++;
+    });
+    if (chatIsOpen()) {
+      notifLastRead = Date.now();
+      localStorage.setItem('notifLastRead', String(notifLastRead));
+      prevUnread = 0;
+      setBadge(0);
+      return;
+    }
+    setBadge(unread);
+    if (prevUnread >= 0 && unread > prevUnread) ping(); // звук только на НОВОЕ
+    prevUnread = unread;
+  });
+}
+
+signInAnonymously(auth).then(subscribe).catch(function () {
+  // даже без auth пробуем читать (если правила открыты)
+  subscribe();
+});
 </script>
 </body>
 </html>

@@ -1868,74 +1868,50 @@ if (localStorage.getItem('xmasMode') !== 'off') {
   })();
 }
 </script>
-  <script>
-// 🔔 УВЕДОМЛЕНИЯ В ЧАТЕ (бейдж + звук + вибрация)
+<script>
+// 🔔 УВЕДОМЛЕНИЯ ЧАТА — вставить ОДИН РАЗ в конец файла
 (function() {
-  // Ждём появления кнопки чата
-  function waitForChatBtn() {
+  function init() {
     var btn = document.getElementById('chatInlineBtn');
-    if (!btn) {
-      setTimeout(waitForChatBtn, 500);
-      return;
+    if (!btn) { setTimeout(init, 1000); return; }
+    btn.style.position = 'relative';
+    
+    var badge = document.getElementById('chatBadge');
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.id = 'chatBadge';
+      badge.style.cssText = 'position:absolute;top:-6px;right:-6px;background:#ef4444;color:white;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:none;align-items:center;justify-content:center;padding:0 5px;box-shadow:0 2px 8px rgba(239,68,68,0.5);z-index:100;pointer-events:none;';
+      btn.appendChild(badge);
     }
     
-    // Делаем кнопку позиционированной, если ещё нет
-    if (getComputedStyle(btn).position === 'static') {
-      btn.style.position = 'relative';
-    }
-    
-    // Создаём бейдж
-    var badge = document.createElement('span');
-    badge.id = 'chatBadge';
-    badge.textContent = '0';
-    badge.style.cssText = 'position:absolute;top:-6px;right:-6px;background:#ef4444;color:white;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:none;align-items:center;justify-content:center;padding:0 5px;box-shadow:0 2px 8px rgba(239,68,68,0.5);z-index:100;pointer-events:none;';
-    btn.appendChild(badge);
-    
-    // Переопределяем updateBadge — добавляем звук и вибрацию
     if (typeof updateBadge === 'function') {
-      var originalUpdateBadge = updateBadge;
-      var lastCount = 0;
+      var orig = updateBadge;
+      var last = 0;
       window.updateBadge = function(count) {
-        originalUpdateBadge(count);
-        
-        // Наш бейдж
-        if (count > 0) {
+        orig(count);
+        if (badge) {
           badge.textContent = count > 99 ? '99+' : String(count);
-          badge.style.display = 'flex';
-        } else {
-          badge.style.display = 'none';
+          badge.style.display = count > 0 ? 'flex' : 'none';
         }
-        
-        // Звук и вибрация при новом сообщении
-        if (count > lastCount && lastCount >= 0) {
-          // Вибрация
-          if (navigator.vibrate) {
-            try { navigator.vibrate([100, 50, 100]); } catch(e) {}
-          }
-          // Звук
+        if (count > last && last >= 0) {
+          try { if (navigator.vibrate) navigator.vibrate([100, 50, 100]); } catch(e) {}
           try {
-            var AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (AudioCtx) {
-              var ctx = new AudioCtx();
-              var osc = ctx.createOscillator();
-              var gain = ctx.createGain();
-              osc.connect(gain);
-              gain.connect(ctx.destination);
-              osc.frequency.value = 880;
-              osc.type = 'sine';
-              gain.gain.setValueAtTime(0.25, ctx.currentTime);
-              gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
-              osc.start(ctx.currentTime);
-              osc.stop(ctx.currentTime + 0.4);
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) {
+              var c = new AC(), o = c.createOscillator(), g = c.createGain();
+              o.connect(g); g.connect(c.destination);
+              o.frequency.value = 880; o.type = 'sine';
+              g.gain.setValueAtTime(0.25, c.currentTime);
+              g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.4);
+              o.start(c.currentTime); o.stop(c.currentTime + 0.4);
             }
           } catch(e) {}
         }
-        lastCount = count;
+        last = count;
       };
     }
   }
-  
-  waitForChatBtn();
+  init();
 })();
 </script>
 </body>

@@ -1076,20 +1076,22 @@ function render() {
   var fccEl = document.getElementById('forecastCompare');
   if (fccEl) {
     if (mPlan > 0) {
-      if (forecastKpiCoef < 1 && forecastKpiCoef > 0) {
-        fccEl.innerHTML = '⚠️ Если не дотянешь до 90%, коэффициент срежет премию до <b>' + forecastKpiCoef.toFixed(2) + '</b>';
-        fccEl.style.color = '#fbbf24';
-      } else if (forecastKpiCoef === 0) {
-        fccEl.innerHTML = '🚨 Прогноз ниже 80%. В этом месяце премия сгорит (коэф. 0).';
-        fccEl.style.color = '#ef4444';
-      } else {
-        fccEl.innerHTML = '✅ При текущем темпе премия будет начислена в полном объеме.';
-        fccEl.style.color = '#10b981';
-      }
-    } else {
-      fccEl.textContent = 'План на месяц не задан';
-      fccEl.style.color = '';
-    }
+  var needTo80 = Math.max(0, mPlan * 0.8 - netTurnover);
+  var needTo90 = Math.max(0, mPlan * 0.9 - netTurnover);
+  var perDayTo80 = dl > 0 ? needTo80 / dl : 0;
+  var perDayTo90 = dl > 0 ? needTo90 / dl : 0;
+  var baseCommRate = netTurnover > 0 ? (rawMComm / netTurnover) : 0;
+  var commAt80 = baseCommRate * (mPlan * 0.8);
+  var commAt90 = baseCommRate * (mPlan * 0.9);
+  var earnedAt0 = salary.oklad;
+  var earnedAt80 = salary.oklad + commAt80 * 0.9;
+  var earnedAt90 = salary.oklad + commAt90;
+  fccEl.innerHTML = '<div style="margin-bottom:8px"><span style="color:#ef4444">🚨 Ниже 80%:</span> ' + fmt(earnedAt0) + ' (только оклад)</div><div style="margin-bottom:8px"><span style="color:#fbbf24">🎯 До 80%:</span> ' + fmt(earnedAt80) + ' <span style="color:#7c9b8d;font-size:11px">(нужно +' + fmt(needTo80) + ', ' + fmt(perDayTo80) + '/день)</span></div><div><span style="color:#10b981">✅ До 90%:</span> ' + fmt(earnedAt90) + ' <span style="color:#7c9b8d;font-size:11px">(нужно +' + fmt(needTo90) + ', ' + fmt(perDayTo90) + '/день)</span></div>';
+  fccEl.style.color = '';
+} else {
+  fccEl.textContent = 'План на месяц не задан';
+  fccEl.style.color = '';
+}
   }
 
   var bar = document.getElementById('monthProgress'); if (bar) { bar.style.width = Math.min(100, pct) + '%'; setProgressClass(bar, pct); }

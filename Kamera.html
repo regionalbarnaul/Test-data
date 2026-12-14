@@ -1702,6 +1702,62 @@ function shareImage(type) { drawShareImage(type, function(blob) { var filename =
 document.getElementById('btnShareDay').onclick = function() { vibrateLight(); showToast('Готовлю картинку...', 'warn'); setTimeout(function() { shareImage('day'); }, 300); };
 document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); showToast('Готовлю картинку...', 'warn'); setTimeout(function() { shareImage('month'); }, 300); };
 </script>
+  <script>
+// 💰 Грязные + правильные отчисления на обоих экранах. render() не трогает.
+(function(){
+  function fmt(n){ return Math.round(n).toLocaleString('ru-RU')+' ₽'; }
+  function pad(n){ return n<10?'0'+n:''+n; }
+  function monthStr(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1); }
+  function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,' ').trim(); }
+  function kpi(p){ if(p>=90)return 1; if(p>=80)return p/100+0.1; return 0; }
+  function adCut(sales,ads){
+    var by={}; sales.forEach(function(s){var k=norm(s.name); if(!by[k])by[k]={sum:0,c:0}; by[k].sum+=s.sum; by[k].c+=s.commission;});
+    var cut=0; ads.forEach(function(ad){var k=norm(ad.name); var s=by[k]; if(s&&s.sum>0){var a=Math.abs(ad.sum); var cov=Math.min(a,s.sum); var pc=s.c/s.sum; cut+=cov*pc; s.sum-=cov; s.c-=cov*pc;}});
+    return cut;
+  }
+  function calc(monthKey){
+    var S=JSON.parse(localStorage.getItem('sales')||'[]');
+    var P=JSON.parse(localStorage.getItem('plans')||'{}');
+    var mS=S.filter(function(s){return s.date.indexOf(monthKey)===0&&!s.isAD;});
+    var mA=S.filter(function(s){return s.date.indexOf(monthKey)===0&&s.isAD;});
+    var sum=0,comm=0,adS=0; mS.forEach(function(s){sum+=s.sum;comm+=s.commission;}); mA.forEach(function(s){adS+=Math.abs(s.sum);});
+    var plan=P[monthKey]||0; var net=sum-adS; var pct=plan>0?net/plan*100:0;
+    var raw=Math.max(0,comm-adCut(mS,mA)); var coef=plan>0?kpi(pct):1; var real=raw*coef;
+    return {plan:plan,pct:pct,raw:raw,coef:coef,real:real};
+  }
+  function paint(){
+    try{
+      // главный экран
+      var c=calc(monthStr(new Date()));
+      var el=document.getElementById('monthCommission');
+      var sub=document.getElementById('monthCommissionBreak');
+      if(el){ el.textContent=fmt(c.raw); el.style.color=c.coef<1?'#ef4444':''; }
+      if(sub){
+        if(c.plan>0&&c.coef<1) sub.innerHTML='Наработано: '+fmt(c.raw)+'<br>Получишь сейчас (KPI '+Math.round(c.pct)+'%): <span style="color:#ef4444;font-weight:700">'+fmt(c.real)+'</span>';
+        else if(c.plan>0) sub.innerHTML='Наработано: '+fmt(c.raw)+'<br><span style="color:#10b981;font-size:11px;font-weight:700">✅ KPI выполнен ('+Math.round(c.pct)+'%) — получишь всё</span>';
+        else sub.innerHTML='Наработано: '+fmt(c.raw);
+      }
+      // экран Итоги (переключается кнопками ◀▶)
+      var tmEl=document.getElementById('totalsTitle'); var tmKey=null;
+      if(tmEl){ var m=tmEl.textContent.match(/([а-яё]+)/i); var names=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь']; var idx=names.indexOf((m?m[1]:'').toLowerCase()); if(idx>=0){ var d=new Date(); if(idx>d.getMonth())d.setFullYear(d.getFullYear()-1); d.setMonth(idx); tmKey=monthStr(d);} }
+      if(tmKey){
+        var t=calc(tmKey);
+        var tc=document.getElementById('totalsComm');
+        var tt=document.getElementById('totalsCommText');
+        if(tc){ tc.textContent=fmt(t.raw); tc.style.color=t.coef<1?'#ef4444':''; }
+        if(tt){ tt.textContent=fmt(t.real)+' по факту (KPI '+t.coef.toFixed(2)+') · наработано '+fmt(t.raw); }
+      }
+    }catch(e){}
+  }
+  // ловим каждый render по изменению процента на главном
+  var p=document.getElementById('monthPercent');
+  if(p) new MutationObserver(paint).observe(p,{childList:true,subtree:true,characterData:true});
+  // ловим переключение месяца на Итогах по заголовку
+  var h=document.getElementById('totalsTitle');
+  if(h) new MutationObserver(paint).observe(h,{childList:true,subtree:true,characterData:true});
+  setTimeout(paint,400); setTimeout(paint,1500);
+})();
+  </script>
 
 </body>
 </html>

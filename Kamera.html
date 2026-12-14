@@ -1137,7 +1137,7 @@ function render() {
   if (earnedBreakEl) {
     if (mPlan > 0 && kpiCoef < 1) {
       var potentialEarn = okladEarned + rawMComm;
-      earnedBreakEl.innerHTML = 'оклад ' + fmt(okladEarned) + ' + % ' + fmt(netMComm) + '<br><span style="color:#7c9b8d; font-size:11px;">Потенциал (без KPI): ' + fmt(potentialEarn) + '</span>';
+     earnedBreakEl.innerHTML = 'оклад ' + fmt(okladEarned) + ' + % ' + fmt(netMComm) + '<br><span style="color:#fbbf24; font-size:13px; font-weight:700;">💰 Потенциал (без KPI): ' + fmt(potentialEarn) + '</span>';
     } else {
       earnedBreakEl.textContent = 'оклад ' + fmt(okladEarned) + ' (' + dom + '/' + totalDaysInMonth + ' дн.) + % ' + fmt(netMComm);
     }

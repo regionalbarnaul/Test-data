@@ -1102,7 +1102,7 @@ function render() {
   if (!animatingIds['todaySales']) document.getElementById('todaySales').textContent = fmt(tSum);
   if (!animatingIds['todayCommission']) document.getElementById('todayCommission').textContent = fmt(netTComm);
   
-  if (!animatingIds['monthCommission']) document.getElementById('monthCommission').textContent = fmt(netMComm);
+  if (!animatingIds['monthCommission']) { var c=document.getElementById('monthCommission'); c.textContent=fmt(kpiCoef===0?rawMComm:netMComm); c.style.color=kpiCoef===0?'#ef4444':''; }
 
   // Подпись под Отчислениями за месяц
   var commEl = document.getElementById('monthCommission');

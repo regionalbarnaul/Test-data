@@ -1070,47 +1070,26 @@ function render() {
   var pmNetComm = Math.max(0, pmComm - pmAdCut);
   var pmEarn = salary.oklad + pmNetComm;
   
-  var fcEl = document.getElementById('forecastEarned');
-if (fcEl) fcEl.textContent = fmt(forecastEarn);
-
-var fccEl = document.getElementById('forecastCompare');
-if (fccEl) {
-  if (mPlan > 0) {
-    // Сценарий 1: ниже 80% — только оклад
-    var earnedAt0 = salary.oklad;
-    
-    // Сценарий 2: дотянет до 80%
-    var rawCommAt80 = mPlan > 0 ? (mPlan * 0.8 / netTurnover) * rawMComm : rawMComm;
-    var earnedAt80 = salary.oklad + rawCommAt80 * 0.9;
-    
-    // Сценарий 3: дотянет до 90%
-    var rawCommAt90 = mPlan > 0 ? (mPlan * 0.9 / netTurnover) * rawMComm : rawMComm;
-    var earnedAt90 = salary.oklad + rawCommAt90 * 1.0;
-    
-    // Сколько нужно добавить
-    var needTo80 = Math.max(0, mPlan * 0.8 - netTurnover);
-    var needTo90 = Math.max(0, mPlan * 0.9 - netTurnover);
-    var perDayTo80 = dl > 0 ? needTo80 / dl : 0;
-    var perDayTo90 = dl > 0 ? needTo90 / dl : 0;
-    
-    fccEl.innerHTML = 
-      '<div style="margin-bottom:8px;">' +
-        '<span style="color:#ef4444;">🚨 Ниже 80%:</span> ' + fmt(earnedAt0) + ' (только оклад)' +
-      '</div>' +
-      '<div style="margin-bottom:8px;">' +
-        '<span style="color:#fbbf24;">🎯 До 80%:</span> ' + fmt(earnedAt80) + 
-        ' <span style="color:#7c9b8d; font-size:11px;">(нужно +' + fmt(needTo80) + ', ' + fmt(perDayTo80) + '/день)</span>' +
-      '</div>' +
-      '<div>' +
-        '<span style="color:#10b981;">✅ До 90%:</span> ' + fmt(earnedAt90) + 
-        ' <span style="color:#7c9b8d; font-size:11px;">(нужно +' + fmt(needTo90) + ', ' + fmt(perDayTo90) + '/день)</span>' +
-      '</div>';
-    fccEl.style.color = '';
-  } else {
-    fccEl.textContent = 'План на месяц не задан';
-    fccEl.style.color = '';
-  }
-}
+  var fcEl = document.getElementById('forecastEarned'); if (fcEl) fcEl.textContent = fmt(forecastEarn);
+  
+  // Прогноз с KPI предупреждением
+  var fccEl = document.getElementById('forecastCompare');
+  if (fccEl) {
+    if (mPlan > 0) {
+      if (forecastKpiCoef < 1 && forecastKpiCoef > 0) {
+        fccEl.innerHTML = '⚠️ Если не дотянешь до 90%, коэффициент срежет премию до <b>' + forecastKpiCoef.toFixed(2) + '</b>';
+        fccEl.style.color = '#fbbf24';
+      } else if (forecastKpiCoef === 0) {
+        fccEl.innerHTML = '🚨 Прогноз ниже 80%. В этом месяце премия сгорит (коэф. 0).';
+        fccEl.style.color = '#ef4444';
+      } else {
+        fccEl.innerHTML = '✅ При текущем темпе премия будет начислена в полном объеме.';
+        fccEl.style.color = '#10b981';
+      }
+    } else {
+      fccEl.textContent = 'План на месяц не задан';
+      fccEl.style.color = '';
+    }
   }
 
   var bar = document.getElementById('monthProgress'); if (bar) { bar.style.width = Math.min(100, pct) + '%'; setProgressClass(bar, pct); }
@@ -1723,101 +1702,4 @@ document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); 
 </script>
 
 </body>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
-import { getDatabase, ref, onValue, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
-
-const cfg = {
-  apiKey: "AIzaSyCSO7WOy2y6RCpLb2BSGAHtAd75YI8-Erc",
-  authDomain: "tracker-chat-372b9.firebaseapp.com",
-  databaseURL: "https://tracker-chat-372b9-default-rtdb.firebaseio.com",
-  projectId: "tracker-chat-372b9",
-  storageBucket: "tracker-chat-372b9.firebasestorage.app",
-  messagingSenderId: "576975275559",
-  appId: "1:576975275559:web:8c5a34d512adb4bfa37002"
-};
-
-const app = initializeApp(cfg, 'notif');
-const db = getDatabase(app);
-const auth = getAuth(app);
-
-let badge = null, prevUnread = 0;
-let notifLastRead = parseInt(localStorage.getItem('notifLastRead') || '0', 10);
-
-function chatIsOpen() {
-  const s = document.getElementById('screen-chat');
-  return s && s.classList.contains('active');
-}
-
-function setBadge(n) {
-  if (!badge) return;
-  if (n > 0) { badge.textContent = n > 99 ? '99+' : String(n); badge.classList.add('show'); }
-  else { badge.classList.remove('show'); }
-}
-
-function resetBadge() {
-  notifLastRead = Date.now();
-  localStorage.setItem('notifLastRead', String(notifLastRead));
-  prevUnread = 0;
-  setBadge(0);
-}
-
-function ping() {
-  if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
-}
-
-// Ждём кнопку и вешаем бейдж
-(function waitBtn() {
-  const btn = document.getElementById('chatInlineBtn');
-  if (!btn) { setTimeout(waitBtn, 500); return; }
-  if (getComputedStyle(btn).position === 'static') btn.style.position = 'relative';
-  badge = document.createElement('span');
-  badge.id = 'chatBadge';
-  btn.appendChild(badge);
-})();
-
-// Сброс при клике на кнопку чата
-document.addEventListener('click', function(e) {
-  if (e.target && (e.target.id === 'chatInlineBtn' || (e.target.closest && e.target.closest('#chatInlineBtn')))) {
-    setTimeout(resetBadge, 100);
-  }
-}, true);
-
-// Сброс при открытии экрана чата
-(function watchChatScreen() {
-  const chatScreen = document.getElementById('screen-chat');
-  if (!chatScreen) { setTimeout(watchChatScreen, 500); return; }
-  const observer = new MutationObserver(function(mutations) {
-    mutations.forEach(function(m) {
-      if (m.attributeName === 'class' && chatScreen.classList.contains('active')) {
-        resetBadge();
-      }
-    });
-  });
-  observer.observe(chatScreen, { attributes: true, attributeFilter: ['class'] });
-})();
-
-// Подписка на сообщения (последние 50)
-function subscribe() {
-  onValue(query(ref(db, 'chat/messages'), limitToLast(50)), function(snap) {
-    const data = snap.val() || {};
-    let unread = 0;
-    Object.keys(data).forEach(function(k) {
-      if (data[k] && data[k].ts && data[k].ts > notifLastRead) unread++;
-    });
-    
-    if (chatIsOpen()) {
-      resetBadge();
-      return;
-    }
-    
-    setBadge(unread);
-    if (unread > prevUnread) ping();
-    prevUnread = unread;
-  });
-}
-
-signInAnonymously(auth).then(subscribe).catch(subscribe);
-</script>
 </html>

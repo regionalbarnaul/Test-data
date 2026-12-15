@@ -1694,7 +1694,7 @@ function startChat() {
   }); 
 }
 
-// Загрузка сообщений
+// Загрузка сообщений с датой, временем и автором
 function loadMessages() {
   var msgsRef = query(ref(db, 'chat/messages'), limitToLast(100));
   onValue(msgsRef, function(snapshot) {
@@ -1711,11 +1711,29 @@ function loadMessages() {
     const myName = localStorage.getItem('chatName') || '';
     Object.keys(data).forEach(function(key) { 
       var m = data[key]; 
-      var own = m.name === myName; 
+      if (!m) return;
+      var authorName = m.name || 'Аноним';
+      var own = authorName === myName; 
       var cls = own ? 'msg-row own' : 'msg-row other'; 
-      var time = m.ts ? new Date(m.ts).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : ''; 
+      
+      // Время и дата
+      var timeStr = '';
+      if (m.ts) {
+        var msgDate = new Date(m.ts);
+        if (!isNaN(msgDate.getTime())) {
+          var time = msgDate.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+          var date = msgDate.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+          timeStr = date + ', ' + time;
+        }
+      }
+      
       var safeText = String(m.text || '').replace(/</g, '&lt;').replace(/>/g, '&gt;'); 
-      html += '<div class="' + cls + '"><div class="msg-author">' + (own ? 'Ты' : m.name) + '</div><div class="msg-bubble">' + safeText + '</div><div class="msg-time">' + time + '</div></div>'; 
+      html += '<div class="' + cls + '">';
+      html += '<div class="msg-author">' + (own ? 'Ты' : authorName) + '</div>';
+      html += '<div class="msg-bubble">' + safeText + '</div>';
+      html += '<div class="msg-time">' + timeStr + '</div>';
+      html += '</div>';
+      
       if (!own && m.ts && m.ts > lastReadTs) newUnread++; 
     });
     container.innerHTML = html;
@@ -1781,7 +1799,7 @@ signInAnonymously(auth).then(function() {
   return window.fbLoadBase(); 
 }).then(function() { 
   window.fbSyncToLocal();
-  // Автозагрузка сообщений для бейджа
+  // Автозагрузка сообщений для бейджа (если имя уже сохранено)
   const savedName = localStorage.getItem('chatName');
   if (savedName) {
     chatStarted = true;

@@ -1478,73 +1478,336 @@ checkBackupReminder();
 render();
 updateDots();
 setTimeout(function() { showUpdateModal(); }, 1000);
-</script><script type="module">
+</script>
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
 import { getDatabase, ref, push, onValue, set, get, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
 
-const firebaseConfig = { apiKey: "AIzaSyCSO7WOy2y6RCpLb2BSGAHtAd75YI8-Erc", authDomain: "tracker-chat-372b9.firebaseapp.com", databaseURL: "https://tracker-chat-372b9-default-rtdb.firebaseio.com", projectId: "tracker-chat-372b9", storageBucket: "tracker-chat-372b9.firebasestorage.app", messagingSenderId: "576975275559", appId: "1:576975275559:web:8c5a34d512adb4bfa37002" };
+const firebaseConfig = { 
+  apiKey: "AIzaSyCSO7WOy2y6RCpLb2BSGAHtAd75YI8-Erc", 
+  authDomain: "tracker-chat-372b9.firebaseapp.com", 
+  databaseURL: "https://tracker-chat-372b9-default-rtdb.firebaseio.com", 
+  projectId: "tracker-chat-372b9", 
+  storageBucket: "tracker-chat-372b9.firebasestorage.app", 
+  messagingSenderId: "576975275559", 
+  appId: "1:576975275559:web:8c5a34d512adb4bfa37002" 
+};
+
 const fbApp = initializeApp(firebaseConfig);
 const db = getDatabase(fbApp);
 const auth = getAuth(fbApp);
 const BASE_PATH = 'products';
 
+// === БАЗА ТОВАРОВ ===
 let firebaseBaseCache = {};
-try { var _cachedBase = JSON.parse(localStorage.getItem('firebaseBaseCache') || '{}'); if (_cachedBase && typeof _cachedBase === 'object') firebaseBaseCache = _cachedBase; } catch(e) { firebaseBaseCache = {}; }
-window.fbLoadBase = function() { return new Promise(function(resolve) { get(ref(db, BASE_PATH)).then(function(snap) { firebaseBaseCache = snap.val() || {}; try { localStorage.setItem('firebaseBaseCache', JSON.stringify(firebaseBaseCache)); } catch(e) {} resolve(firebaseBaseCache); }).catch(function(err) { console.warn('Base load error:', err); resolve(firebaseBaseCache); }); }); };
-window.fbGetProduct = function(art) { if (!art) return null; return firebaseBaseCache[String(art)] || null; };
-window.fbGetAll = function() { return Object.keys(firebaseBaseCache).map(function(art) { var v = firebaseBaseCache[art]; return { art: art, name: v.name, percent: v.percent, type: v.type, addedAt: v.addedAt || 0, addedBy: v.addedBy }; }).sort(function(a, b) { return (b.addedAt || 0) - (a.addedAt || 0); }); };
-window.fbSaveProduct = function(art, data) { if (!art) return Promise.reject('Нет артикула'); var payload = { name: data.name || '', percent: (typeof data.percent === 'number') ? data.percent : 1.5, type: data.type || 'regular', addedBy: localStorage.getItem('deviceId') || '', addedAt: Date.now() }; return set(ref(db, BASE_PATH + '/' + art), payload).then(function() { firebaseBaseCache[String(art)] = payload; try { localStorage.setItem('firebaseBaseCache', JSON.stringify(firebaseBaseCache)); } catch(e) {} return payload; }); };
-window.fbDeleteProduct = function(art) { if (!art) return Promise.reject('Нет артикула'); return set(ref(db, BASE_PATH + '/' + art), null).then(function() { delete firebaseBaseCache[String(art)]; try { localStorage.setItem('firebaseBaseCache', JSON.stringify(firebaseBaseCache)); } catch(e) {} }); };
-window.fbUploadMyBase = function(myProducts) { var toUpload = (myProducts || []).filter(function(p) { return p.art && String(p.art).trim() !== ''; }); var total = toUpload.length; var uploaded = 0, skipped = 0; var chain = Promise.resolve(); toUpload.forEach(function(p) { chain = chain.then(function() { var existing = firebaseBaseCache[String(p.art)]; if (existing && existing.name) { skipped++; return null; } uploaded++; return window.fbSaveProduct(p.art, { name: p.name, percent: p.percent, type: p.type }); }); }); return chain.then(function() { return { total: total, uploaded: uploaded, skipped: skipped }; }); };
+try { 
+  var _cachedBase = JSON.parse(localStorage.getItem('firebaseBaseCache') || '{}'); 
+  if (_cachedBase && typeof _cachedBase === 'object') firebaseBaseCache = _cachedBase; 
+} catch(e) { firebaseBaseCache = {}; }
+
+window.fbLoadBase = function() { 
+  return new Promise(function(resolve) { 
+    get(ref(db, BASE_PATH)).then(function(snap) { 
+      firebaseBaseCache = snap.val() || {}; 
+      try { localStorage.setItem('firebaseBaseCache', JSON.stringify(firebaseBaseCache)); } catch(e) {} 
+      resolve(firebaseBaseCache); 
+    }).catch(function(err) { 
+      console.warn('Base load error:', err); 
+      resolve(firebaseBaseCache); 
+    }); 
+  }); 
+};
+
+window.fbGetProduct = function(art) { 
+  if (!art) return null; 
+  return firebaseBaseCache[String(art)] || null; 
+};
+
+window.fbGetAll = function() { 
+  return Object.keys(firebaseBaseCache).map(function(art) { 
+    var v = firebaseBaseCache[art]; 
+    return { art: art, name: v.name, percent: v.percent, type: v.type, addedAt: v.addedAt || 0, addedBy: v.addedBy }; 
+  }).sort(function(a, b) { return (b.addedAt || 0) - (a.addedAt || 0); }); 
+};
+
+window.fbSaveProduct = function(art, data) { 
+  if (!art) return Promise.reject('Нет артикула'); 
+  var payload = { 
+    name: data.name || '', 
+    percent: (typeof data.percent === 'number') ? data.percent : 1.5, 
+    type: data.type || 'regular', 
+    addedBy: localStorage.getItem('deviceId') || '', 
+    addedAt: Date.now() 
+  }; 
+  return set(ref(db, BASE_PATH + '/' + art), payload).then(function() { 
+    firebaseBaseCache[String(art)] = payload; 
+    try { localStorage.setItem('firebaseBaseCache', JSON.stringify(firebaseBaseCache)); } catch(e) {} 
+    return payload; 
+  }); 
+};
+
+window.fbDeleteProduct = function(art) { 
+  if (!art) return Promise.reject('Нет артикула'); 
+  return set(ref(db, BASE_PATH + '/' + art), null).then(function() { 
+    delete firebaseBaseCache[String(art)]; 
+    try { localStorage.setItem('firebaseBaseCache', JSON.stringify(firebaseBaseCache)); } catch(e) {} 
+  }); 
+};
+
+window.fbUploadMyBase = function(myProducts) { 
+  var toUpload = (myProducts || []).filter(function(p) { return p.art && String(p.art).trim() !== ''; }); 
+  var total = toUpload.length; 
+  var uploaded = 0, skipped = 0; 
+  var chain = Promise.resolve(); 
+  toUpload.forEach(function(p) { 
+    chain = chain.then(function() { 
+      var existing = firebaseBaseCache[String(p.art)]; 
+      if (existing && existing.name) { skipped++; return null; } 
+      uploaded++; 
+      return window.fbSaveProduct(p.art, { name: p.name, percent: p.percent, type: p.type }); 
+    }); 
+  }); 
+  return chain.then(function() { return { total: total, uploaded: uploaded, skipped: skipped }; }); 
+};
+
 window.fbSyncToLocal = function() {
   if (!firebaseBaseCache) return 0;
   var added = 0;
   try {
     var localProducts = JSON.parse(localStorage.getItem('products') || '[]');
-    Object.keys(firebaseBaseCache).forEach(function(art) { var fb = firebaseBaseCache[art]; if (!fb || !fb.name) return; var local = localProducts.find(function(p) { return String(p.art) === String(art); }); if (!local) { localProducts.push({ art: String(art), name: fb.name, percent: (typeof fb.percent === 'number') ? fb.percent : 1.5, type: fb.type || 'regular' }); added++; } else if (!local.name || /^Товар\s+\d+/.test(local.name) || /^Возврат\s+\d+/.test(local.name)) { local.name = fb.name; added++; } });
-    if (added > 0) { localStorage.setItem('products', JSON.stringify(localProducts)); if (typeof products !== 'undefined' && Array.isArray(products)) { Object.keys(firebaseBaseCache).forEach(function(art) { var fb = firebaseBaseCache[art]; if (!fb || !fb.name) return; var local = products.find(function(p) { return String(p.art) === String(art); }); if (!local) products.push({ art: String(art), name: fb.name, percent: (typeof fb.percent === 'number') ? fb.percent : 1.5, type: fb.type || 'regular' }); else if (!local.name || /^Товар\s+\d+/.test(local.name)) local.name = fb.name; }); if (typeof render === 'function') render(); } }
+    Object.keys(firebaseBaseCache).forEach(function(art) { 
+      var fb = firebaseBaseCache[art]; 
+      if (!fb || !fb.name) return; 
+      var local = localProducts.find(function(p) { return String(p.art) === String(art); }); 
+      if (!local) { 
+        localProducts.push({ art: String(art), name: fb.name, percent: (typeof fb.percent === 'number') ? fb.percent : 1.5, type: fb.type || 'regular' }); 
+        added++; 
+      } else if (!local.name || /^Товар\s+\d+/.test(local.name) || /^Возврат\s+\d+/.test(local.name)) { 
+        local.name = fb.name; 
+        added++; 
+      } 
+    });
+    if (added > 0) { 
+      localStorage.setItem('products', JSON.stringify(localProducts)); 
+      if (typeof products !== 'undefined' && Array.isArray(products)) { 
+        Object.keys(firebaseBaseCache).forEach(function(art) { 
+          var fb = firebaseBaseCache[art]; 
+          if (!fb || !fb.name) return; 
+          var local = products.find(function(p) { return String(p.art) === String(art); }); 
+          if (!local) products.push({ art: String(art), name: fb.name, percent: (typeof fb.percent === 'number') ? fb.percent : 1.5, type: fb.type || 'regular' }); 
+          else if (!local.name || /^Товар\s+\d+/.test(local.name)) local.name = fb.name; 
+        }); 
+        if (typeof render === 'function') render(); 
+      } 
+    }
   } catch(e) { console.warn('sync error', e); }
   return added;
 };
 
-let chatUser = null; let chatStarted = false;
+// === ЧАТ И УВЕДОМЛЕНИЯ ===
+let chatUser = null; 
+let chatStarted = false;
 let lastReadTs = parseInt(localStorage.getItem('chatLastRead') || '0', 10);
 let chatOpen = false;
-document.getElementById('chatInlineBtn').onclick = function(e) { e.stopPropagation(); document.getElementById('screen-chat').classList.add('active'); chatOpen = true; lastReadTs = Date.now(); localStorage.setItem('chatLastRead', String(lastReadTs)); updateBadge(0); if (navigator.vibrate) navigator.vibrate(20); if (!chatStarted) { var saved = localStorage.getItem('chatName') || ''; if (saved) { document.getElementById('chatNameInput').value = saved; startChat(); } else { document.getElementById('chatNameModal').classList.add('show'); } } };
-document.getElementById('chatBack').onclick = function() { document.getElementById('screen-chat').classList.remove('active'); chatOpen = false; };
-function updateBadge(count) { var badge = document.getElementById('chatBadge'); var btn = document.getElementById('chatInlineBtn'); if (!badge) return; if (count > 0) { badge.textContent = count > 99 ? '99+' : String(count); badge.classList.add('show'); if (btn) btn.classList.add('unread'); } else { badge.classList.remove('show'); if (btn) btn.classList.remove('unread'); } }
-document.getElementById('chatNameSave').onclick = function() { var name = document.getElementById('chatNameInput').value.trim(); if (!name) { alert('Введи имя'); return; } localStorage.setItem('chatName', name); document.getElementById('chatNameModal').classList.remove('show'); startChat(); };
-document.getElementById('chatNameInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') document.getElementById('chatNameSave').click(); });
-function startChat() { if (chatStarted) return; chatStarted = true; chatUser = localStorage.getItem('chatName') || 'Аноним'; signInAnonymously(auth).then(function() { loadMessages(); }).catch(function(err) { document.getElementById('chatOnline').textContent = 'Ошибка входа'; console.error('Auth error:', err); }); }
+let badgeEl = null;
+
+// Создаём бейдж сразу
+(function createBadge() {
+  const btn = document.getElementById('chatInlineBtn');
+  if (!btn) { setTimeout(createBadge, 500); return; }
+  badgeEl = document.getElementById('chatBadge');
+  if (!badgeEl) {
+    badgeEl = document.createElement('span');
+    badgeEl.id = 'chatBadge';
+    badgeEl.className = 'chat-badge';
+    btn.appendChild(badgeEl);
+  }
+})();
+
+function updateBadge(count) { 
+  if (!badgeEl) return;
+  if (count > 0) { 
+    badgeEl.textContent = count > 99 ? '99+' : String(count); 
+    badgeEl.classList.add('show');
+    const btn = document.getElementById('chatInlineBtn');
+    if (btn) btn.classList.add('unread');
+  } else { 
+    badgeEl.classList.remove('show');
+    const btn = document.getElementById('chatInlineBtn');
+    if (btn) btn.classList.remove('unread');
+  } 
+}
+
+function resetBadge() {
+  lastReadTs = Date.now();
+  localStorage.setItem('chatLastRead', String(lastReadTs));
+  updateBadge(0);
+}
+
+// Клик на кнопку чата
+document.getElementById('chatInlineBtn').onclick = function(e) { 
+  e.stopPropagation(); 
+  document.getElementById('screen-chat').classList.add('active'); 
+  chatOpen = true; 
+  resetBadge();
+  if (navigator.vibrate) navigator.vibrate(20); 
+  if (!chatStarted) { 
+    var saved = localStorage.getItem('chatName') || ''; 
+    if (saved) { 
+      document.getElementById('chatNameInput').value = saved; 
+      startChat(); 
+    } else { 
+      document.getElementById('chatNameModal').classList.add('show'); 
+    } 
+  } 
+};
+
+document.getElementById('chatBack').onclick = function() { 
+  document.getElementById('screen-chat').classList.remove('active'); 
+  chatOpen = false; 
+};
+
+// Сохранение имени
+document.getElementById('chatNameSave').onclick = function() { 
+  var name = document.getElementById('chatNameInput').value.trim(); 
+  if (!name) { alert('Введи имя'); return; } 
+  localStorage.setItem('chatName', name); 
+  document.getElementById('chatNameModal').classList.remove('show'); 
+  startChat(); 
+};
+
+document.getElementById('chatNameInput').addEventListener('keydown', function(e) { 
+  if (e.key === 'Enter') document.getElementById('chatNameSave').click(); 
+});
+
+// Запуск чата
+function startChat() { 
+  if (chatStarted) return; 
+  chatStarted = true; 
+  chatUser = localStorage.getItem('chatName') || 'Аноним'; 
+  signInAnonymously(auth).then(function() { 
+    loadMessages(); 
+  }).catch(function(err) { 
+    document.getElementById('chatOnline').textContent = 'Ошибка входа'; 
+    console.error('Auth error:', err); 
+  }); 
+}
+
+// Загрузка сообщений
 function loadMessages() {
   var msgsRef = query(ref(db, 'chat/messages'), limitToLast(100));
   onValue(msgsRef, function(snapshot) {
     var container = document.getElementById('chatMessages');
     var data = snapshot.val();
-    if (!data) { container.innerHTML = '<div class="msg-empty">Пока сообщений нет.<br>Напиши первым!</div>'; document.getElementById('chatOnline').textContent = 'в сети'; updateBadge(0); return; }
-    var html = ''; var newUnread = 0;
-    Object.keys(data).forEach(function(key) { var m = data[key]; var own = m.name === chatUser; var cls = own ? 'msg-row own' : 'msg-row other'; var time = m.ts ? new Date(m.ts).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : ''; var safeText = String(m.text || '').replace(/</g, '&lt;').replace(/>/g, '&gt;'); html += '<div class="' + cls + '"><div class="msg-author">' + (own ? 'Ты' : m.name) + '</div><div class="msg-bubble">' + safeText + '</div><div class="msg-time">' + time + '</div></div>'; if (!own && m.ts && m.ts > lastReadTs) newUnread++; });
+    if (!data) { 
+      container.innerHTML = '<div class="msg-empty">Пока сообщений нет.<br>Напиши первым!</div>'; 
+      document.getElementById('chatOnline').textContent = 'в сети'; 
+      updateBadge(0); 
+      return; 
+    }
+    var html = ''; 
+    var newUnread = 0;
+    const myName = localStorage.getItem('chatName') || '';
+    Object.keys(data).forEach(function(key) { 
+      var m = data[key]; 
+      var own = m.name === myName; 
+      var cls = own ? 'msg-row own' : 'msg-row other'; 
+      var time = m.ts ? new Date(m.ts).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : ''; 
+      var safeText = String(m.text || '').replace(/</g, '&lt;').replace(/>/g, '&gt;'); 
+      html += '<div class="' + cls + '"><div class="msg-author">' + (own ? 'Ты' : m.name) + '</div><div class="msg-bubble">' + safeText + '</div><div class="msg-time">' + time + '</div></div>'; 
+      if (!own && m.ts && m.ts > lastReadTs) newUnread++; 
+    });
     container.innerHTML = html;
-    if (chatOpen) { container.scrollTop = container.scrollHeight; lastReadTs = Date.now(); localStorage.setItem('chatLastRead', String(lastReadTs)); updateBadge(0); } else { updateBadge(newUnread); }
+    if (chatOpen) { 
+      container.scrollTop = container.scrollHeight; 
+      resetBadge();
+    } else { 
+      updateBadge(newUnread); 
+    }
     document.getElementById('chatOnline').textContent = 'в сети';
   });
 }
-function sendMessage() { var input = document.getElementById('chatInput'); var text = input.value.trim(); if (!text || !chatUser) return; push(ref(db, 'chat/messages'), { name: chatUser, text: text, ts: Date.now() }).then(function() { input.value = ''; input.style.height = '44px'; }).catch(function(err) { alert('Ошибка: ' + err.message); }); }
+
+// Отправка сообщения
+function sendMessage() { 
+  var input = document.getElementById('chatInput'); 
+  var text = input.value.trim(); 
+  if (!text || !chatUser) return; 
+  push(ref(db, 'chat/messages'), { name: chatUser, text: text, ts: Date.now() }).then(function() { 
+    input.value = ''; 
+    input.style.height = '44px'; 
+  }).catch(function(err) { 
+    alert('Ошибка: ' + err.message); 
+  }); 
+}
+
 document.getElementById('chatSend').onclick = sendMessage;
-document.getElementById('chatInput').addEventListener('keydown', function(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
-document.getElementById('chatInput').addEventListener('input', function() { this.style.height = 'auto'; this.style.height = Math.min(this.scrollHeight, 100) + 'px'; });
+document.getElementById('chatInput').addEventListener('keydown', function(e) { 
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } 
+});
+document.getElementById('chatInput').addEventListener('input', function() { 
+  this.style.height = 'auto'; 
+  this.style.height = Math.min(this.scrollHeight, 100) + 'px'; 
+});
 
-window.firebasePushOpen = function(deviceId) { var userRef = ref(db, 'stats/opens/' + deviceId); get(userRef).then(function(snap) { var data = snap.val() || { firstSeen: Date.now(), count: 0 }; data.lastSeen = Date.now(); data.count = (data.count || 0) + 1; set(userRef, data).catch(function(){}); }).catch(function(){}); };
-window.firebasePushSale = function(deviceId) { push(ref(db, 'stats/sales'), { deviceId: deviceId, ts: Date.now() }).catch(function(){}); };
-window.firebaseLoadStats = function(callback) { Promise.all([ get(ref(db, 'stats/opens')), get(ref(db, 'stats/sales')) ]).then(function(results) { callback({ opens: results[0].val() || {}, sales: results[1].val() || {} }); }).catch(function(err) { console.error('Stats error:', err); callback(null); }); };
-signInAnonymously(auth).then(function() { window.firebasePushOpen(localStorage.getItem('deviceId') || ''); return window.fbLoadBase(); }).then(function() { window.fbSyncToLocal(); }).catch(function(err) { console.warn('init error:', err); });
+// === СТАТИСТИКА ===
+window.firebasePushOpen = function(deviceId) { 
+  var userRef = ref(db, 'stats/opens/' + deviceId); 
+  get(userRef).then(function(snap) { 
+    var data = snap.val() || { firstSeen: Date.now(), count: 0 }; 
+    data.lastSeen = Date.now(); 
+    data.count = (data.count || 0) + 1; 
+    set(userRef, data).catch(function(){}); 
+  }).catch(function(){}); 
+};
 
+window.firebasePushSale = function(deviceId) { 
+  push(ref(db, 'stats/sales'), { deviceId: deviceId, ts: Date.now() }).catch(function(){}); 
+};
+
+window.firebaseLoadStats = function(callback) { 
+  Promise.all([ get(ref(db, 'stats/opens')), get(ref(db, 'stats/sales')) ]).then(function(results) { 
+    callback({ opens: results[0].val() || {}, sales: results[1].val() || {} }); 
+  }).catch(function(err) { 
+    console.error('Stats error:', err); 
+    callback(null); 
+  }); 
+};
+
+// === ИНИЦИАЛИЗАЦИЯ ===
+signInAnonymously(auth).then(function() { 
+  window.firebasePushOpen(localStorage.getItem('deviceId') || ''); 
+  return window.fbLoadBase(); 
+}).then(function() { 
+  window.fbSyncToLocal();
+  // Автозагрузка сообщений для бейджа
+  const savedName = localStorage.getItem('chatName');
+  if (savedName) {
+    chatStarted = true;
+    chatUser = savedName;
+    loadMessages();
+  }
+}).catch(function(err) { 
+  console.warn('init error:', err); 
+});
+
+// === ШЕРИНГ ===
 function getAccentHex() { var t = localStorage.getItem('theme') || 'default'; var map = { default: '#10b981', light: '#10b981', polaris: '#0159BA', ios: '#007AFF', terminal: '#00FF00', soviet: '#8B0000' }; return map[t] || '#10b981'; }
 function getBgHex() { var t = localStorage.getItem('theme') || 'default'; var map = { default: '#060a08', light: '#f2f2f7', polaris: '#000000', ios: '#F2F2F7', terminal: '#000000', soviet: '#F5DEB3' }; return map[t] || '#060a08'; }
 function getTextHex() { var t = localStorage.getItem('theme') || 'default'; if (t === 'light' || t === 'ios') return '#1a1a1a'; if (t === 'soviet') return '#1a0808'; if (t === 'terminal') return '#00FF00'; return '#e8f5f0'; }
 function getMutedHex() { var t = localStorage.getItem('theme') || 'default'; if (t === 'light' || t === 'ios') return '#8E8E93'; if (t === 'soviet') return '#8B0000'; if (t === 'terminal') return '#00AA00'; return '#7c9b8d'; }
-function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+function roundRect(ctx, x, y, w, h, r) { 
+  ctx.beginPath(); 
+  ctx.moveTo(x + r, y); 
+  ctx.arcTo(x + w, y, x + w, y + h, r); 
+  ctx.arcTo(x + w, y + h, x, y + h, r); 
+  ctx.arcTo(x, y + h, x, y, r); 
+  ctx.arcTo(x, y, x + w, y, r); 
+  ctx.closePath(); 
+}
+
 function drawShareImage(type, callback) {
   var W = 1080, H = 1920;
   var canvas = document.createElement('canvas');
@@ -1552,126 +1815,159 @@ function drawShareImage(type, callback) {
   var ctx = canvas.getContext('2d');
   var bg = getBgHex(); var accent = getAccentHex(); var textColor = getTextHex(); var muted = getMutedHex();
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  if (bg === '#060a08' || bg === '#000000') { var grad = ctx.createRadialGradient(W/2, -200, 100, W/2, 0, 800); grad.addColorStop(0, 'rgba(16,185,129,0.35)'); grad.addColorStop(1, 'rgba(16,185,129,0)'); ctx.fillStyle = grad; ctx.fillRect(0, 0, W, 1000); }
-  ctx.fillStyle = textColor; ctx.font = '900 72px -apple-system, BlinkMacSystemFont, sans-serif'; ctx.textAlign = 'left'; ctx.fillText('Трекер продаж', 80, 180);
-  ctx.font = '600 40px -apple-system, BlinkMacSystemFont, sans-serif'; ctx.fillStyle = muted;
+  if (bg === '#060a08' || bg === '#000000') { 
+    var grad = ctx.createRadialGradient(W/2, -200, 100, W/2, 0, 800); 
+    grad.addColorStop(0, 'rgba(16,185,129,0.35)'); 
+    grad.addColorStop(1, 'rgba(16,185,129,0)'); 
+    ctx.fillStyle = grad; 
+    ctx.fillRect(0, 0, W, 1000); 
+  }
+  ctx.fillStyle = textColor; 
+  ctx.font = '900 72px -apple-system, BlinkMacSystemFont, sans-serif'; 
+  ctx.textAlign = 'left'; 
+  ctx.fillText('Трекер продаж', 80, 180);
+  ctx.font = '600 40px -apple-system, BlinkMacSystemFont, sans-serif'; 
+  ctx.fillStyle = muted;
   var subtitle = '';
-  if (type === 'day') { var d = new Date(historyDate); subtitle = '● ' + d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }); }
-  else { var monthName = totalsMonth.toLocaleDateString('ru-RU', { month: 'long' }); monthName = monthName.charAt(0).toUpperCase() + monthName.slice(1); subtitle = '● ' + monthName + ' ' + totalsMonth.getFullYear(); }
+  if (type === 'day') { 
+    var d = new Date(historyDate); 
+    subtitle = '● ' + d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }); 
+  } else { 
+    var monthName = totalsMonth.toLocaleDateString('ru-RU', { month: 'long' }); 
+    monthName = monthName.charAt(0).toUpperCase() + monthName.slice(1); 
+    subtitle = '● ' + monthName + ' ' + totalsMonth.getFullYear(); 
+  }
   ctx.fillText(subtitle, 80, 250);
-  ctx.strokeStyle = accent; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(80, 300); ctx.lineTo(W - 80, 300); ctx.stroke();
+  ctx.strokeStyle = accent; 
+  ctx.lineWidth = 4; 
+  ctx.beginPath(); 
+  ctx.moveTo(80, 300); 
+  ctx.lineTo(W - 80, 300); 
+  ctx.stroke();
+  
   var data = [];
-  if (type === 'day') { var hDate = dateStr(historyDate); var daySales = sales.filter(function(s) { return s.date === hDate && !s.isAD; }); var dayAD = sales.filter(function(s) { return s.date === hDate && s.isAD; }); var daySum = 0, dayComm = 0, dayADSum = 0; daySales.forEach(function(s) { daySum += s.sum; dayComm += s.commission; }); dayAD.forEach(function(s) { dayADSum += Math.abs(s.sum); }); var dayAdCut = calcAdCut(daySales, dayAD); var dayNetComm = Math.max(0, dayComm - dayAdCut); data = [ { label: 'ПРОДАНО', value: fmt(daySum), sub: daySales.length + ' продаж' }, { label: 'ОТЧИСЛЕНИЯ', value: fmt(dayNetComm), sub: '% с продаж' } ]; if (dayAD.length > 0) data.push({ label: 'ВОЗВРАТЫ (АД)', value: '−' + fmt(dayADSum), sub: 'уменьшает оборот' }); }
-  else { var m = currentMonth(); var mSalesAll = sales.filter(function(s) { return s.date.indexOf(m) === 0; }); var mSales = mSalesAll.filter(function(s) { return !s.isAD; }); var mAD = mSalesAll.filter(function(s) { return s.isAD; }); var mSum = 0, mComm = 0, mADSum = 0; mSales.forEach(function(s) { mSum += s.sum; mComm += s.commission; }); mAD.forEach(function(s) { mADSum += Math.abs(s.sum); }); var netComm = Math.max(0, mComm - calcAdCut(mSales, mAD)); var bdS = {}; mSales.forEach(function(s) { bdS[s.date] = (bdS[s.date] || 0) + s.sum; }); var dsArr = Object.keys(bdS); var recSum = 0, recDate = ''; if (dsArr.length > 0) { var bD = dsArr.reduce(function(a,b) { return bdS[a] > bdS[b] ? a : b; }); recSum = bdS[bD]; recDate = new Date(bD).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); } data = [ { label: 'ПРОДАНО', value: fmt(mSum), sub: mSales.length + ' продаж' }, { label: 'ОТЧИСЛЕНИЯ', value: fmt(netComm), sub: 'чистые' } ]; if (mAD.length > 0) data.push({ label: 'ВОЗВРАТЫ (АД)', value: '−' + fmt(mADSum), sub: 'уменьшает оборот' }); if (recSum > 0) data.push({ label: 'РЕКОРД ДНЯ', value: fmt(recSum), sub: recDate }); }
-  var yStart = 400; var cardH = 200; var cardGap = 40;
-  data.forEach(function(item, i) { var y = yStart + i * (cardH + cardGap); ctx.fillStyle = 'rgba(255,255,255,0.06)'; roundRect(ctx, 80, y, W - 160, cardH, 32); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 2; roundRect(ctx, 80, y, W - 160, cardH, 32); ctx.stroke(); ctx.fillStyle = accent; roundRect(ctx, 80, y, 10, cardH, 5); ctx.fill(); ctx.fillStyle = muted; ctx.font = '800 32px -apple-system, sans-serif'; ctx.fillText(item.label, 130, y + 70); ctx.fillStyle = accent; ctx.font = '900 72px -apple-system, sans-serif'; ctx.fillText(item.value, 130, y + 150); ctx.fillStyle = muted; ctx.font = '600 28px -apple-system, sans-serif'; ctx.fillText(item.sub, 130, y + 185); });
-  ctx.fillStyle = muted; ctx.font = '700 32px -apple-system, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Трекер продаж Polaris', W/2, H - 100);
+  if (type === 'day') { 
+    var hDate = dateStr(historyDate); 
+    var daySales = sales.filter(function(s) { return s.date === hDate && !s.isAD; }); 
+    var dayAD = sales.filter(function(s) { return s.date === hDate && s.isAD; }); 
+    var daySum = 0, dayComm = 0, dayADSum = 0; 
+    daySales.forEach(function(s) { daySum += s.sum; dayComm += s.commission; }); 
+    dayAD.forEach(function(s) { dayADSum += Math.abs(s.sum); }); 
+    var dayAdCut = calcAdCut(daySales, dayAD); 
+    var dayNetComm = Math.max(0, dayComm - dayAdCut); 
+    data = [ 
+      { label: 'ПРОДАНО', value: fmt(daySum), sub: daySales.length + ' продаж' }, 
+      { label: 'ОТЧИСЛЕНИЯ', value: fmt(dayNetComm), sub: '% с продаж' } 
+    ]; 
+    if (dayAD.length > 0) data.push({ label: 'ВОЗВРАТЫ (АД)', value: '−' + fmt(dayADSum), sub: 'уменьшает оборот' }); 
+  } else { 
+    var m = monthStr(totalsMonth);
+    var mSalesAll = sales.filter(function(s) { return s.date.indexOf(m) === 0; }); 
+    var mSales = mSalesAll.filter(function(s) { return !s.isAD; }); 
+    var mAD = mSalesAll.filter(function(s) { return s.isAD; }); 
+    var mSum = 0, mComm = 0, mADSum = 0; 
+    mSales.forEach(function(s) { mSum += s.sum; mComm += s.commission; }); 
+    mAD.forEach(function(s) { mADSum += Math.abs(s.sum); }); 
+    var netTurnover = mSum - mADSum;
+    var mPlan = getPlan(m);
+    var pct = mPlan > 0 ? (netTurnover / mPlan * 100) : 0;
+    var kpiCoef = mPlan > 0 ? getKpiCoefficient(pct) : 1;
+    var rawComm = Math.max(0, mComm - calcAdCut(mSales, mAD));
+    var netComm = rawComm * kpiCoef;
+    var bdS = {}; 
+    mSales.forEach(function(s) { bdS[s.date] = (bdS[s.date] || 0) + s.sum; }); 
+    var dsArr = Object.keys(bdS); 
+    var recSum = 0, recDate = ''; 
+    if (dsArr.length > 0) { 
+      var bD = dsArr.reduce(function(a,b) { return bdS[a] > bdS[b] ? a : b; }); 
+      recSum = bdS[bD]; 
+      recDate = new Date(bD).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); 
+    } 
+    data = [ 
+      { label: 'ПРОДАНО', value: fmt(mSum), sub: mSales.length + ' продаж' }, 
+      { label: 'ОТЧИСЛЕНИЯ (KPI ' + kpiCoef.toFixed(2) + ')', value: fmt(netComm), sub: 'чистые' },
+      { label: 'ВЫПОЛНЕНИЕ ПЛАНА', value: pct.toFixed(1) + '%', sub: mPlan > 0 ? 'план ' + fmt(mPlan) : 'план не задан' }
+    ]; 
+    if (kpiCoef < 1 && kpiCoef > 0) {
+      var lost = rawComm - netComm;
+      data.push({ label: 'СРЕЗАЛ KPI', value: '−' + fmt(lost), sub: 'потенциал без KPI: ' + fmt(rawComm) });
+    }
+    if (mAD.length > 0) data.push({ label: 'ВОЗВРАТЫ (АД)', value: '−' + fmt(mADSum), sub: 'уменьшает оборот' }); 
+    if (recSum > 0) data.push({ label: 'РЕКОРД ДНЯ', value: fmt(recSum), sub: recDate }); 
+  }
+  
+  var yStart = 400; 
+  var cardH = 200; 
+  var cardGap = 40;
+  data.forEach(function(item, i) { 
+    var y = yStart + i * (cardH + cardGap); 
+    ctx.fillStyle = 'rgba(255,255,255,0.06)'; 
+    roundRect(ctx, 80, y, W - 160, cardH, 32); 
+    ctx.fill(); 
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)'; 
+    ctx.lineWidth = 2; 
+    roundRect(ctx, 80, y, W - 160, cardH, 32); 
+    ctx.stroke(); 
+    ctx.fillStyle = accent; 
+    roundRect(ctx, 80, y, 10, cardH, 5); 
+    ctx.fill(); 
+    ctx.fillStyle = muted; 
+    ctx.font = '800 32px -apple-system, sans-serif'; 
+    ctx.fillText(item.label, 130, y + 70); 
+    ctx.fillStyle = accent; 
+    ctx.font = '900 72px -apple-system, sans-serif'; 
+    ctx.fillText(item.value, 130, y + 150); 
+    ctx.fillStyle = muted; 
+    ctx.font = '600 28px -apple-system, sans-serif'; 
+    ctx.fillText(item.sub, 130, y + 185); 
+  });
+  ctx.fillStyle = muted; 
+  ctx.font = '700 32px -apple-system, sans-serif'; 
+  ctx.textAlign = 'center'; 
+  ctx.fillText('Трекер продаж Polaris', W/2, H - 100);
   ctx.textAlign = 'left';
   canvas.toBlob(function(blob) { callback(blob); }, 'image/png', 0.95);
 }
-function downloadImage(blob, filename) { var url = URL.createObjectURL(blob); var a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function() { URL.revokeObjectURL(url); }, 1000); showToast('Картинка сохранена', 'success'); }
-function shareImage(type) { drawShareImage(type, function(blob) { var filename = type === 'day' ? 'tracker_day.png' : 'tracker_month.png'; var file = new File([blob], filename, { type: 'image/png' }); if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: 'Трекер продаж Polaris' }).then(function() { showToast('Отправлено', 'success'); }).catch(function(err) { if (err.name !== 'AbortError') downloadImage(blob, filename); }); } else { downloadImage(blob, filename); } }); }
-document.getElementById('btnShareDay').onclick = function() { vibrateLight(); showToast('Готовлю картинку...', 'warn'); setTimeout(function() { shareImage('day'); }, 300); };
-document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); showToast('Готовлю картинку...', 'warn'); setTimeout(function() { shareImage('month'); }, 300); };
-</script>
 
-<!-- ФОНОВЫЙ МОДУЛЬ УВЕДОМЛЕНИЙ ЧАТА (бейдж без открытия чата) -->
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
-import { getDatabase, ref, onValue, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+function downloadImage(blob, filename) { 
+  var url = URL.createObjectURL(blob); 
+  var a = document.createElement('a'); 
+  a.href = url; 
+  a.download = filename; 
+  document.body.appendChild(a); 
+  a.click(); 
+  document.body.removeChild(a); 
+  setTimeout(function() { URL.revokeObjectURL(url); }, 1000); 
+  showToast('Картинка сохранена', 'success'); 
+}
 
-const cfg = {
-  apiKey: "AIzaSyCSO7WOy2y6RCpLb2BSGAHtAd75YI8-Erc",
-  authDomain: "tracker-chat-372b9.firebaseapp.com",
-  databaseURL: "https://tracker-chat-372b9-default-rtdb.firebaseio.com",
-  projectId: "tracker-chat-372b9",
-  storageBucket: "tracker-chat-372b9.firebasestorage.app",
-  messagingSenderId: "576975275559",
-  appId: "1:576975275559:web:8c5a34d512adb4bfa37002"
+function shareImage(type) { 
+  drawShareImage(type, function(blob) { 
+    var filename = type === 'day' ? 'tracker_day.png' : 'tracker_month.png'; 
+    var file = new File([blob], filename, { type: 'image/png' }); 
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) { 
+      navigator.share({ files: [file], title: 'Трекер продаж Polaris' }).then(function() { 
+        showToast('Отправлено', 'success'); 
+      }).catch(function(err) { 
+        if (err.name !== 'AbortError') downloadImage(blob, filename); 
+      }); 
+    } else { 
+      downloadImage(blob, filename); 
+    } 
+  }); 
+}
+
+document.getElementById('btnShareDay').onclick = function() { 
+  vibrateLight(); 
+  showToast('Готовлю картинку...', 'warn'); 
+  setTimeout(function() { shareImage('day'); }, 300); 
 };
 
-const app = initializeApp(cfg, 'notif');
-const db = getDatabase(app);
-const auth = getAuth(app);
-
-let badge = null, prevUnread = 0;
-let lastRead = parseInt(localStorage.getItem('chatLastRead') || '0', 10);
-
-function chatIsOpen() {
-  const s = document.getElementById('screen-chat');
-  return s && s.classList.contains('active');
-}
-
-function setBadge(n) {
-  if (!badge) return;
-  if (n > 0) { badge.textContent = n > 99 ? '99+' : String(n); badge.classList.add('show'); }
-  else { badge.classList.remove('show'); }
-}
-
-function resetBadge() {
-  lastRead = Date.now();
-  localStorage.setItem('chatLastRead', String(lastRead));
-  prevUnread = 0;
-  setBadge(0);
-}
-
-function ping() {
-  if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
-}
-
-(function waitBtn() {
-  const btn = document.getElementById('chatInlineBtn');
-  if (!btn) { setTimeout(waitBtn, 500); return; }
-  badge = document.getElementById('chatBadge');
-  if (!badge) {
-    badge = document.createElement('span');
-    badge.id = 'chatBadge';
-    badge.className = 'chat-badge';
-    btn.appendChild(badge);
-  }
-})();
-
-document.addEventListener('click', function(e) {
-  if (e.target && (e.target.id === 'chatInlineBtn' || (e.target.closest && e.target.closest('#chatInlineBtn')))) {
-    setTimeout(resetBadge, 100);
-  }
-}, true);
-
-(function watchChatScreen() {
-  const chatScreen = document.getElementById('screen-chat');
-  if (!chatScreen) { setTimeout(watchChatScreen, 500); return; }
-  const observer = new MutationObserver(function(mutations) {
-    mutations.forEach(function(m) {
-      if (m.attributeName === 'class' && chatScreen.classList.contains('active')) {
-        resetBadge();
-      }
-    });
-  });
-  observer.observe(chatScreen, { attributes: true, attributeFilter: ['class'] });
-})();
-
-function subscribe() {
-  onValue(query(ref(db, 'chat/messages'), limitToLast(50)), function(snap) {
-    const data = snap.val() || {};
-    const myName = localStorage.getItem('chatName') || '';
-    let unread = 0;
-    Object.keys(data).forEach(function(k) {
-      const m = data[k];
-      if (!m || !m.ts) return;
-      if (m.ts > lastRead && m.name !== myName) unread++;
-    });
-    if (chatIsOpen()) { resetBadge(); return; }
-    setBadge(unread);
-    if (unread > prevUnread) ping();
-    prevUnread = unread;
-  });
-}
-
-signInAnonymously(auth).then(subscribe).catch(function(err) {
-  console.warn('notif auth error:', err);
-  subscribe();
-});
+document.getElementById('btnShareMonth').onclick = function() { 
+  vibrateLight(); 
+  showToast('Готовлю картинку...', 'warn'); 
+  setTimeout(function() { shareImage('month'); }, 300); 
+};
 </script>
 
 </body>

@@ -411,6 +411,7 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
     <div class="card"><div class="card-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Прогноз заработка</div><div class="big-number" style="font-size:26px" id="forecastEarned">0 ₽</div><div class="sub-text">если темп сохранится</div><div class="sub-text" id="forecastCompare" style="margin-top:10px;">—</div></div>
     <div class="soviet-slogan">ВЫПОЛНИМ ПЛАН — УКРЕПИМ ЭКОНОМИКУ!</div>
   </div>
+
   <div class="swipe-screen" id="screen-add">
     <div class="header"><h1>Новая продажа</h1></div>
     <div class="card">
@@ -428,6 +429,7 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
       <button class="btn" id="btnAdd">Сохранить</button>
     </div>
   </div>
+
   <div class="swipe-screen" id="screen-history">
     <div class="header"><h1 id="histTitle">История продаж</h1></div>
     <div class="card"><div class="form-group" style="margin-bottom:0;"><label>Выбрать дату</label><input type="date" id="historyDatePicker" max="" style="display:none;"><div class="date-display" id="historyDateDisplay">Сегодня</div></div></div>
@@ -435,6 +437,7 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
     <div class="card"><div class="card-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Итог за день</div><div class="sub-text">Сумма: <span class="accent" id="histTotal">0 ₽</span></div><div class="sub-text">Отчисления: <span class="accent" id="histCommission">0 ₽</span></div></div>
     <button class="share-btn" id="btnShareDay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> Поделиться итогами за день</button>
   </div>
+
   <div class="swipe-screen" id="screen-totals">
     <div class="totals-nav">
       <button id="totalsPrev">◀</button>
@@ -454,28 +457,19 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
     <div class="card"><div class="card-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Регулярные товары</div><div class="sub-text">Продано: <span class="accent" id="totalsRegSum">0 ₽</span></div><div class="sub-text">Отчисления: <span class="accent" id="totalsRegComm">0 ₽</span></div><div class="sub-text">Количество: <span class="accent" id="totalsRegCount">0 шт</span></div></div>
     <button class="share-btn" id="btnShareMonth"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> Поделиться итогами за месяц</button>
   </div>
+
   <div class="swipe-screen" id="screen-daily">
-    <div class="header">
-      <div>
-        <h1>Продажи по дням</h1>
-        <div class="date"><span id="dailyMonthLabel">—</span></div>
-      </div>
-    </div>
+    <div class="header"><div><h1>Продажи по дням</h1><div class="date"><span id="dailyMonthLabel">—</span></div></div></div>
     <div class="card">
-      <div class="card-head">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-        <span id="dailyTitle">За текущий месяц</span>
-      </div>
+      <div class="card-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span id="dailyTitle">За текущий месяц</span></div>
       <div id="dailyChart"></div>
     </div>
     <div class="card">
-      <div class="card-head">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        Итоги месяца
-      </div>
+      <div class="card-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Итоги месяца</div>
       <div class="sub-text" id="dailyChartInfo" style="margin-top:0;">—</div>
     </div>
   </div>
+
   <div class="swipe-screen" id="screen-checklist">
     <div class="header"><h1>Чек-лист ТП</h1></div>
     <div class="checklist-section"><div class="checklist-title critical">🌐 ЭКОСИСТЕМА IQ HOME</div><div class="checklist-item">Рассказал про линейку IQ Home</div><div class="checklist-item">Показал мобильное приложение</div><div class="checklist-item">Объяснил ключевые преимущества</div><div class="checklist-item">Связал с категорией клиента</div></div>
@@ -484,6 +478,7 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
     <div class="checklist-section"><div class="checklist-title">⚔️ ВОЗРАЖЕНИЯ</div><div class="checklist-item">Выслушал, не перебивал</div><div class="checklist-item">Выяснил причину</div><div class="checklist-item">Присоединился к причине</div><div class="checklist-item">Привёл аргументы</div><div class="checklist-item">Убедился в отсутствии сомнений</div><div class="checklist-item">НЕ продаю конкурентов</div></div>
     <div class="checklist-section"><div class="checklist-title">🏁 ЗАВЕРШЕНИЕ</div><div class="checklist-item">Информационная продажа</div><div class="checklist-item">Предложил купить сейчас</div><div class="checklist-item">Поблагодарил / пригласил</div></div>
   </div>
+
   <div class="swipe-screen" id="screen-ad">
     <div class="header"><h1>Акт дефектовки (АД)</h1></div>
     <div class="card">
@@ -498,8 +493,10 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
     <div class="card"><div class="card-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>Возвраты за текущий месяц</div><div class="big-number red" style="font-size:22px" id="adMonthSum">0 ₽</div><div class="sub-text" id="adMonthCount">0 записей</div></div>
   </div>
 </div>
+
 <div id="dots"><span data-screen="home" class="active"></span><span data-screen="add"></span><span data-screen="history"></span><span data-screen="totals"></span><span data-screen="daily"></span><span data-screen="checklist"></span><span data-screen="ad"></span></div>
 <button id="aboutBtn">⚙️</button>
+
 <div id="screen-edit" class="modal-screen">
   <div class="header"><h1>Редактировать</h1></div>
   <div class="card">
@@ -512,6 +509,7 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
     <button class="btn secondary" id="btnEditCancel">Отмена</button>
   </div>
 </div>
+
 <div id="screen-settings" class="modal-screen">
   <div class="header"><h1>⚙️ Настройки</h1></div>
   <div class="settings-section">
@@ -548,12 +546,13 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
   </div>
   <div class="settings-section">
     <div class="settings-title">ℹ️ О приложении</div>
-    <div class="about-row"><span class="label">Версия</span><span class="value" id="appVersionText">2.20 · KPI и расчеты</span></div>
+    <div class="about-row"><span class="label">Версия</span><span class="value" id="appVersionText">2.20 · KPI и расчёты</span></div>
     <div class="about-row"><span class="label">Разработчик</span><span class="value">Максим</span></div>
     <div class="about-row"><span class="label">Почта</span><span class="value">regionalbarnaul@yandex.ru</span></div>
   </div>
   <button class="btn secondary" id="btnSettingsClose" style="margin-top:8px;">Закрыть</button>
 </div>
+
 <div id="screen-base" class="modal-screen">
   <div class="header"><h1>🗄 База товаров</h1></div>
   <div class="settings-section">
@@ -586,6 +585,7 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
   </div>
   <button class="btn secondary" id="btnBaseClose" style="margin-top:8px;">Закрыть</button>
 </div>
+
 <div class="edit-product-modal" id="editProductModal">
   <div class="edit-product-box">
     <h3>✏️ Редактировать товар</h3>
@@ -596,6 +596,7 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
     <div class="modal-btns"><button class="btn-cancel" id="editProdCancel">Отмена</button><button class="btn-save" id="editProdSave">Сохранить</button></div>
   </div>
 </div>
+
 <div id="screen-backup" class="modal-screen">
   <div class="header"><h1>Данные</h1></div>
   <div class="card"><div class="card-title">Экспорт (сохрани себе)</div><textarea id="exportText" readonly style="width:100%;height:180px;padding:10px;background:var(--input-bg);border:1px solid var(--input-border);border-radius:12px;color:var(--text);font-size:11px;font-family:monospace;outline:none;resize:none;"></textarea></div>
@@ -603,6 +604,7 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
   <div class="card"><div class="card-title">Или вставь текст вручную</div><textarea id="importText2" style="width:100%;height:140px;padding:10px;background:var(--input-bg);border:1px solid var(--input-border);border-radius:12px;color:var(--text);font-size:11px;font-family:monospace;outline:none;resize:none;"></textarea><button class="btn" id="btnRestore">Восстановить из текста</button></div>
   <button class="btn secondary" id="btnBackupClose">Закрыть</button>
 </div>
+
 <div id="screen-import" class="modal-screen">
   <div class="header"><h1>Импорт товаров</h1></div>
   <div class="card">
@@ -611,6 +613,7 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
     <button class="btn secondary" id="btnImportClose">Закрыть</button>
   </div>
 </div>
+
 <div id="liveQRModal">
   <div class="qr-cam-wrap">
     <video id="liveVideo" playsinline autoplay muted></video>
@@ -618,14 +621,19 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
     <div class="qr-controls"><button id="liveTorchBtn" class="qr-ctl">🔦</button><button id="liveCloseBtn" class="qr-ctl close">✕</button></div>
   </div>
 </div>
+
 <div id="successOverlay"><svg class="success-checkmark" viewBox="0 0 120 120"><circle class="check-circle" cx="60" cy="60" r="50"/><path class="check-mark" d="M35 62 L55 82 L88 42"/></svg></div>
+
 <div id="screen-chat">
   <div class="chat-header"><div class="chat-back" id="chatBack">←</div><div style="flex:1"><div class="chat-title">Чат</div><div class="chat-status"><span class="dot"></span><span id="chatOnline">Подключение...</span></div></div></div>
   <div class="chat-messages" id="chatMessages"><div class="msg-empty">Загрузка...</div></div>
   <div class="chat-input-bar"><textarea class="chat-input" id="chatInput" placeholder="Сообщение..." rows="1"></textarea><button class="chat-send" id="chatSend"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>
 </div>
+
 <div class="chat-name-modal" id="chatNameModal"><div class="chat-name-box"><h3>Как тебя зовут?</h3><p>Это имя будет показываться в чате с коллегами</p><input type="text" id="chatNameInput" placeholder="Например, Максим" maxlength="20"><button id="chatNameSave">Войти в чат</button></div></div>
+
 <div class="whats-new-modal" id="whatsNewModal"><div class="whats-new-box"><h3>🎉 Что нового</h3><div class="whats-new-version" id="whatsNewVersion">Версия 2.20</div><div id="whatsNewContent"></div><button class="whats-new-btn" id="whatsNewClose">Понятно</button></div></div>
+
 <div class="stats-modal" id="statsModal">
   <div class="stats-box">
     <h3>📊 Статистика</h3>
@@ -642,23 +650,19 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
 <!-- МОДАЛКА ОБНОВЛЕНИЯ 2.20 -->
 <div id="updateModal" style="position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center; z-index:100050; padding:20px; opacity:0; transition:opacity 0.4s;">
   <div style="background:linear-gradient(180deg, var(--card-bg1), var(--card-bg2)); border:1px solid var(--card-border); border-radius:24px; padding:24px; max-width:380px; width:100%; box-shadow:0 20px 50px rgba(0,0,0,0.6); transform:translateY(20px); transition:transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);" id="updateModalBox">
-    
     <div style="text-align:center; margin-bottom:20px;">
       <div style="font-size:40px; margin-bottom:10px;">🚀</div>
       <div style="font-size:20px; font-weight:900; color:var(--accent); text-transform:uppercase; letter-spacing:1px;">Что нового</div>
-      <div style="font-size:12px; color:var(--text-dim); margin-top:4px;">Версия 2.20 · Обновление расчетов</div>
+      <div style="font-size:12px; color:var(--text-dim); margin-top:4px;">Версия 2.20 · Обновление расчётов</div>
     </div>
-
     <div style="margin-bottom:24px; max-height:50vh; overflow-y:auto; padding-right:5px;">
-      
       <div style="display:flex; gap:12px; margin-bottom:16px;">
         <div style="font-size:20px; flex-shrink:0;">📊</div>
         <div>
-          <div style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:2px;">Внедрен учет KPI</div>
+          <div style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:2px;">Внедрён учёт KPI</div>
           <div style="font-size:12px; color:var(--text-muted); line-height:1.4;">Теперь отчисления считаются с понижающим коэффициентом, если план выполнен менее чем на 90%. В карточке «Отчисления» будет видно, сколько срезал KPI, а также ваша «потенциальная» сумма без вычета.</div>
         </div>
       </div>
-
       <div style="display:flex; gap:12px; margin-bottom:16px;">
         <div style="font-size:20px; flex-shrink:0;">✨</div>
         <div>
@@ -666,9 +670,7 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
           <div style="font-size:12px; color:var(--text-muted); line-height:1.4;">Обновлены карточки статистики, добавлена более понятная детализация заработка и исправлены мелкие ошибки.</div>
         </div>
       </div>
-
     </div>
-
     <button id="btnUpdateClose" style="width:100%; padding:16px; background:var(--accent); color:#0a0f0d; border:none; border-radius:14px; font-size:15px; font-weight:900; text-transform:uppercase; cursor:pointer; font-family:inherit; box-shadow:0 4px 15px rgba(16,185,129,0.3);">Всё понятно!</button>
   </div>
 </div>
@@ -695,21 +697,21 @@ function getDeviceId() { var id = localStorage.getItem('deviceId'); if (!id) { i
 var DEVICE_ID = getDeviceId();
 
 var LEVELS = [
-  { n: 1,  name: 'Первый день',              icon: '🐣', xp: 0 },
-  { n: 2,  name: 'Стажёр',                   icon: '🎒', xp: 300 },
-  { n: 3,  name: 'Уже продаю',               icon: '💼', xp: 800 },
-  { n: 4,  name: 'Держу план',               icon: '🎯', xp: 1800 },
-  { n: 5,  name: 'Делаю кассу',              icon: '💰', xp: 3200 },
-  { n: 6,  name: 'Звёздочка смены',          icon: '⚡', xp: 5200 },
-  { n: 7,  name: 'Лучший на точке',          icon: '🔥', xp: 8000 },
-  { n: 8,  name: 'Гордость DNS',             icon: '🏅', xp: 11500 },
-  { n: 9,  name: 'Легенда отдела',           icon: '💎', xp: 16000 },
-  { n: 10, name: 'Гуру Polaris',             icon: '👑', xp: 21000 },
-  { n: 11, name: 'Ракета продаж',            icon: '🚀', xp: 27000 },
-  { n: 12, name: 'Титан кассы',              icon: '🏆', xp: 34000 },
-  { n: 13, name: 'Небожитель',               icon: '🌟', xp: 42000 },
-  { n: 14, name: 'Бог консультаций',         icon: '🔮', xp: 52000 },
-  { n: 15, name: 'Продаёт даже во сне',      icon: '👽', xp: 65000 }
+  { n: 1, name: 'Первый день', icon: '🐣', xp: 0 },
+  { n: 2, name: 'Стажёр', icon: '🎒', xp: 300 },
+  { n: 3, name: 'Уже продаю', icon: '💼', xp: 800 },
+  { n: 4, name: 'Держу план', icon: '🎯', xp: 1800 },
+  { n: 5, name: 'Делаю кассу', icon: '💰', xp: 3200 },
+  { n: 6, name: 'Звёздочка смены', icon: '⚡', xp: 5200 },
+  { n: 7, name: 'Лучший на точке', icon: '🔥', xp: 8000 },
+  { n: 8, name: 'Гордость DNS', icon: '🏅', xp: 11500 },
+  { n: 9, name: 'Легенда отдела', icon: '💎', xp: 16000 },
+  { n: 10, name: 'Гуру Polaris', icon: '👑', xp: 21000 },
+  { n: 11, name: 'Ракета продаж', icon: '🚀', xp: 27000 },
+  { n: 12, name: 'Титан кассы', icon: '🏆', xp: 34000 },
+  { n: 13, name: 'Небожитель', icon: '🌟', xp: 42000 },
+  { n: 14, name: 'Бог консультаций', icon: '🔮', xp: 52000 },
+  { n: 15, name: 'Продаёт даже во сне', icon: '👽', xp: 65000 }
 ];
 function getLevelByXp(xp) { var lvl = LEVELS[0]; for (var i = 0; i < LEVELS.length; i++) { if (xp >= LEVELS[i].xp) lvl = LEVELS[i]; } return lvl; }
 function getColorClass(lvlNum) { if (lvlNum >= 13) return 'c5'; if (lvlNum >= 10) return 'c4'; if (lvlNum >= 7) return 'c3'; if (lvlNum >= 4) return 'c2'; return 'c1'; }
@@ -755,11 +757,11 @@ function calcAdCut(mSales, mAD) {
   return adCut;
 }
 
-// --- KPI ФУНКЦИЯ ---
+// KPI: 90%+ -> 1.0; 80-89.99% -> floor(pct)/100 + 0.1; <80% -> 0
 function getKpiCoefficient(pct) {
   if (pct >= 90) return 1.0;
-  if (pct >= 80) return (pct / 100) + 0.1;
-  return 0; 
+  if (pct >= 80) return Math.floor(pct) / 100 + 0.1;
+  return 0;
 }
 
 function applyTheme(theme) {
@@ -835,25 +837,16 @@ function findProduct(query) { var q = normalizeName(query); return products.filt
 function saveRegularProduct(name) {
   var key = normalizeName(name); if (!key) return;
   var artFromName = extractArticleFromName(name);
-  if (!artFromName) {
-    var artField = document.getElementById('inputArt');
-    if (artField && artField.value.trim()) artFromName = artField.value.trim();
-  }
+  if (!artFromName) { var artField = document.getElementById('inputArt'); if (artField && artField.value.trim()) artFromName = artField.value.trim(); }
   var exists = products.find(function(p) { if (artFromName && p.art && p.art === artFromName) return true; if (artFromName && extractArticleFromName(p.name) === artFromName) return true; if (normalizeName(p.name) === key) return true; return false; });
   if (exists) {
-    if (artFromName && window.fbSaveProduct) {
-      var fbEx = window.fbGetProduct ? window.fbGetProduct(artFromName) : null;
-      if (!fbEx || !fbEx.name) window.fbSaveProduct(artFromName, { name: name, percent: 1.5, type: 'regular' }).catch(function(){});
-    }
+    if (artFromName && window.fbSaveProduct) { var fbEx = window.fbGetProduct ? window.fbGetProduct(artFromName) : null; if (!fbEx || !fbEx.name) window.fbSaveProduct(artFromName, { name: name, percent: 1.5, type: 'regular' }).catch(function(){}); }
     return;
   }
   var shortKey = key.substring(0, 30);
   if (shortKey.length > 10) { if (products.find(function(p) { return normalizeName(p.name).substring(0, 30) === shortKey; })) return; }
   products.push({ art: artFromName, name: name, percent: 1.5, type: 'regular' }); save();
-  if (artFromName && window.fbSaveProduct) {
-    var fb = window.fbGetProduct ? window.fbGetProduct(artFromName) : null;
-    if (!fb || !fb.name) window.fbSaveProduct(artFromName, { name: name, percent: 1.5, type: 'regular' }).catch(function(){});
-  }
+  if (artFromName && window.fbSaveProduct) { var fb = window.fbGetProduct ? window.fbGetProduct(artFromName) : null; if (!fb || !fb.name) window.fbSaveProduct(artFromName, { name: name, percent: 1.5, type: 'regular' }).catch(function(){}); }
 }
 function getProductPercent(product, dateStrVal) { if (!product) return 1.5; if (product.type === 'conditional') { var ws = sales.filter(function(s) { return !s.isAD && normalizeName(s.name) === normalizeName(product.name) && inSameWeek(s.date, dateStrVal); }); var q = 0; ws.forEach(function(s) { q += s.qty; }); return q >= 3 ? 3 : 1.5; } return product.percent; }
 function recalcConditional(productName, dateStrVal) { var key = normalizeName(productName); var ws = sales.filter(function(s) { return !s.isAD && normalizeName(s.name) === key && inSameWeek(s.date, dateStrVal); }); var q = 0; ws.forEach(function(s) { q += s.qty; }); var np = q >= 3 ? 3 : 1.5; ws.forEach(function(s) { s.percent = np; s.commission = s.sum * np / 100; }); }
@@ -877,11 +870,7 @@ function addSale() {
   if (prod && prod.type === 'conditional') recalcConditional(name, date);
   saveRegularProduct(name);
   save();
-  vibrateSuccess();
-  playDing();
-  showSuccessCheckmark();
-  showToast('Продажа добавлена', 'success');
-  pushSaleStat();
+  vibrateSuccess(); playDing(); showSuccessCheckmark(); showToast('Продажа добавлена', 'success'); pushSaleStat();
   document.getElementById('inputName').value = '';
   document.getElementById('inputSum').value = '';
   document.getElementById('inputQty').value = '1';
@@ -890,8 +879,7 @@ function addSale() {
   document.getElementById('newProductHint').classList.remove('show');
   document.getElementById('inputDate').value = today();
   updateDateDisplay('inputDate', 'inputDateDisplay');
-  updateLevels();
-  render();
+  updateLevels(); render();
 }
 
 function addAD() {
@@ -905,11 +893,7 @@ function addAD() {
   if (qty < 1) { showToast('Количество не меньше 1', 'warn'); return; }
   var sum = -(price * qty);
   sales.push({ id: Date.now(), date: date, name: name, qty: qty, sum: sum, percent: 0, commission: 0, isAD: true });
-  save();
-  vibrateSuccess();
-  playBeep();
-  showSuccessCheckmark();
-  showToast('Возврат сохранён', 'success');
+  save(); vibrateSuccess(); playBeep(); showSuccessCheckmark(); showToast('Возврат сохранён', 'success');
   document.getElementById('adName').value = '';
   document.getElementById('adSum').value = '';
   document.getElementById('adQty').value = '1';
@@ -920,29 +904,13 @@ function addAD() {
   render();
 }
 
-function openEdit(id) {
-  var s = sales.find(function(x) { return x.id === id; });
-  if (!s) return;
-  editingId = id;
-  document.getElementById('editDate').value = s.date;
-  updateDateDisplay('editDate', 'editDateDisplay');
-  document.getElementById('editName').value = s.name;
-  document.getElementById('editQty').value = s.qty;
-  document.getElementById('editSum').value = Math.abs(s.sum / s.qty);
-  document.getElementById('editPercent').value = s.percent;
-  document.getElementById('screen-edit').classList.add('active');
-}
+function openEdit(id) { var s = sales.find(function(x) { return x.id === id; }); if (!s) return; editingId = id; document.getElementById('editDate').value = s.date; updateDateDisplay('editDate', 'editDateDisplay'); document.getElementById('editName').value = s.name; document.getElementById('editQty').value = s.qty; document.getElementById('editSum').value = Math.abs(s.sum / s.qty); document.getElementById('editPercent').value = s.percent; document.getElementById('screen-edit').classList.add('active'); }
 function updateSale() {
-  if (!editingId) return;
-  var s = sales.find(function(x) { return x.id === editingId; });
-  if (!s) return;
-  var date = document.getElementById('editDate').value || today();
-  var name = document.getElementById('editName').value.trim();
-  var qty = parseInt(document.getElementById('editQty').value) || 1;
-  var price = parseFloat(document.getElementById('editSum').value) || 0;
+  if (!editingId) return; var s = sales.find(function(x) { return x.id === editingId; }); if (!s) return;
+  var date = document.getElementById('editDate').value || today(); var name = document.getElementById('editName').value.trim();
+  var qty = parseInt(document.getElementById('editQty').value) || 1; var price = parseFloat(document.getElementById('editSum').value) || 0;
   var percent = parseFloat(document.getElementById('editPercent').value) || 1.5;
-  if (!name) { showToast('Заполни поле «Товар»', 'warn'); return; }
-  if (price <= 0) { showToast('Укажи цену', 'warn'); return; }
+  if (!name) { showToast('Заполни поле «Товар»', 'warn'); return; } if (price <= 0) { showToast('Укажи цену', 'warn'); return; }
   var sum = price * qty; var commission = s.isAD ? 0 : sum * percent / 100;
   var oldName = s.name, oldDate = s.date;
   s.date = date; s.name = name; s.qty = qty; s.sum = s.isAD ? -sum : sum; s.percent = s.isAD ? 0 : percent; s.commission = commission;
@@ -951,8 +919,7 @@ function updateSale() {
     if (prod && prod.type === 'conditional') recalcConditional(name, date);
     if (normalizeName(oldName) !== normalizeName(name)) { var oldProd = products.find(function(p) { return normalizeName(p.name) === normalizeName(oldName); }); if (oldProd && oldProd.type === 'conditional') recalcConditional(oldName, oldDate); }
   }
-  save(); closeEdit(); updateLevels(); render();
-  showToast('Запись обновлена', 'success');
+  save(); closeEdit(); updateLevels(); render(); showToast('Запись обновлена', 'success');
 }
 function closeEdit() { editingId = null; document.getElementById('screen-edit').classList.remove('active'); }
 function deleteSale(id) { if (!confirm('Удалить запись?')) return; var s = sales.find(function(x) { return x.id === id; }); if (!s) return; var oldName = s.name, oldDate = s.date; sales = sales.filter(function(x) { return x.id !== id; }); if (!s.isAD) { var prod = products.find(function(p) { return normalizeName(p.name) === normalizeName(oldName); }); if (prod && prod.type === 'conditional') recalcConditional(oldName, oldDate); } save(); updateLevels(); render(); showToast('Удалено', 'success'); }
@@ -961,62 +928,36 @@ function savePlan() { var val = parseFloat(document.getElementById('inputPlan').
 function saveOklad() { var val = parseFloat(document.getElementById('inputOklad').value) || 0; salary.oklad = val; save(); showToast('Оклад сохранён', 'success'); render(); }
 
 function renderDailyScreen() {
-  var box = document.getElementById('dailyChart');
-  var info = document.getElementById('dailyChartInfo');
-  var label = document.getElementById('dailyMonthLabel');
-  var title = document.getElementById('dailyTitle');
+  var box = document.getElementById('dailyChart'); var info = document.getElementById('dailyChartInfo');
+  var label = document.getElementById('dailyMonthLabel'); var title = document.getElementById('dailyTitle');
   if (!box) return;
-
   var monthKey = monthStr(totalsMonth);
   var mSales = sales.filter(function(s) { return s.date.indexOf(monthKey) === 0 && !s.isAD; });
-
-  var year = totalsMonth.getFullYear();
-  var month = totalsMonth.getMonth();
+  var year = totalsMonth.getFullYear(); var month = totalsMonth.getMonth();
   var daysInM = new Date(year, month + 1, 0).getDate();
-  var now = new Date();
-  var isCurrent = (currentMonth() === monthKey);
-  var todayD = isCurrent ? now.getDate() : daysInM;
-
+  var now = new Date(); var isCurrent = (currentMonth() === monthKey); var todayD = isCurrent ? now.getDate() : daysInM;
   var monthNames = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
   var shortNames = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
   if (label) label.textContent = monthNames[month] + ' ' + year + (isCurrent ? ' · сейчас' : '');
   if (title) title.textContent = isCurrent ? 'За текущий месяц' : 'За прошлый месяц';
-
-  var sums = {};
-  mSales.forEach(function(s) {
-    var d = parseInt(s.date.split('-')[2]);
-    sums[d] = (sums[d] || 0) + s.sum;
-  });
-
-  var max = 0;
-  for (var d = 1; d <= daysInM; d++) { if ((sums[d] || 0) > max) max = sums[d]; }
-
-  var total = 0;
-  for (var d = 1; d <= daysInM; d++) { total += sums[d] || 0; }
-
+  var sums = {}; mSales.forEach(function(s) { var d = parseInt(s.date.split('-')[2]); sums[d] = (sums[d] || 0) + s.sum; });
+  var max = 0; for (var d = 1; d <= daysInM; d++) { if ((sums[d] || 0) > max) max = sums[d]; }
+  var total = 0; for (var d = 1; d <= daysInM; d++) { total += sums[d] || 0; }
   var html = '';
   for (var d = daysInM; d >= 1; d--) {
-    var val = sums[d] || 0;
-    var pct = max > 0 ? Math.round((val / max) * 100) : 0;
-    if (val > 0 && pct < 6) pct = 6;
-    var isToday = (d === todayD && isCurrent);
-    var cls = 'hbar-row';
-    if (isToday) cls += ' today';
-    if (val === 0) cls += ' empty';
-    var dateStr = d + ' ' + shortNames[month];
-    var sumStr = val > 0 ? fmt(val) : '—';
-    html += '<div class="' + cls + '">' +
-      '<div class="hbar-date">' + dateStr + '</div>' +
-      '<div class="hbar-track"><div class="hbar-fill" style="width:' + (pct || 2) + '%;"></div></div>' +
-      '<div class="hbar-sum">' + sumStr + '</div>' +
-    '</div>';
+    var val = sums[d] || 0; var pct = max > 0 ? Math.round((val / max) * 100) : 0; if (val > 0 && pct < 6) pct = 6;
+    var isToday = (d === todayD && isCurrent); var cls = 'hbar-row'; if (isToday) cls += ' today'; if (val === 0) cls += ' empty';
+    var dateS = d + ' ' + shortNames[month]; var sumStr = val > 0 ? fmt(val) : '—';
+    html += '<div class="' + cls + '"><div class="hbar-date">' + dateS + '</div><div class="hbar-track"><div class="hbar-fill" style="width:' + (pct || 2) + '%;"></div></div><div class="hbar-sum">' + sumStr + '</div></div>';
   }
   box.innerHTML = html;
-
-  var activeDays = Object.keys(sums).length;
-  var avg = activeDays > 0 ? total / activeDays : 0;
+  var activeDays = Object.keys(sums).length; var avg = activeDays > 0 ? total / activeDays : 0;
   if (info) info.textContent = 'Всего: ' + fmt(total) + ' · дней с продажами: ' + activeDays + ' · средний день: ' + fmt(avg);
 }
+
+function setProgressClass(el, pct) { el.classList.remove('ok', 'orange', 'gold'); if (pct >= 100) el.classList.add('ok'); else if (pct >= 80) el.classList.add('orange'); else el.classList.add('gold'); }
+
+function renderPercentBreakdown(monthSales) { var el = document.getElementById('percentBreakdown'); if (!el) return; if (!monthSales || monthSales.length === 0) { el.innerHTML = '<div class="empty">Нет продаж за этот месяц</div>'; return; } var groups = {}; monthSales.forEach(function(s) { var key = (Math.round(s.percent * 10) / 10).toString(); if (!groups[key]) groups[key] = { qty: 0, sum: 0, comm: 0 }; groups[key].qty += s.qty; groups[key].sum += s.sum; groups[key].comm += s.commission; }); var keys = Object.keys(groups).sort(function(a, b) { return parseFloat(a) - parseFloat(b); }); var html = ''; keys.forEach(function(k) { var g = groups[k]; html += '<div class="percent-row"><span class="percent-badge">' + k + '%</span><div class="percent-info">' + g.qty + ' шт</div><div><div class="percent-sum">' + fmt(g.sum) + '</div><div class="percent-comm">отч. ' + fmt(g.comm) + '</div></div></div>'; }); el.innerHTML = html; }
 
 function render() {
   var t = today(), m = currentMonth();
@@ -1032,138 +973,142 @@ function render() {
 
   var tAdCut = calcAdCut(tSales, tAD);
   var mAdCut = calcAdCut(mSales, mAD);
-  var netTComm = Math.max(0, tComm - tAdCut); // За сегодня (без KPI)
+  var netTComm = Math.max(0, tComm - tAdCut);
 
   var netTurnover = mSum - mADSum;
   var mPlan = getPlan(m); var pct = mPlan > 0 ? (netTurnover / mPlan * 100) : 0;
 
-  // === РАСЧЕТ KPI ===
-  var rawMComm = Math.max(0, mComm - mAdCut); // Потенциал (без KPI)
+  // KPI
+  var rawMComm = Math.max(0, mComm - mAdCut);
   var kpiCoef = mPlan > 0 ? getKpiCoefficient(pct) : 1;
-  var netMComm = rawMComm * kpiCoef; // Реальная премия (с KPI)
+  var netMComm = rawMComm * kpiCoef;
 
   var totalDaysInMonth = daysInMonth(new Date());
   var okladPerDay = totalDaysInMonth > 0 ? salary.oklad / totalDaysInMonth : 0;
   var okladEarned = calcOkladForMonth();
   var earnedToday = okladPerDay + netTComm;
-  var earnedMonth = okladEarned + netMComm; // Заработано с учетом KPI
-
+  var earnedMonth = okladEarned + netMComm;
   var dom = dayOfMonth();
+
+  // Прогноз
   var avgCommPerDay = dom > 0 ? (rawMComm / dom) : 0;
   var rawForecastComm = avgCommPerDay * totalDaysInMonth;
-  
-  // Прогноз с учетом KPI
   var forecastTurnover = dom > 0 ? (netTurnover / dom * totalDaysInMonth) : 0;
-  var forecastPct = mPlan > 0 ? (forecastTurnover / mPlan * 100) : 100;
-  var forecastKpiCoef = mPlan > 0 ? getKpiCoefficient(forecastPct) : 1;
+  var forecastPctForKpi = mPlan > 0 ? (forecastTurnover / mPlan * 100) : 100;
+  var forecastKpiCoef = mPlan > 0 ? getKpiCoefficient(forecastPctForKpi) : 1;
   var forecastComm = rawForecastComm * forecastKpiCoef;
   var forecastEarn = salary.oklad + forecastComm;
 
   var rem = Math.max(0, mPlan - netTurnover); var remPct = mPlan > 0 ? (rem / mPlan * 100) : 100; var dl = daysLeft();
-  
+
+  // Прошлый месяц
   var pm = monthStr(prevMonth(new Date()));
   var pmSalesAll = sales.filter(function(s) { return s.date.indexOf(pm) === 0; });
   var pmSales = pmSalesAll.filter(function(s) { return !s.isAD; });
   var pmAD = pmSalesAll.filter(function(s) { return s.isAD; });
   var pmComm = 0; pmSales.forEach(function(s) { pmComm += s.commission; });
-  var pmAdCut = calcAdCut(pmSales, pmAD);
-  var pmNetComm = Math.max(0, pmComm - pmAdCut);
+  var pmNetComm = Math.max(0, pmComm - calcAdCut(pmSales, pmAD));
   var pmEarn = salary.oklad + pmNetComm;
-  
+
+  // Прогноз заработка
   var fcEl = document.getElementById('forecastEarned'); if (fcEl) fcEl.textContent = fmt(forecastEarn);
-  
-  // Прогноз с KPI предупреждением
   var fccEl = document.getElementById('forecastCompare');
-  if (fccEl) {
-    if (mPlan > 0) {
-  var needTo80 = Math.max(0, mPlan * 0.8 - netTurnover);
-  var needTo90 = Math.max(0, mPlan * 0.9 - netTurnover);
-  var perDayTo80 = dl > 0 ? needTo80 / dl : 0;
-  var perDayTo90 = dl > 0 ? needTo90 / dl : 0;
-  var baseCommRate = netTurnover > 0 ? (rawMComm / netTurnover) : 0;
-  var commAt80 = baseCommRate * (mPlan * 0.8);
-  var commAt90 = baseCommRate * (mPlan * 0.9);
-  var earnedAt0 = salary.oklad;
-  var earnedAt80 = salary.oklad + commAt80 * 0.9;
-  var earnedAt90 = salary.oklad + commAt90;
-  fccEl.innerHTML = '<div style="margin-bottom:8px"><span style="color:#ef4444">🚨 Ниже 80%:</span> ' + fmt(earnedAt0) + ' (только оклад)</div><div style="margin-bottom:8px"><span style="color:#fbbf24">🎯 До 80%:</span> ' + fmt(earnedAt80) + ' <span style="color:#7c9b8d;font-size:11px">(нужно +' + fmt(needTo80) + ', ' + fmt(perDayTo80) + '/день)</span></div><div><span style="color:#10b981">✅ До 90%:</span> ' + fmt(earnedAt90) + ' <span style="color:#7c9b8d;font-size:11px">(нужно +' + fmt(needTo90) + ', ' + fmt(perDayTo90) + '/день)</span></div>';
-  fccEl.style.color = '';
-} else {
-  fccEl.textContent = 'План на месяц не задан';
-  fccEl.style.color = '';
-}
+  if (fccEl && mPlan > 0) {
+    // Сценарии: ниже 80 / до 80 / до 90
+    var baseWithoutKpi = salary.oklad + rawForecastComm;
+    var scenarioBelow80 = salary.oklad; // премия сгорит
+    var needTo80 = Math.max(0, mPlan * 0.8 - netTurnover);
+    var needTo90 = Math.max(0, mPlan * 0.9 - netTurnover);
+    var daysFor80 = dl > 0 ? needTo80 / dl : 0;
+    var daysFor90 = dl > 0 ? needTo90 / dl : 0;
+    var kpi80 = getKpiCoefficient(80); // 0.9
+    var kpi90 = getKpiCoefficient(90); // 1.0
+    var scenario80 = salary.oklad + rawForecastComm * kpi80;
+    var scenario90 = salary.oklad + rawForecastComm * kpi90;
+    var html = '';
+    if (forecastKpiCoef < 1) {
+      html += '🚨 Ниже 80%: <b>' + fmt(scenarioBelow80) + '</b> (только оклад)<br>';
+    }
+    html += '🎯 До 80%: <b>' + fmt(scenario80) + '</b> (нужно +' + fmt(needTo80) + ', ' + fmt(daysFor80) + '/день)<br>';
+    html += '✅ До 90%: <b>' + fmt(scenario90) + '</b> (нужно +' + fmt(needTo90) + ', ' + fmt(daysFor90) + '/день)';
+    fccEl.innerHTML = html;
+    fccEl.style.color = '';
+  } else if (fccEl) {
+    fccEl.textContent = 'План на месяц не задан';
   }
 
+  // Прогресс-бар плана
   var bar = document.getElementById('monthProgress'); if (bar) { bar.style.width = Math.min(100, pct) + '%'; setProgressClass(bar, pct); }
   var minEl = document.getElementById('minThreshold');
   if (minEl) { if (pct >= 100) minEl.innerHTML = '✅ <span class="accent">100% — план выполнен</span>'; else if (pct >= 80) minEl.innerHTML = '🟢 <span class="accent">Минимум 80% — выполнен</span>'; else minEl.innerHTML = '🔴 Минимум 80% — не выполнен (' + pct.toFixed(0) + '%)'; }
-  
+
+  // Основные цифры
   if (!animatingIds['monthPlan']) document.getElementById('monthPlan').textContent = fmt(mPlan);
   if (!animatingIds['todaySales']) document.getElementById('todaySales').textContent = fmt(tSum);
   if (!animatingIds['todayCommission']) document.getElementById('todayCommission').textContent = fmt(netTComm);
-  
-  if (!animatingIds['monthCommission']) { var c=document.getElementById('monthCommission'); c.textContent=fmt(kpiCoef===0?rawMComm:netMComm); c.style.color=kpiCoef===0?'#ef4444':''; }
+  if (!animatingIds['monthCommission']) document.getElementById('monthCommission').textContent = fmt(rawMComm); // Крупно — наработано (raw)
+  if (!animatingIds['remaining']) document.getElementById('remaining').textContent = fmt(rem);
 
-  // Подпись под Отчислениями за месяц
-  var commEl = document.getElementById('monthCommission');
-  if (commEl) {
-    var commSubEl = document.getElementById('monthCommissionBreak');
-    if (commSubEl) {
-      if (mPlan > 0 && kpiCoef < 1) {
-        var lost = rawMComm - netMComm;
-        commSubEl.innerHTML = 'С учетом KPI (' + Math.round(pct) + '%): <span style="color:#ef4444; font-weight:700;">−' + fmt(lost) + '</span><br>Без учета: <span style="color:#7c9b8d;">' + fmt(rawMComm) + '</span>';
-      } else if (mPlan > 0 && kpiCoef === 1) {
-        commSubEl.innerHTML = 'Продажи минус возвраты <br><span style="color:#10b981; font-size:11px; font-weight:700;">✅ KPI выполнен (' + Math.round(pct) + '%)</span>';
-      } else {
-        commSubEl.innerHTML = 'Продажи минус возвраты';
-      }
+  // Подпись под "Отчисления за месяц" (тут показываем real с KPI)
+  var commBreakEl = document.getElementById('monthCommissionBreak');
+  if (commBreakEl) {
+    if (mPlan > 0 && kpiCoef < 1) {
+      commBreakEl.innerHTML = 'Наработано: ' + fmt(rawMComm) + '<br>Получишь сейчас (KPI ' + Math.round(pct) + '%): <b style="color:#ef4444;">' + fmt(netMComm) + '</b>';
+    } else if (mPlan > 0 && kpiCoef === 1) {
+      commBreakEl.innerHTML = 'Продажи минус возвраты<br><span style="color:#10b981; font-weight:700;">✅ KPI выполнен (' + Math.round(pct) + '%)</span>';
+    } else {
+      commBreakEl.innerHTML = 'Продажи минус возвраты';
     }
   }
 
-  if (!animatingIds['remaining']) document.getElementById('remaining').textContent = fmt(rem);
-  
   document.getElementById('monthPercent').textContent = pct.toFixed(1) + '%';
   document.getElementById('daysLeft').textContent = dl;
   document.getElementById('todayCount').textContent = tSales.length + ' продаж';
   document.getElementById('remainingPercent').textContent = remPct.toFixed(1) + '%';
   document.getElementById('dailyNeeded').textContent = fmt(dl > 0 ? rem / dl : 0);
-  
+
+  // Заработано
   if (!animatingIds['todayEarned']) document.getElementById('todayEarned').textContent = fmt(earnedToday);
   if (!animatingIds['monthEarned']) document.getElementById('monthEarned').textContent = fmt(earnedMonth);
-
   document.getElementById('todayEarnedBreak').textContent = 'оклад ' + fmt(okladPerDay) + ' + % ' + fmt(netTComm);
-  
+
   var earnedBreakEl = document.getElementById('monthEarnedBreak');
   if (earnedBreakEl) {
     if (mPlan > 0 && kpiCoef < 1) {
       var potentialEarn = okladEarned + rawMComm;
-     earnedBreakEl.innerHTML = 'оклад ' + fmt(okladEarned) + ' + % ' + fmt(netMComm) + '<br><span style="color:#fbbf24; font-size:13px; font-weight:700;">💰 Потенциал (без KPI): ' + fmt(potentialEarn) + '</span>';
+      earnedBreakEl.innerHTML = 'оклад ' + fmt(okladEarned) + ' + % ' + fmt(netMComm) + '<br><span style="color:#fbbf24; font-weight:600;">💰 Потенциал (без KPI): ' + fmt(potentialEarn) + '</span>';
     } else {
       earnedBreakEl.textContent = 'оклад ' + fmt(okladEarned) + ' (' + dom + '/' + totalDaysInMonth + ' дн.) + % ' + fmt(netMComm);
     }
   }
-  
+
+  // Возвраты
   var adEl = document.getElementById('monthCommission_AD'); if (adEl) adEl.textContent = '−' + fmt(mADSum);
   var adCntEl = document.getElementById('monthADCount'); if (adCntEl) adCntEl.textContent = mAD.length + ' записей';
   var adCommEl = document.getElementById('monthADComm'); if (adCommEl) adCommEl.textContent = 'уменьшает оборот: ' + fmt(mADSum);
-  
+
+  // Прогноз плана
   var totalDays = daysInMonth(new Date()); var forecast = dom > 0 ? (netTurnover / dom * totalDays) : 0;
-  var forecastPctEl = mPlan > 0 ? (forecast / mPlan * 100) : 0;
+  var forecastPct = mPlan > 0 ? (forecast / mPlan * 100) : 0;
   var fpEl = document.getElementById('forecastPercent');
-  if (fpEl) { fpEl.textContent = forecastPctEl.toFixed(0) + '%'; fpEl.style.color = forecastPctEl >= 100 ? 'var(--accent)' : (forecastPctEl >= 80 ? 'var(--gold)' : 'var(--red)'); }
+  if (fpEl) { fpEl.textContent = forecastPct.toFixed(0) + '%'; fpEl.style.color = forecastPct >= 100 ? 'var(--accent)' : (forecastPct >= 80 ? 'var(--gold)' : 'var(--red)'); }
   var ftEl = document.getElementById('forecastText');
-  if (ftEl) { if (forecastPctEl >= 100) ftEl.textContent = 'при текущем темпе — выполнишь план'; else if (forecastPctEl >= 80) ftEl.textContent = 'при текущем темпе — минимум будет'; else ftEl.textContent = 'при текущем темпе — не дотянешь'; }
-  
+  if (ftEl) { if (forecastPct >= 100) ftEl.textContent = 'при текущем темпе — выполнишь план'; else if (forecastPct >= 80) ftEl.textContent = 'при текущем темпе — минимум будет'; else ftEl.textContent = 'при текущем темпе — не дотянешь'; }
+
+  // Рекорды месяца
   var bdS = {}, bdC = {}; mSales.forEach(function(s) { bdS[s.date] = (bdS[s.date] || 0) + s.sum; bdC[s.date] = (bdC[s.date] || 0) + s.commission; });
   var ds = Object.keys(bdS);
   if (ds.length > 0) { var bS = ds.reduce(function(a,b) { return bdS[a] > bdS[b] ? a : b; }); var bC = ds.reduce(function(a,b) { return bdC[a] > bdC[b] ? a : b; }); document.getElementById('recordSum').textContent = fmt(bdS[bS]); document.getElementById('recordDate').textContent = new Date(bS).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); document.getElementById('recordComm').textContent = fmt(bdC[bC]); document.getElementById('recordCommDate').textContent = new Date(bC).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); } else { document.getElementById('recordSum').textContent = '0 ₽'; document.getElementById('recordDate').textContent = '—'; document.getElementById('recordComm').textContent = '0 ₽'; document.getElementById('recordCommDate').textContent = '—'; }
-  
+
   renderXpCard();
+
+  // Настройки: план + оклад + прогресс
   document.getElementById('planProgress').textContent = fmt(netTurnover);
   document.getElementById('planPercent').textContent = pct.toFixed(1) + '%';
   var pb = document.getElementById('planProgressBar'); pb.style.width = Math.min(100, pct) + '%'; setProgressClass(pb, pct);
   document.getElementById('inputPlan').value = mPlan || ''; document.getElementById('inputOklad').value = salary.oklad || '';
-  
+
+  // История за день
   var hDate = dateStr(historyDate); var hSales = sales.filter(function(s) { return s.date === hDate; });
   document.getElementById('histTitle').textContent = 'История продаж';
   document.getElementById('historyDatePicker').value = hDate; document.getElementById('historyDatePicker').max = today();
@@ -1171,25 +1116,24 @@ function render() {
   var list = document.getElementById('historyList');
   if (hSales.length === 0) list.innerHTML = '<div class="empty">Нет записей за этот день</div>';
   else { var html = ''; hSales.forEach(function(s) { var cls = s.isAD ? 'history-item ad' : 'history-item'; var badge = s.isAD ? '<span class="badge-ad">АД</span>' : ''; var metaTxt = s.isAD ? ('Возврат · уменьшает оборот') : (s.percent + '% = ' + fmt(s.commission)); html += '<div class="' + cls + '"><div class="info"><div class="name">' + s.name + ' × ' + s.qty + badge + '</div><div class="meta">' + metaTxt + '</div></div><div class="sum">' + fmt(s.sum) + '</div><button class="edit" data-edit="' + s.id + '">✎</button><button class="delete" data-del="' + s.id + '">✕</button></div>'; }); list.innerHTML = html; list.querySelectorAll('[data-edit]').forEach(function(b) { b.onclick = function() { openEdit(parseInt(this.getAttribute('data-edit'))); }; }); list.querySelectorAll('[data-del]').forEach(function(b) { b.onclick = function() { deleteSale(parseInt(this.getAttribute('data-del'))); }; }); }
-  
+
   var hS = 0, hC = 0; hSales.forEach(function(s) { hS += s.sum; hC += s.commission; });
   document.getElementById('histTotal').textContent = fmt(hS); document.getElementById('histCommission').textContent = fmt(hC);
-  
+
+  // Итоги месяца
   var tm = monthStr(totalsMonth); var tot = sales.filter(function(s) { return s.date.indexOf(tm) === 0; });
   var totSales = tot.filter(function(s) { return !s.isAD; }); var totAD = tot.filter(function(s) { return s.isAD; });
   var tS = 0, tC = 0, adS = 0, fS = 0, fC = 0, fQ = 0, rS = 0, rC = 0, rQ = 0;
   totSales.forEach(function(s) { tS += s.sum; tC += s.commission; if (s.percent > 1.5) { fS += s.sum; fC += s.commission; fQ += s.qty; } else { rS += s.sum; rC += s.commission; rQ += s.qty; } });
   totAD.forEach(function(s) { adS += Math.abs(s.sum); });
-  
   var totAdCut = calcAdCut(totSales, totAD);
   var rawTotNetComm = Math.max(0, tC - totAdCut);
-  
   var tPlan = getPlan(tm);
-  var totPctCalc = tPlan > 0 ? ((tS - adS) / tPlan * 100) : 100;
-  var totKpiCoef = tPlan > 0 ? getKpiCoefficient(totPctCalc) : 1;
+  var totPctForKpi = tPlan > 0 ? ((tS - adS) / tPlan * 100) : 100;
+  var totKpiCoef = tPlan > 0 ? getKpiCoefficient(totPctForKpi) : 1;
   var totNetComm = rawTotNetComm * totKpiCoef;
-
   var netT = tS - adS; var tPct = tPlan > 0 ? (netT / tPlan * 100) : 0;
+
   document.getElementById('totalsTitle').textContent = 'Итоги за ' + totalsMonth.toLocaleDateString('ru-RU', { month: 'long' });
   document.getElementById('totalsPlan').textContent = fmt(tPlan); document.getElementById('totalsPercent').textContent = tPct.toFixed(1) + '% выполнено';
   var tb = document.getElementById('totalsProgress'); tb.style.width = Math.min(100, tPct) + '%'; setProgressClass(tb, tPct);
@@ -1201,27 +1145,28 @@ function render() {
   document.getElementById('totalsCommText').textContent = fmt(totNetComm) + (totKpiCoef < 1 ? ' (KPI ' + totKpiCoef.toFixed(2) + ')' : '');
   document.getElementById('totalsAD').textContent = '−' + fmt(adS); document.getElementById('totalsADCount').textContent = totAD.length + ' записей';
   document.getElementById('totalsNet').textContent = fmt(netT); renderPercentBreakdown(totSales);
+
   var pm2 = monthStr(prevMonth(totalsMonth)); var pmSum = 0, pmADSum = 0;
   sales.forEach(function(s) { if (s.date.indexOf(pm2) !== 0) return; if (s.isAD) pmADSum += Math.abs(s.sum); else pmSum += s.sum; });
   var pmNet = pmSum - pmADSum; var cmpEl = document.getElementById('totalsCompare'); var cmpDetail = document.getElementById('totalsCompareDetail');
   if (pmNet > 0) { var diff = ((netT - pmNet) / pmNet * 100); var sign = diff >= 0 ? '+' : ''; cmpEl.textContent = sign + diff.toFixed(1) + '%'; cmpEl.className = diff >= 0 ? 'big-number compare-up' : 'big-number compare-down'; cmpDetail.textContent = 'к прошлому (' + fmt(pmNet) + ')'; }
   else { cmpEl.textContent = '—'; cmpEl.className = 'big-number'; cmpDetail.textContent = 'нет данных за прошлый месяц'; }
+
   document.getElementById('totalsAvgSum').textContent = fmt(totSales.length > 0 ? tS / totSales.length : 0);
   document.getElementById('totalsFocusSum').textContent = fmt(fS); document.getElementById('totalsFocusComm').textContent = fmt(fC); document.getElementById('totalsFocusCount').textContent = fQ + ' шт';
   document.getElementById('totalsRegSum').textContent = fmt(rS); document.getElementById('totalsRegComm').textContent = fmt(rC); document.getElementById('totalsRegCount').textContent = rQ + ' шт';
   document.getElementById('adMonthSum').textContent = '−' + fmt(mADSum); document.getElementById('adMonthCount').textContent = mAD.length + ' записей';
-  
+
   renderDailyScreen();
+
   if (!window._firstRenderDone) {
     window._firstRenderDone = true;
-    var startAnim = function() { setTimeout(function() { animateNumber(document.getElementById('monthPlan'), mPlan); animateNumber(document.getElementById('todaySales'), tSum); animateNumber(document.getElementById('todayCommission'), netTComm); animateNumber(document.getElementById('monthCommission'), netMComm); animateNumber(document.getElementById('remaining'), rem); animateNumber(document.getElementById('todayEarned'), earnedToday); animateNumber(document.getElementById('monthEarned'), earnedMonth); animateNumber(document.getElementById('forecastEarned'), forecastEarn); }, 300); };
+    var startAnim = function() { setTimeout(function() { animateNumber(document.getElementById('monthPlan'), mPlan); animateNumber(document.getElementById('todaySales'), tSum); animateNumber(document.getElementById('todayCommission'), netTComm); animateNumber(document.getElementById('monthCommission'), rawMComm); animateNumber(document.getElementById('remaining'), rem); animateNumber(document.getElementById('todayEarned'), earnedToday); animateNumber(document.getElementById('monthEarned'), earnedMonth); animateNumber(document.getElementById('forecastEarned'), forecastEarn); }, 300); };
     if (document.visibilityState === 'visible') setTimeout(startAnim, 1200);
     else document.addEventListener('visibilitychange', function once() { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', once); setTimeout(startAnim, 1200); } });
   }
 }
 
-function setProgressClass(el, pct) { el.classList.remove('ok', 'orange', 'gold'); if (pct >= 100) el.classList.add('ok'); else if (pct >= 80) el.classList.add('orange'); else el.classList.add('gold'); }
-function renderPercentBreakdown(monthSales) { var el = document.getElementById('percentBreakdown'); if (!el) return; if (!monthSales || monthSales.length === 0) { el.innerHTML = '<div class="empty">Нет продаж за этот месяц</div>'; return; } var groups = {}; monthSales.forEach(function(s) { var key = (Math.round(s.percent * 10) / 10).toString(); if (!groups[key]) groups[key] = { qty: 0, sum: 0, comm: 0 }; groups[key].qty += s.qty; groups[key].sum += s.sum; groups[key].comm += s.commission; }); var keys = Object.keys(groups).sort(function(a, b) { return parseFloat(a) - parseFloat(b); }); var html = ''; keys.forEach(function(k) { var g = groups[k]; html += '<div class="percent-row"><span class="percent-badge">' + k + '%</span><div class="percent-info">' + g.qty + ' шт</div><div><div class="percent-sum">' + fmt(g.sum) + '</div><div class="percent-comm">отч. ' + fmt(g.comm) + '</div></div></div>'; }); el.innerHTML = html; }
 function scrollToScreen(name) { var container = document.getElementById('swipeContainer'); var idx = screenOrder.indexOf(name); if (idx === -1) return; container.scrollTo({ left: idx * window.innerWidth, behavior: 'smooth' }); }
 function updateDots() { var container = document.getElementById('swipeContainer'); var idx = Math.round(container.scrollLeft / window.innerWidth); if (idx < 0) idx = 0; if (idx >= screenOrder.length) idx = screenOrder.length - 1; document.querySelectorAll('#dots span').forEach(function(s, i) { s.classList.toggle('active', i === idx); }); var ab = document.getElementById('aboutBtn'); if (ab) ab.style.display = (idx === 0) ? 'flex' : 'none'; }
 var scrollTimeout = null;
@@ -1383,110 +1328,19 @@ document.getElementById('btnDedup').onclick = function() { var seen = {}, unique
 document.getElementById('btnSyncFocus').onclick = function() {
   var ok = confirm('Загрузить свежий фокус-лист? Старые фокусные товары будут заменены.');
   if (!ok) return;
-  
   var url = 'https://raw.githubusercontent.com/regionalbarnaul/Test-data/main/Test.csv?t=' + Date.now();
   showToast('Загружаю фокус-лист...', 'warn');
-  
-  fetch(url).then(function(r) { 
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.text(); 
-  }).then(function(text) {
+  fetch(url).then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function(text) {
     if (text.charCodeAt(0) === 0xFEFF) text = text.substring(1);
-    
-    function parseCSV(str) { 
-      var rows = [], row = [], cur = '', q = false; 
-      var firstLine = str.split('\n')[0];
-      var delim = ',';
-      if (firstLine.indexOf(';') !== -1 && firstLine.indexOf(',') === -1) delim = ';';
-      else if (firstLine.indexOf('\t') !== -1) delim = '\t';
-
-      for (var i = 0; i < str.length; i++) { 
-        var ch = str[i]; 
-        if (q) { 
-          if (ch === '"') { 
-            if (str[i+1] === '"') { cur += '"'; i++; } 
-            else q = false; 
-          } else cur += ch; 
-        } else { 
-          if (ch === '"') q = true; 
-          else if (ch === delim) { row.push(cur); cur = ''; } 
-          else if (ch === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; } 
-          else if (ch === '\r') {} 
-          else cur += ch; 
-        } 
-      } 
-      if (cur !== '' || row.length > 0) { row.push(cur); rows.push(row); } 
-      return rows; 
-    }
-
-    var rows = parseCSV(text);
-    var np = []; 
-    
-    for (var i = 1; i < rows.length; i++) { 
-      var r = rows[i]; 
-      if (r.length < 2) continue; 
-      
-      var art = (r[0] || '').trim();
-      var name = (r[1] || '').trim();
-      if (!art || !name) continue; 
-      
-      var pr = (r[r.length - 1] || '').trim();
-      var type = 'focus'; 
-      var percent = 0; 
-      
-      if (pr.toLowerCase().indexOf('при продажах') !== -1) { 
-        type = 'conditional'; 
-        var mm = pr.match(/(\d+)/); 
-        percent = mm ? parseInt(mm[1]) : 3; 
-      } else { 
-        var m2 = pr.match(/(\d+(?:[.,]\d+)?)/); 
-        percent = m2 ? parseFloat(m2[1].replace(',', '.')) : 1.5; 
-        if (percent > 0 && percent < 1) percent = percent * 100;
-      } 
-      np.push({ art: art, name: cleanNameFromArticle(name, art), percent: percent, type: type }); 
-    }
-
-    if (np.length === 0) { 
-      showToast('Товары не найдены в файле', 'warn'); 
-      return; 
-    }
-
-    var newArts = {};
-    np.forEach(function(x) { if (x.art) newArts[x.art] = true; });
-
-    products.forEach(function(p) {
-      if (p.type === 'focus' || p.type === 'conditional') {
-        if (!newArts[p.art]) {
-          p.type = 'regular';
-          p.percent = 1.5;
-          if (window.fbSaveProduct && p.art) {
-            window.fbSaveProduct(p.art, { name: p.name, percent: 1.5, type: 'regular' }).catch(function(){});
-          }
-        }
-      }
-    });
-
-    np.forEach(function(x) {
-      var existing = products.find(function(p) { return p.art === x.art; });
-      if (existing) {
-        existing.type = x.type;
-        existing.percent = x.percent;
-        existing.name = x.name;
-      } else {
-        products.push(x);
-      }
-      if (window.fbSaveProduct && x.art) {
-        window.fbSaveProduct(x.art, { name: x.name, percent: x.percent, type: x.type }).catch(function(){});
-      }
-    });
-
-    save(); 
-    showToast('Загружено: ' + np.length + ' товаров', 'success'); 
-    render(); 
-    
-  }).catch(function(e) { 
-    showToast('Ошибка загрузки: ' + e.message, 'error'); 
-  });
+    function parseCSV(str) { var rows = [], row = [], cur = '', q = false; var firstLine = str.split('\n')[0]; var delim = ','; if (firstLine.indexOf(';') !== -1 && firstLine.indexOf(',') === -1) delim = ';'; else if (firstLine.indexOf('\t') !== -1) delim = '\t'; for (var i = 0; i < str.length; i++) { var ch = str[i]; if (q) { if (ch === '"') { if (str[i+1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; } else { if (ch === '"') q = true; else if (ch === delim) { row.push(cur); cur = ''; } else if (ch === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; } else if (ch === '\r') {} else cur += ch; } } if (cur !== '' || row.length > 0) { row.push(cur); rows.push(row); } return rows; }
+    var rows = parseCSV(text); var np = [];
+    for (var i = 1; i < rows.length; i++) { var r = rows[i]; if (r.length < 2) continue; var art = (r[0] || '').trim(); var name = (r[1] || '').trim(); if (!art || !name) continue; var pr = (r[r.length - 1] || '').trim(); var type = 'focus'; var percent = 0; if (pr.toLowerCase().indexOf('при продажах') !== -1) { type = 'conditional'; var mm = pr.match(/(\d+)/); percent = mm ? parseInt(mm[1]) : 3; } else { var m2 = pr.match(/(\d+(?:[.,]\d+)?)/); percent = m2 ? parseFloat(m2[1].replace(',', '.')) : 1.5; if (percent > 0 && percent < 1) percent = percent * 100; } np.push({ art: art, name: cleanNameFromArticle(name, art), percent: percent, type: type }); }
+    if (np.length === 0) { showToast('Товары не найдены в файле', 'warn'); return; }
+    var newArts = {}; np.forEach(function(x) { if (x.art) newArts[x.art] = true; });
+    products.forEach(function(p) { if (p.type === 'focus' || p.type === 'conditional') { if (!newArts[p.art]) { p.type = 'regular'; p.percent = 1.5; if (window.fbSaveProduct && p.art) { window.fbSaveProduct(p.art, { name: p.name, percent: 1.5, type: 'regular' }).catch(function(){}); } } } });
+    np.forEach(function(x) { var existing = products.find(function(p) { return p.art === x.art; }); if (existing) { existing.type = x.type; existing.percent = x.percent; existing.name = x.name; } else { products.push(x); } if (window.fbSaveProduct && x.art) { window.fbSaveProduct(x.art, { name: x.name, percent: x.percent, type: x.type }).catch(function(){}); } });
+    save(); showToast('Загружено: ' + np.length + ' товаров', 'success'); render();
+  }).catch(function(e) { showToast('Ошибка загрузки: ' + e.message, 'error'); });
 };
 document.getElementById('btnImport').onclick = function() { var val = document.getElementById('importText').value.trim(); if (!val) { showToast('Вставьте данные', 'warn'); return; } parseData(val); document.getElementById('importText').value = ''; document.getElementById('screen-import').classList.remove('active'); };
 function parseData(input) {
@@ -1557,8 +1411,10 @@ function renderStats(data) {
 }
 function timeAgo(ts) { if (!ts) return '—'; var diff = Date.now() - ts; var min = Math.floor(diff / 60000); if (min < 1) return 'только что'; if (min < 60) return min + ' мин назад'; var h = Math.floor(min / 60); if (h < 24) return h + ' ч назад'; var d = Math.floor(h / 24); if (d === 1) return 'вчера'; if (d < 7) return d + ' дн назад'; return new Date(ts).toLocaleDateString('ru-RU'); }
 
+// =============================================
+// МОДАЛКА ОБНОВЛЕНИЯ 2.20
+// =============================================
 var APP_VERSION = '2.20';
-// Логика показа модалки обновления
 function showUpdateModal() {
   var lastShown = localStorage.getItem('appVersionShown');
   if (lastShown !== APP_VERSION) {
@@ -1566,10 +1422,7 @@ function showUpdateModal() {
     var box = document.getElementById('updateModalBox');
     if (modal && box) {
       modal.style.display = 'flex';
-      setTimeout(function() {
-        modal.style.opacity = '1';
-        box.style.transform = 'translateY(0)';
-      }, 50);
+      setTimeout(function() { modal.style.opacity = '1'; box.style.transform = 'translateY(0)'; }, 50);
       if (navigator.vibrate) navigator.vibrate([50, 30, 50]);
       localStorage.setItem('appVersionShown', APP_VERSION);
     }
@@ -1587,8 +1440,28 @@ if (btnUpdateClose) {
   };
 }
 
+// =============================================
+// ИНИЦИАЛИЗАЦИЯ
+// =============================================
 if ('serviceWorker' in navigator) { window.addEventListener('load', function() { navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
-if (!xpData.startDate) { var now = new Date(); var firstOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1); xpData.startDate = dateStr(firstOfNextMonth); xpData.xp = 0; xpData.level = 1; save(); }
+
+// XP стартует с первой продажи (или с сегодня, если продаж ещё нет)
+(function initXpStart() {
+  var salesOnly = sales.filter(function(s) { return !s.isAD; });
+  var startDate = today();
+  if (salesOnly.length > 0) {
+    var minDate = salesOnly[0].date;
+    salesOnly.forEach(function(s) { if (s.date < minDate) minDate = s.date; });
+    startDate = minDate;
+  }
+  if (!xpData.startDate || xpData.startDate > today()) {
+    xpData.startDate = startDate;
+    xpData.xp = recalcXp();
+    xpData.level = getLevelByXp(xpData.xp).n;
+    save();
+  }
+})();
+
 document.getElementById('inputDate').value = today();
 document.getElementById('inputDate').max = today();
 document.getElementById('editDate').max = today();
@@ -1605,8 +1478,7 @@ checkBackupReminder();
 render();
 updateDots();
 setTimeout(function() { showUpdateModal(); }, 1000);
-</script>
-<script type="module">
+</script><script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
 import { getDatabase, ref, push, onValue, set, get, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
@@ -1702,62 +1574,105 @@ function shareImage(type) { drawShareImage(type, function(blob) { var filename =
 document.getElementById('btnShareDay').onclick = function() { vibrateLight(); showToast('Готовлю картинку...', 'warn'); setTimeout(function() { shareImage('day'); }, 300); };
 document.getElementById('btnShareMonth').onclick = function() { vibrateLight(); showToast('Готовлю картинку...', 'warn'); setTimeout(function() { shareImage('month'); }, 300); };
 </script>
-  <script>
-// 💰 Грязные + правильные отчисления на обоих экранах. render() не трогает.
-(function(){
-  function fmt(n){ return Math.round(n).toLocaleString('ru-RU')+' ₽'; }
-  function pad(n){ return n<10?'0'+n:''+n; }
-  function monthStr(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1); }
-  function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,' ').trim(); }
-  function kpi(p){ if(p>=90)return 1; if(p>=80)return p/100+0.1; return 0; }
-  function adCut(sales,ads){
-    var by={}; sales.forEach(function(s){var k=norm(s.name); if(!by[k])by[k]={sum:0,c:0}; by[k].sum+=s.sum; by[k].c+=s.commission;});
-    var cut=0; ads.forEach(function(ad){var k=norm(ad.name); var s=by[k]; if(s&&s.sum>0){var a=Math.abs(ad.sum); var cov=Math.min(a,s.sum); var pc=s.c/s.sum; cut+=cov*pc; s.sum-=cov; s.c-=cov*pc;}});
-    return cut;
+
+<!-- ФОНОВЫЙ МОДУЛЬ УВЕДОМЛЕНИЙ ЧАТА (бейдж без открытия чата) -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getDatabase, ref, onValue, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+
+const cfg = {
+  apiKey: "AIzaSyCSO7WOy2y6RCpLb2BSGAHtAd75YI8-Erc",
+  authDomain: "tracker-chat-372b9.firebaseapp.com",
+  databaseURL: "https://tracker-chat-372b9-default-rtdb.firebaseio.com",
+  projectId: "tracker-chat-372b9",
+  storageBucket: "tracker-chat-372b9.firebasestorage.app",
+  messagingSenderId: "576975275559",
+  appId: "1:576975275559:web:8c5a34d512adb4bfa37002"
+};
+
+const app = initializeApp(cfg, 'notif');
+const db = getDatabase(app);
+const auth = getAuth(app);
+
+let badge = null, prevUnread = 0;
+let lastRead = parseInt(localStorage.getItem('chatLastRead') || '0', 10);
+
+function chatIsOpen() {
+  const s = document.getElementById('screen-chat');
+  return s && s.classList.contains('active');
+}
+
+function setBadge(n) {
+  if (!badge) return;
+  if (n > 0) { badge.textContent = n > 99 ? '99+' : String(n); badge.classList.add('show'); }
+  else { badge.classList.remove('show'); }
+}
+
+function resetBadge() {
+  lastRead = Date.now();
+  localStorage.setItem('chatLastRead', String(lastRead));
+  prevUnread = 0;
+  setBadge(0);
+}
+
+function ping() {
+  if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+}
+
+(function waitBtn() {
+  const btn = document.getElementById('chatInlineBtn');
+  if (!btn) { setTimeout(waitBtn, 500); return; }
+  badge = document.getElementById('chatBadge');
+  if (!badge) {
+    badge = document.createElement('span');
+    badge.id = 'chatBadge';
+    badge.className = 'chat-badge';
+    btn.appendChild(badge);
   }
-  function calc(monthKey){
-    var S=JSON.parse(localStorage.getItem('sales')||'[]');
-    var P=JSON.parse(localStorage.getItem('plans')||'{}');
-    var mS=S.filter(function(s){return s.date.indexOf(monthKey)===0&&!s.isAD;});
-    var mA=S.filter(function(s){return s.date.indexOf(monthKey)===0&&s.isAD;});
-    var sum=0,comm=0,adS=0; mS.forEach(function(s){sum+=s.sum;comm+=s.commission;}); mA.forEach(function(s){adS+=Math.abs(s.sum);});
-    var plan=P[monthKey]||0; var net=sum-adS; var pct=plan>0?net/plan*100:0;
-    var raw=Math.max(0,comm-adCut(mS,mA)); var coef=plan>0?kpi(pct):1; var real=raw*coef;
-    return {plan:plan,pct:pct,raw:raw,coef:coef,real:real};
-  }
-  function paint(){
-    try{
-      // главный экран
-      var c=calc(monthStr(new Date()));
-      var el=document.getElementById('monthCommission');
-      var sub=document.getElementById('monthCommissionBreak');
-      if(el){ el.textContent=fmt(c.raw); el.style.color=c.coef<1?'#ef4444':''; }
-      if(sub){
-        if(c.plan>0&&c.coef<1) sub.innerHTML='Наработано: '+fmt(c.raw)+'<br>Получишь сейчас (KPI '+Math.round(c.pct)+'%): <span style="color:#ef4444;font-weight:700">'+fmt(c.real)+'</span>';
-        else if(c.plan>0) sub.innerHTML='Наработано: '+fmt(c.raw)+'<br><span style="color:#10b981;font-size:11px;font-weight:700">✅ KPI выполнен ('+Math.round(c.pct)+'%) — получишь всё</span>';
-        else sub.innerHTML='Наработано: '+fmt(c.raw);
-      }
-      // экран Итоги (переключается кнопками ◀▶)
-      var tmEl=document.getElementById('totalsTitle'); var tmKey=null;
-      if(tmEl){ var m=tmEl.textContent.match(/([а-яё]+)/i); var names=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь']; var idx=names.indexOf((m?m[1]:'').toLowerCase()); if(idx>=0){ var d=new Date(); if(idx>d.getMonth())d.setFullYear(d.getFullYear()-1); d.setMonth(idx); tmKey=monthStr(d);} }
-      if(tmKey){
-        var t=calc(tmKey);
-        var tc=document.getElementById('totalsComm');
-        var tt=document.getElementById('totalsCommText');
-        if(tc){ tc.textContent=fmt(t.raw); tc.style.color=t.coef<1?'#ef4444':''; }
-        if(tt){ tt.textContent=fmt(t.real)+' по факту (KPI '+t.coef.toFixed(2)+') · наработано '+fmt(t.raw); }
-      }
-    }catch(e){}
-  }
-  // ловим каждый render по изменению процента на главном
-  var p=document.getElementById('monthPercent');
-  if(p) new MutationObserver(paint).observe(p,{childList:true,subtree:true,characterData:true});
-  // ловим переключение месяца на Итогах по заголовку
-  var h=document.getElementById('totalsTitle');
-  if(h) new MutationObserver(paint).observe(h,{childList:true,subtree:true,characterData:true});
-  setTimeout(paint,400); setTimeout(paint,1500);
 })();
-  </script>
+
+document.addEventListener('click', function(e) {
+  if (e.target && (e.target.id === 'chatInlineBtn' || (e.target.closest && e.target.closest('#chatInlineBtn')))) {
+    setTimeout(resetBadge, 100);
+  }
+}, true);
+
+(function watchChatScreen() {
+  const chatScreen = document.getElementById('screen-chat');
+  if (!chatScreen) { setTimeout(watchChatScreen, 500); return; }
+  const observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(m) {
+      if (m.attributeName === 'class' && chatScreen.classList.contains('active')) {
+        resetBadge();
+      }
+    });
+  });
+  observer.observe(chatScreen, { attributes: true, attributeFilter: ['class'] });
+})();
+
+function subscribe() {
+  onValue(query(ref(db, 'chat/messages'), limitToLast(50)), function(snap) {
+    const data = snap.val() || {};
+    const myName = localStorage.getItem('chatName') || '';
+    let unread = 0;
+    Object.keys(data).forEach(function(k) {
+      const m = data[k];
+      if (!m || !m.ts) return;
+      if (m.ts > lastRead && m.name !== myName) unread++;
+    });
+    if (chatIsOpen()) { resetBadge(); return; }
+    setBadge(unread);
+    if (unread > prevUnread) ping();
+    prevUnread = unread;
+  });
+}
+
+signInAnonymously(auth).then(subscribe).catch(function(err) {
+  console.warn('notif auth error:', err);
+  subscribe();
+});
+</script>
 
 </body>
 </html>

@@ -2000,12 +2000,11 @@ document.getElementById('btnShareMonth').onclick = function() {
 })();
 </script>
   <script>
-// ❓ Помощь слева от шестерёнки. render() не трогает. Вставить перед </body>.
+// ❓ Помощь — только на главной, фиксированная, кликабельная. Вставить перед </body>.
 (function(){
   var css = document.createElement('style');
   css.textContent = `
-    .help-modal{display:none;position:fixed;z-index:2000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:hmFade .2s}
-    @keyframes hmFade{from{opacity:0}to{opacity:1}}
+    .help-modal{display:none;position:fixed;z-index:9999;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
     .help-box{background:linear-gradient(180deg,#1a2620,#121a16);margin:4% auto;padding:22px;border-radius:18px;width:92%;max-width:520px;max-height:88vh;overflow-y:auto;color:#e8f5f0;border:1px solid rgba(16,185,129,.3);box-shadow:0 12px 40px rgba(0,0,0,.5)}
     .help-box::-webkit-scrollbar{width:4px}.help-box::-webkit-scrollbar-thumb{background:rgba(16,185,129,.3);border-radius:4px}
     .help-close{position:sticky;top:0;float:right;font-size:28px;cursor:pointer;color:#7c9b8d;background:#1a2620;width:36px;height:36px;border-radius:50%;text-align:center;line-height:34px;z-index:1}
@@ -2015,8 +2014,8 @@ document.getElementById('btnShareMonth').onclick = function() {
     .help-sec h3{color:#34d399;font-size:15px;margin:0 0 8px}
     .help-sec p{line-height:1.65;font-size:13.5px;color:#a7c4b5;margin:0}
     .help-sec b{color:#e8f5f0}
-    .help-gear-btn{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;transition:transform .15s}
-    .help-gear-btn:active{transform:scale(.9)}
+    #helpGearBtn{position:fixed;z-index:9000;cursor:pointer;pointer-events:auto;transition:transform .15s}
+    #helpGearBtn:active{transform:scale(.9)}
   `;
   document.head.appendChild(css);
 
@@ -2039,61 +2038,64 @@ document.getElementById('btnShareMonth').onclick = function() {
 
   // Ищем шестерёнку
   function findGear(){
-    var cands = document.querySelectorAll('button,div,span,a,i,svg');
+    var cands = document.querySelectorAll('button,div,span,a,i');
     for(var i=0;i<cands.length;i++){
       var el = cands[i];
       var oc = (el.getAttribute('onclick')||'').toLowerCase();
       var cls = (el.className||'').toString().toLowerCase();
       var txt = (el.textContent||'').trim();
-      if(/settings|gear|cog|настрой/.test(oc) || /gear|cog|settings/.test(cls) || txt === '⚙️' || txt === '🛠️'){
-        // берём ближайший реально кликабельный/видимый блок
+      if(/settings|gear|cog|настрой|openSettings/.test(oc) || /gear|cog|settings/.test(cls) || txt === '⚙️' || txt === '🛠️'){
         if(el.offsetWidth > 20 && el.offsetWidth < 90) return el;
       }
     }
     return null;
   }
 
-  function placeBtn(){
-    var gear = findGear();
-    if(!gear){ return; }
-    var cs = getComputedStyle(gear);
-    var w = gear.offsetWidth, h = gear.offsetHeight;
-    var btn = document.createElement('button');
-    btn.className = 'help-gear-btn';
-    btn.innerHTML = '❓';
-    btn.setAttribute('aria-label','Помощь');
-    btn.onclick = openHelp;
-    // копируем визуал шестерёнки
-    btn.style.width = w + 'px';
-    btn.style.height = h + 'px';
-    btn.style.borderRadius = cs.borderRadius || '50%';
-    btn.style.background = cs.background || 'rgba(255,255,255,.08)';
-    btn.style.border = cs.border || '1px solid rgba(255,255,255,.12)';
-    btn.style.color = cs.color || '#e8f5f0';
-    btn.style.fontSize = (parseFloat(cs.fontSize) || 18) + 'px';
-    btn.style.boxShadow = cs.boxShadow || 'none';
-    btn.style.padding = '0';
-
-    var pos = cs.position;
-    if(pos === 'absolute' || pos === 'fixed'){
-      // шестерёнка в углу карточки -> ставим ❓ слева от неё в том же родителе
-      var parent = gear.parentNode;
-      btn.style.position = 'absolute';
-      btn.style.top = cs.top;
-      var rightVal = parseFloat(cs.right) || 16;
-      btn.style.right = (rightVal + w + 8) + 'px';
-      parent.appendChild(btn);
-    } else {
-      // шестерёнка в потоке -> вставляем как сосед слева
-      gear.parentNode.insertBefore(btn, gear);
-      btn.style.marginRight = '8px';
-      btn.style.verticalAlign = 'middle';
-    }
+  // Проверяем, на главной ли странице
+  function isMainScreen(){
+    // Ищем признаки главной страницы
+    var hasMain = document.getElementById('mainScreen') || document.querySelector('.screen-main') || document.querySelector('[data-screen="main"]');
+    if(hasMain && hasMain.offsetParent !== null) return true;
+    // Или проверяем, видна ли карточка "Осталось до плана"
+    var hasPlan = document.getElementById('remaining') || document.querySelector('.plan-card');
+    return hasPlan && hasPlan.offsetParent !== null;
   }
 
-  function run(){ try { placeBtn(); } catch(e){ console.warn('help place fail', e); } }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(run, 400); });
-  else setTimeout(run, 400);
+  var btn = document.createElement('button');
+  btn.id = 'helpGearBtn';
+  btn.innerHTML = '❓';
+  btn.setAttribute('aria-label','Помощь');
+  btn.onclick = function(e){ e.stopPropagation(); e.preventDefault(); openHelp(); };
+
+  function positionBtn(){
+    var gear = findGear();
+    if(!gear) return;
+    var rect = gear.getBoundingClientRect();
+    btn.style.width = rect.width + 'px';
+    btn.style.height = rect.height + 'px';
+    btn.style.borderRadius = '50%';
+    btn.style.background = 'rgba(255,255,255,.08)';
+    btn.style.border = '1px solid rgba(255,255,255,.12)';
+    btn.style.color = '#e8f5f0';
+    btn.style.fontSize = (rect.height * 0.5) + 'px';
+    btn.style.top = rect.top + 'px';
+    btn.style.left = (rect.left - rect.width - 8) + 'px';
+    btn.style.display = isMainScreen() ? 'flex' : 'none';
+    btn.style.alignItems = 'center';
+    btn.style.justifyContent = 'center';
+  }
+
+  function run(){
+    if(!btn.parentNode) document.body.appendChild(btn);
+    positionBtn();
+  }
+
+  // Отслеживаем смену экранов
+  var observer = new MutationObserver(function(){ run(); });
+  observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style','class'] });
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(run, 500); });
+  else setTimeout(run, 500);
 })();
   </script>
 </body>

@@ -1988,7 +1988,7 @@ document.getElementById('btnShareMonth').onclick = function() {
 };
 </script>
 <script>
-// ❓ Помощь (только база). Вставить перед </body>.
+// ❓ Помощь — упрощённый поиск шестерёнки. Вставить перед </body>.
 (function(){
   var css = document.createElement('style');
   css.textContent = `
@@ -2002,7 +2002,7 @@ document.getElementById('btnShareMonth').onclick = function() {
     .help-sec h3{color:#34d399;font-size:15px;margin:0 0 8px}
     .help-sec p{line-height:1.65;font-size:13.5px;color:#a7c4b5;margin:0}
     .help-sec b{color:#e8f5f0}
-    #helpGearBtn{position:fixed;z-index:9000;cursor:pointer;pointer-events:auto;transition:transform .15s}
+    #helpGearBtn{position:fixed;z-index:9000;cursor:pointer;pointer-events:auto;transition:transform .15s;display:none;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#e8f5f0}
     #helpGearBtn:active{transform:scale(.9)}
   `;
   document.head.appendChild(css);
@@ -2023,17 +2023,20 @@ document.getElementById('btnShareMonth').onclick = function() {
 
   function openHelp(){ m.style.display = 'block'; }
 
+  // Упрощённый поиск: ищем любой элемент в правом верхнем углу с размером 40-60px
   function findGear(){
-    var cands = document.querySelectorAll('button,div,span,a,i');
-    for(var i=0;i<cands.length;i++){
-      var el = cands[i];
-      var oc = (el.getAttribute('onclick')||'').toLowerCase();
-      var txt = (el.textContent||'').trim();
-      if(/settings|gear|cog|настрой|openSettings/.test(oc) || txt === '⚙️' || txt === '🛠️'){
-        if(el.offsetWidth > 20 && el.offsetWidth < 90) return el;
+    var all = document.querySelectorAll('*');
+    var candidates = [];
+    for(var i=0;i<all.length;i++){
+      var el = all[i];
+      var rect = el.getBoundingClientRect();
+      // Ищем элементы в правом верхнем углу экрана (x > 80% ширины, y < 15% высоты)
+      if(rect.left > window.innerWidth * 0.8 && rect.top < window.innerHeight * 0.15 && rect.width > 30 && rect.width < 70 && rect.height > 30 && rect.height < 70){
+        candidates.push(el);
       }
     }
-    return null;
+    // Берём первый подходящий
+    return candidates.length > 0 ? candidates[0] : null;
   }
 
   function isMainScreen(){
@@ -2059,27 +2062,26 @@ document.getElementById('btnShareMonth').onclick = function() {
   btn.innerHTML = '❓';
   btn.setAttribute('aria-label','Помощь');
   btn.onclick = function(e){ e.stopPropagation(); e.preventDefault(); openHelp(); };
+  document.body.appendChild(btn);
 
   function positionBtn(){
     var gear = findGear();
-    if(!gear){ btn.style.display = 'none'; return; }
+    if(!gear){ 
+      console.log('Help: шестерёнка не найдена');
+      btn.style.display = 'none'; 
+      return; 
+    }
     var rect = gear.getBoundingClientRect();
+    console.log('Help: шестерёнка найдена', rect);
     btn.style.width = rect.width + 'px';
     btn.style.height = rect.height + 'px';
-    btn.style.borderRadius = '50%';
-    btn.style.background = 'rgba(255,255,255,.08)';
-    btn.style.border = '1px solid rgba(255,255,255,.12)';
-    btn.style.color = '#e8f5f0';
     btn.style.fontSize = (rect.height * 0.5) + 'px';
     btn.style.top = rect.top + 'px';
     btn.style.left = (rect.left - rect.width - 8) + 'px';
     btn.style.display = isMainScreen() ? 'flex' : 'none';
-    btn.style.alignItems = 'center';
-    btn.style.justifyContent = 'center';
   }
 
   function run(){
-    if(!btn.parentNode) document.body.appendChild(btn);
     positionBtn();
   }
 

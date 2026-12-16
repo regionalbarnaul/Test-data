@@ -1988,19 +1988,7 @@ document.getElementById('btnShareMonth').onclick = function() {
 };
 </script>
 <script>
-(function(){
-  if(document.getElementById('sp-style')) return;
-  var st=document.createElement('style'); st.id='sp-style';
-  st.textContent="#splash{position:fixed;inset:0;z-index:999999;background:linear-gradient(135deg,#060a08 0%,#0a1f15 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .6s ease,transform .6s ease,filter .6s ease}#splash .glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.5}#splash .glow.g1{width:360px;height:360px;top:-120px;left:-120px;background:radial-gradient(circle,rgba(16,185,129,.5),transparent 70%);animation:sp-d1 9s ease-in-out infinite}#splash .glow.g2{width:320px;height:320px;bottom:-120px;right:-100px;background:radial-gradient(circle,rgba(56,189,248,.35),transparent 70%);animation:sp-d2 11s ease-in-out infinite}@keyframes sp-d1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.15)}}@keyframes sp-d2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,-40px) scale(1.1)}}#splash .sp-inner{text-align:center;position:relative;z-index:2}#splash .orb-wrap{position:relative;display:inline-block;margin-bottom:28px}#splash .orb{width:124px;height:124px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,rgba(52,211,153,.22),rgba(16,185,129,.06));border:1px solid rgba(52,211,153,.4);box-shadow:0 0 50px rgba(16,185,129,.4),inset 0 0 24px rgba(16,185,129,.18);animation:sp-orbIn 1s cubic-bezier(.22,1,.36,1) both,sp-orbPulse 2.4s ease-in-out 1s infinite}@keyframes sp-orbIn{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}@keyframes sp-orbPulse{0%,100%{box-shadow:0 0 50px rgba(16,185,129,.4),inset 0 0 24px rgba(16,185,129,.18)}50%{box-shadow:0 0 70px rgba(16,185,129,.6),inset 0 0 32px rgba(16,185,129,.28)}}#splash .ring{position:absolute;top:50%;left:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:2px solid rgba(52,211,153,.18)}#splash .ring::before{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid transparent;border-top-color:#34d399;animation:sp-spin 1.4s linear infinite}@keyframes sp-spin{to{transform:rotate(360deg)}}#splash .orb svg{width:58px;height:58px;display:block}#splash .sp-title{font-size:30px;font-weight:900;letter-spacing:-.5px;line-height:1.1;white-space:nowrap;background:linear-gradient(120deg,#a7f3d0 0%,#10b981 60%,#38bdf8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sp-rise .8s cubic-bezier(.22,1,.36,1) .25s both}#splash .sp-sub{font-size:12px;color:#7c9b8d;letter-spacing:5px;text-transform:uppercase;font-weight:600;margin-top:8px;animation:sp-rise .8s cubic-bezier(.22,1,.36,1) .4s both}@keyframes sp-rise{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}#splash .sp-bar{width:160px;height:4px;margin:32px auto 0;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.14);animation:sp-rise .8s cubic-bezier(.22,1,.36,1) .55s both}#splash .sp-bar-fill{height:100%;width:40%;border-radius:4px;background:linear-gradient(90deg,#10b981,#34d399,#38bdf8);animation:sp-load 1.6s ease-in-out infinite}@keyframes sp-load{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}#splash.out{opacity:0;transform:scale(1.06);filter:blur(6px)}";
-  document.head.appendChild(st);
-  var sp=document.createElement('div'); sp.id='splash';
-  sp.innerHTML='<div class="glow g1"></div><div class="glow g2"></div><div class="sp-inner"><div class="orb-wrap"><div class="ring"></div><div class="orb"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="26" width="8" height="15" rx="2" fill="#34d399"/><rect x="20" y="18" width="8" height="23" rx="2" fill="#fbbf24"/><rect x="33" y="9" width="8" height="32" rx="2" fill="#38bdf8"/><line x1="5" y1="43" x2="43" y2="43" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg></div></div><div class="sp-title">Трекер продаж</div><div class="sp-sub">Polaris</div><div class="sp-bar"><div class="sp-bar-fill"></div></div></div>';
-  document.body.insertBefore(sp, document.body.firstChild);
-  setTimeout(function(){ sp.classList.add('out'); setTimeout(function(){ sp.style.display='none'; },600); },2200);
-})();
-</script>
-  <script>
-// ❓ Помощь — только на главной, фиксированная, кликабельная. Вставить перед </body>.
+// ❓ Помощь (только база). Вставить перед </body>.
 (function(){
   var css = document.createElement('style');
   css.textContent = `
@@ -2010,7 +1998,7 @@ document.getElementById('btnShareMonth').onclick = function() {
     .help-close{position:sticky;top:0;float:right;font-size:28px;cursor:pointer;color:#7c9b8d;background:#1a2620;width:36px;height:36px;border-radius:50%;text-align:center;line-height:34px;z-index:1}
     .help-close:active{color:#fff}
     .help-box h2{margin:0 0 16px;color:#10b981;font-size:22px;border-bottom:2px solid rgba(16,185,129,.25);padding-bottom:12px}
-    .help-sec{margin-bottom:20px;padding:14px;background:rgba(255,255,255,.03);border-radius:12px;border-left:3px solid #10b981}
+    .help-sec{margin-bottom:18px;padding:14px;background:rgba(255,255,255,.03);border-radius:12px;border-left:3px solid #10b981}
     .help-sec h3{color:#34d399;font-size:15px;margin:0 0 8px}
     .help-sec p{line-height:1.65;font-size:13.5px;color:#a7c4b5;margin:0}
     .help-sec b{color:#e8f5f0}
@@ -2019,46 +2007,51 @@ document.getElementById('btnShareMonth').onclick = function() {
   `;
   document.head.appendChild(css);
 
-  // Модалка
   var m = document.createElement('div');
   m.className = 'help-modal'; m.id = 'helpModal';
   m.innerHTML = '<div class="help-box">'
-    + '<span class="help-close" onclick="document.getElementById(\'helpModal\').style.display=\'none\'">&times;</span>'
+    + '<span class="help-close" id="helpCloseBtn">&times;</span>'
     + '<h2>📖 Помощь</h2>'
     + '<div class="help-sec"><h3>📦 Как добавить продажу</h3><p>1. Нажми <b>+</b> на главном экране<br>2. Отсканируй QR-код товара или введи название вручную<br>3. Укажи количество и сумму<br>4. Нажми <b>Сохранить</b></p></div>'
     + '<div class="help-sec"><h3>📊 Что означают цифры</h3><p><b>План</b> — твоя цель на месяц (выставляешь сам)<br><b>KPI</b> — 90%+ = 1.0, 80–89% = 0.9, ниже 80% = 0<br><b>Прогноз</b> — сколько получишь, если продолжишь в том же темпе</p></div>'
     + '<div class="help-sec"><h3>📋 Фокус-лист</h3><p>Если список товаров устарел или цифры не сходятся:<br>1. Открой <b>Настройки</b><br>2. Нажми <b>«Обновить фокус-лист из сети»</b><br>3. Подожди пару секунд — список подтянется сам</p></div>'
-    + '<div class="help-sec"><h3>💾 Бэкап данных</h3><p>1. Зайди в <b>Настройки</b><br>2. Нажми <b>«Скачать бэкап в файл»</b><br>3. Сохрани файл — это все твои продажи<br>Для восстановления: <b>«Отправить бэкап в МАХ»</b></p></div>'
-    + '<div class="help-sec"><h3>❓ Частые вопросы</h3><p><b>Пропал интернет?</b> — продажи сохраняются локально, уйдут в облако при подключении<br><b>Удалил случайно?</b> — в течение 5 секунд можно отменить в тосте<br><b>Неверная сумма?</b> — найди продажу в истории и отредактируй<br><b>Приложение не грузится?</b> — нажми «Обновить фокус-лист из сети»</p></div>'
+    + '<div class="help-sec"><h3>💾 Бэкап данных</h3><p><b>Сохранить:</b> Настройки → <b>«Скачать бэкап в файл»</b> → сохрани файл<br><b>Восстановить:</b> Настройки → <b>Данные (бэкап)</b> → <b>Выбрать файл бэкапа</b></p></div>'
     + '</div>';
   m.addEventListener('click', function(e){ if(e.target === m) m.style.display = 'none'; });
+  document.getElementById('helpCloseBtn').addEventListener('click', function(){ m.style.display = 'none'; });
   document.body.appendChild(m);
 
   function openHelp(){ m.style.display = 'block'; }
 
-  // Ищем шестерёнку
   function findGear(){
     var cands = document.querySelectorAll('button,div,span,a,i');
     for(var i=0;i<cands.length;i++){
       var el = cands[i];
       var oc = (el.getAttribute('onclick')||'').toLowerCase();
-      var cls = (el.className||'').toString().toLowerCase();
       var txt = (el.textContent||'').trim();
-      if(/settings|gear|cog|настрой|openSettings/.test(oc) || /gear|cog|settings/.test(cls) || txt === '⚙️' || txt === '🛠️'){
+      if(/settings|gear|cog|настрой|openSettings/.test(oc) || txt === '⚙️' || txt === '🛠️'){
         if(el.offsetWidth > 20 && el.offsetWidth < 90) return el;
       }
     }
     return null;
   }
 
-  // Проверяем, на главной ли странице
   function isMainScreen(){
-    // Ищем признаки главной страницы
-    var hasMain = document.getElementById('mainScreen') || document.querySelector('.screen-main') || document.querySelector('[data-screen="main"]');
-    if(hasMain && hasMain.offsetParent !== null) return true;
-    // Или проверяем, видна ли карточка "Осталось до плана"
-    var hasPlan = document.getElementById('remaining') || document.querySelector('.plan-card');
-    return hasPlan && hasPlan.offsetParent !== null;
+    var titles = document.querySelectorAll('h1,h2,h3');
+    for(var i=0;i<titles.length;i++){
+      var t = titles[i].textContent.trim();
+      if(/новая продажа|добавить продажу|редактировать/i.test(t)) return false;
+    }
+    var btns = document.querySelectorAll('button');
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].textContent.trim();
+      if(t === 'Сохранить' || t === 'Добавить') return false;
+    }
+    for(var i=0;i<titles.length;i++){
+      var t = titles[i].textContent.trim();
+      if(/трекер продаж/i.test(t)) return true;
+    }
+    return false;
   }
 
   var btn = document.createElement('button');
@@ -2069,7 +2062,7 @@ document.getElementById('btnShareMonth').onclick = function() {
 
   function positionBtn(){
     var gear = findGear();
-    if(!gear) return;
+    if(!gear){ btn.style.display = 'none'; return; }
     var rect = gear.getBoundingClientRect();
     btn.style.width = rect.width + 'px';
     btn.style.height = rect.height + 'px';
@@ -2090,13 +2083,12 @@ document.getElementById('btnShareMonth').onclick = function() {
     positionBtn();
   }
 
-  // Отслеживаем смену экранов
   var observer = new MutationObserver(function(){ run(); });
   observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style','class'] });
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(run, 500); });
   else setTimeout(run, 500);
 })();
-  </script>
+</script>
 </body>
 </html>

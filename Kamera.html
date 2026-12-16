@@ -1010,32 +1010,32 @@ function render() {
   var pmNetComm = Math.max(0, pmComm - calcAdCut(pmSales, pmAD));
   var pmEarn = salary.oklad + pmNetComm;
 
-  // Прогноз заработка
-  var fcEl = document.getElementById('forecastEarned'); if (fcEl) fcEl.textContent = fmt(forecastEarn);
-  var fccEl = document.getElementById('forecastCompare');
-  if (fccEl && mPlan > 0) {
-    // Сценарии: ниже 80 / до 80 / до 90
-    var baseWithoutKpi = salary.oklad + rawForecastComm;
-    var scenarioBelow80 = salary.oklad; // премия сгорит
-    var needTo80 = Math.max(0, mPlan * 0.8 - netTurnover);
-    var needTo90 = Math.max(0, mPlan * 0.9 - netTurnover);
-    var daysFor80 = dl > 0 ? needTo80 / dl : 0;
-    var daysFor90 = dl > 0 ? needTo90 / dl : 0;
-    var kpi80 = getKpiCoefficient(80); // 0.9
-    var kpi90 = getKpiCoefficient(90); // 1.0
-    var scenario80 = salary.oklad + rawForecastComm * kpi80;
-    var scenario90 = salary.oklad + rawForecastComm * kpi90;
-    var html = '';
-    if (forecastKpiCoef < 1) {
-      html += '🚨 Ниже 80%: <b>' + fmt(scenarioBelow80) + '</b> (только оклад)<br>';
-    }
-    html += '🎯 До 80%: <b>' + fmt(scenario80) + '</b> (нужно +' + fmt(needTo80) + ', ' + fmt(daysFor80) + '/день)<br>';
-    html += '✅ До 90%: <b>' + fmt(scenario90) + '</b> (нужно +' + fmt(needTo90) + ', ' + fmt(daysFor90) + '/день)';
-    fccEl.innerHTML = html;
-    fccEl.style.color = '';
-  } else if (fccEl) {
-    fccEl.textContent = 'План на месяц не задан';
+  /// Прогноз заработка
+var fcEl = document.getElementById('forecastEarned'); if (fcEl) fcEl.textContent = fmt(forecastEarn);
+var fccEl = document.getElementById('forecastCompare');
+if (fccEl && mPlan > 0) {
+  var avgRate = netTurnover > 0 ? (rawMComm / netTurnover) : 0;
+  var needTo80 = Math.max(0, mPlan * 0.8 - netTurnover);
+  var needTo90 = Math.max(0, mPlan * 0.9 - netTurnover);
+  var daysFor80 = dl > 0 ? needTo80 / dl : 0;
+  var daysFor90 = dl > 0 ? needTo90 / dl : 0;
+  var kpi80 = getKpiCoefficient(80);
+  var kpi90 = getKpiCoefficient(90);
+  var commAt80 = rawMComm + needTo80 * avgRate;
+  var commAt90 = rawMComm + needTo90 * avgRate;
+  var scenario80 = salary.oklad + commAt80 * kpi80;
+  var scenario90 = salary.oklad + commAt90 * kpi90;
+  var html = '';
+  if (pct < 80) {
+    html += '🚨 Ниже 80%: <b>' + fmt(salary.oklad) + '</b> (только оклад)<br>';
   }
+  html += '🎯 До 80%: <b>' + fmt(scenario80) + '</b> (нужно +' + fmt(needTo80) + ', ' + fmt(daysFor80) + '/день)<br>';
+  html += '✅ До 90%: <b>' + fmt(scenario90) + '</b> (нужно +' + fmt(needTo90) + ', ' + fmt(daysFor90) + '/день)';
+  fccEl.innerHTML = html;
+  fccEl.style.color = '';
+} else if (fccEl) {
+  fccEl.textContent = 'План на месяц не задан';
+}
 
   // Прогресс-бар плана
   var bar = document.getElementById('monthProgress'); if (bar) { bar.style.width = Math.min(100, pct) + '%'; setProgressClass(bar, pct); }

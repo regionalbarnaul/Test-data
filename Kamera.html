@@ -378,44 +378,46 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
 </head>
 <body>
   <script>
-(f<script>
 (function(){
-  var WHITELIST_URL = 'https://raw.githubusercontent.com/regionalbarnaul/Test-data/main/whitelist.json';
+  var URL='https://raw.githubusercontent.com/regionalbarnaul/Test-data/main/whitelist.json';
+  var deviceId=localStorage.getItem('deviceId');
+  if(!deviceId){deviceId='dev_'+Math.random().toString(36).substr(2,9);localStorage.setItem('deviceId',deviceId);}
 
-  var deviceId = localStorage.getItem('deviceId');
-  if(!deviceId){ deviceId='dev_'+Math.random().toString(36).substr(2,9); localStorage.setItem('deviceId',deviceId); }
+  var box=document.createElement('div');
+  box.style.cssText='position:fixed;inset:0;z-index:99999999;background:#060a08;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:monospace;padding:20px;text-align:center;';
+  box.innerHTML='<div style="color:#7c9b8d;font-size:12px;margin-bottom:8px;">МОЙ ID:</div><div id="d" style="color:#34d399;font-size:18px;word-break:break-all;margin-bottom:18px;">'+deviceId+'</div><div id="s" style="color:#fbbf24;font-size:13px;line-height:1.6;white-space:pre-wrap;"></div>';
+  document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(box);});
+  if(document.readyState!=='loading')document.body.appendChild(box);
+  var s=document.getElementById('s');
+  function log(t){ if(s)s.textContent+=t+'\n'; }
+  log('старт, ждём fetch…');
 
-  var lock=document.createElement('div');
-  lock.style.cssText='position:fixed;inset:0;z-index:99999999;background:#060a08;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif;padding:24px;text-align:center;';
-  lock.innerHTML='<div style="width:32px;height:32px;border:3px solid rgba(16,185,129,.3);border-top-color:#10b981;border-radius:50%;animation:lk 1s linear infinite;margin-bottom:14px;"></div><div style="color:#7c9b8d;font-size:14px;">Проверка доступа…</div>';
-  var st=document.createElement('style');st.textContent='@keyframes lk{to{transform:rotate(360deg)}}';document.head.appendChild(st);
-  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(lock);});}else{document.body.appendChild(lock);}
+  function finish(ok,why){
+    if(ok){ box.remove(); return; }
+    log('→ БЛОК: '+why);
+    var b=document.createElement('button');
+    b.textContent='📋 Скопировать ID';
+    b.style.cssText='margin-top:16px;background:#10b981;border:none;border-radius:10px;padding:12px 22px;color:#fff;font-size:14px;font-weight:700;';
+    b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(deviceId);prompt('ID для разработчика:',deviceId);};
+    box.appendChild(b);
+  }
+  function check(list){
+    log('получено '+list.length+' ID');
+    finish(list.indexOf(deviceId)>-1, 'твоего ID нет в списке');
+  }
+  function cacheFallback(){
+    var c=null;try{c=JSON.parse(localStorage.getItem('wlCache'))||[];}catch(e){}
+    if(c.indexOf(deviceId)>-1){log('пустим по кэшу');finish(true);}
+    else{log('кэш пуст/нет нас');finish(false,'нет сети и нет кэша');}
+  }
 
-  var done=false;
-  function allow(){ if(done)return; done=true; lock.remove(); }
-  function deny(reason){
-    if(done)return; done=true;
-    lock.innerHTML='<div style="font-size:72px;margin-bottom:16px;">⛔</div><h1 style="font-size:22px;margin:0 0 8px;">Доступ запрещён</h1><p style="color:#7c9b8d;font-size:14px;margin:0 0 20px;">Устройство не авторизовано.<br>Скопируйте ID и отправьте разработчику.</p><div style="background:#0d1117;border:1px solid rgba(16,185,129,.3);border-radius:10px;padding:14px;font-family:monospace;font-size:16px;color:#34d399;margin-bottom:14px;word-break:break-all;">'+deviceId+'</div><button id="cpBtn" style="background:#10b981;border:none;border-radius:10px;padding:14px 28px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;">📋 Скопировать ID</button><p id="cpMsg" style="color:#34d399;font-size:13px;margin-top:12px;min-height:18px;"></p><p id="dbg" style="color:#5a7a6a;font-size:11px;margin-top:14px;">['+reason+']</p>';
-    document.getElementById('cpBtn').onclick=function(){
-      var ok=function(){document.getElementById('cpMsg').textContent='✓ Скопировано — отправьте разработчику';};
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(deviceId).then(ok).catch(fb);}else fb();
-      function fb(){var t=document.createElement('textarea');t.value=deviceId;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(e){prompt('Скопируйте:',deviceId);}document.body.removeChild(t);}
-    };
-  }
-  function apply(list){
-    try{ localStorage.setItem('whitelistCache', JSON.stringify(list)); }catch(e){}
-    if(list.indexOf(deviceId)>-1) allow(); else deny('not-in-list');
-  }
-  function fallback(){
-    var c=null; try{c=JSON.parse(localStorage.getItem('whitelistCache'))||[];}catch(e){}
-    if(c.indexOf(deviceId)>-1) allow(); else deny('no-net-no-cache');
-  }
-  var timer=setTimeout(fallback, 5000);
-  fetch(WHITELIST_URL,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http'+r.status); return r.json(); })
-    .then(function(d){ clearTimeout(timer); apply(Array.isArray(d)?d:Object.keys(d||{})); })
-    .catch(function(e){ clearTimeout(timer); fallback(); });
+  var to=setTimeout(function(){log('TIMEOUT 4с — fetch не ответил');cacheFallback();},4000);
+
+  if(typeof fetch!=='function'){clearTimeout(to);log('fetch НЕ определён в WebView');cacheFallback();return;}
+
+  fetch(URL,{cache:'no-store'}).then(function(r){clearTimeout(to);log('fetch ответ: '+r.status);if(!r.ok){cacheFallback();return;}return r.json();}).then(function(d){if(d)check(Array.isArray(d)?d:Object.keys(d||{}));}).catch(function(e){clearTimeout(to);log('fetch ОШИБКА: '+e);cacheFallback();});
 })();
-</script>
+  </script>
   <script>
 // 🐞 Dev-консоль. Вставить ПЕРВЫМ скриптом, сразу после <body>.
 (function(){

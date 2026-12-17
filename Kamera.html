@@ -378,63 +378,42 @@ body.theme-soviet .totals-nav button{background:#F5DEB3;border:2px solid var(--a
 </head>
 <body>
   <script>
+(f<script>
 (function(){
-  // ВАЖНО: Путь к файлу в твоём репозитории Test-data
-  var WHITELIST_URL = 'https://regionalbarnaul.github.io/Test-data/whitelist.json'; 
-  
+  var WHITELIST_URL = 'https://raw.githubusercontent.com/regionalbarnaul/Test-data/main/whitelist.json';
+
   var deviceId = localStorage.getItem('deviceId');
-  if(!deviceId){ 
-    deviceId = 'dev_' + Math.random().toString(36).substr(2,9); 
-    localStorage.setItem('deviceId', deviceId); 
-  }
+  if(!deviceId){ deviceId='dev_'+Math.random().toString(36).substr(2,9); localStorage.setItem('deviceId',deviceId); }
 
-  // Показываем заглушку, пока проверяем
-  var lock = document.createElement('div');
-  lock.style.cssText = 'position:fixed;inset:0;z-index:99999999;background:#060a08;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif;padding:24px;';
-  lock.innerHTML = '<div style="width:32px;height:32px;border:3px solid rgba(16,185,129,.3);border-top-color:#10b981;border-radius:50%;animation:lk 1s linear infinite;margin-bottom:14px;"></div><div style="color:#7c9b8d;font-size:14px;">Проверка доступа…</div>';
-  
-  var st = document.createElement('style');
-  st.textContent = '@keyframes lk{to{transform:rotate(360deg)}}';
-  document.head.appendChild(st);
-  
-  if(document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function(){ document.body.appendChild(lock); });
-  } else {
-    document.body.appendChild(lock);
-  }
+  var lock=document.createElement('div');
+  lock.style.cssText='position:fixed;inset:0;z-index:99999999;background:#060a08;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif;padding:24px;text-align:center;';
+  lock.innerHTML='<div style="width:32px;height:32px;border:3px solid rgba(16,185,129,.3);border-top-color:#10b981;border-radius:50%;animation:lk 1s linear infinite;margin-bottom:14px;"></div><div style="color:#7c9b8d;font-size:14px;">Проверка доступа…</div>';
+  var st=document.createElement('style');st.textContent='@keyframes lk{to{transform:rotate(360deg)}}';document.head.appendChild(st);
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(lock);});}else{document.body.appendChild(lock);}
 
-  function deny(){
-    lock.innerHTML = '<div style="font-size:72px;margin-bottom:16px;">⛔</div>'
-      + '<h1 style="font-size:22px;margin:0 0 8px;">Доступ запрещён</h1>'
-      + '<p style="color:#7c9b8d;font-size:14px;margin:0 0 24px;">Устройство не авторизовано.<br>Скопируйте ID и отправьте разработчику.</p>'
-      + '<div style="background:#0d1117;border:1px solid rgba(16,185,129,.3);border-radius:10px;padding:14px;font-family:monospace;font-size:16px;color:#34d399;margin-bottom:16px;word-break:break-all;">' + deviceId + '</div>'
-      + '<button id="cpBtn" style="background:#10b981;border:none;border-radius:10px;padding:14px 28px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;">📋 Скопировать ID</button>'
-      + '<p id="cpMsg" style="color:#34d399;font-size:13px;margin-top:14px;min-height:18px;"></p>';
-      
-    document.getElementById('cpBtn').onclick = function(){
-      var ok = function(){ document.getElementById('cpMsg').textContent = '✓ Скопировано — отправьте разработчику'; };
-      if(navigator.clipboard && navigator.clipboard.writeText){ 
-        navigator.clipboard.writeText(deviceId).then(ok).catch(fb); 
-      } else { fb(); }
-      function fb(){ 
-        var t = document.createElement('textarea'); 
-        t.value = deviceId; t.style.position='fixed'; t.style.opacity='0'; 
-        document.body.appendChild(t); t.select(); 
-        try{ document.execCommand('copy'); ok(); }catch(e){ prompt('Скопируйте:', deviceId); } 
-        document.body.removeChild(t); 
-      }
+  var done=false;
+  function allow(){ if(done)return; done=true; lock.remove(); }
+  function deny(reason){
+    if(done)return; done=true;
+    lock.innerHTML='<div style="font-size:72px;margin-bottom:16px;">⛔</div><h1 style="font-size:22px;margin:0 0 8px;">Доступ запрещён</h1><p style="color:#7c9b8d;font-size:14px;margin:0 0 20px;">Устройство не авторизовано.<br>Скопируйте ID и отправьте разработчику.</p><div style="background:#0d1117;border:1px solid rgba(16,185,129,.3);border-radius:10px;padding:14px;font-family:monospace;font-size:16px;color:#34d399;margin-bottom:14px;word-break:break-all;">'+deviceId+'</div><button id="cpBtn" style="background:#10b981;border:none;border-radius:10px;padding:14px 28px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;">📋 Скопировать ID</button><p id="cpMsg" style="color:#34d399;font-size:13px;margin-top:12px;min-height:18px;"></p><p id="dbg" style="color:#5a7a6a;font-size:11px;margin-top:14px;">['+reason+']</p>';
+    document.getElementById('cpBtn').onclick=function(){
+      var ok=function(){document.getElementById('cpMsg').textContent='✓ Скопировано — отправьте разработчику';};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(deviceId).then(ok).catch(fb);}else fb();
+      function fb(){var t=document.createElement('textarea');t.value=deviceId;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(e){prompt('Скопируйте:',deviceId);}document.body.removeChild(t);}
     };
   }
-  
-  function allow(){ lock.remove(); }
-
-  function check(list){
-    if(list.indexOf(deviceId) > -1) allow(); else deny();
+  function apply(list){
+    try{ localStorage.setItem('whitelistCache', JSON.stringify(list)); }catch(e){}
+    if(list.indexOf(deviceId)>-1) allow(); else deny('not-in-list');
   }
-  
-  fetch(WHITELIST_URL, {cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(d){ check(Array.isArray(d) ? d : []); })
-    .catch(function(){ deny(); }); // Если файл не найден или нет интернета — блок
+  function fallback(){
+    var c=null; try{c=JSON.parse(localStorage.getItem('whitelistCache'))||[];}catch(e){}
+    if(c.indexOf(deviceId)>-1) allow(); else deny('no-net-no-cache');
+  }
+  var timer=setTimeout(fallback, 5000);
+  fetch(WHITELIST_URL,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http'+r.status); return r.json(); })
+    .then(function(d){ clearTimeout(timer); apply(Array.isArray(d)?d:Object.keys(d||{})); })
+    .catch(function(e){ clearTimeout(timer); fallback(); });
 })();
 </script>
   <script>
